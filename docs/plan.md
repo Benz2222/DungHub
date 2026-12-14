@@ -50,7 +50,7 @@ Cần có trước: API key Gemini (hoặc Ollama trên máy), mật khẩu ứn
 Cần có trước: chọn nơi deploy và có tài khoản ở đó.
 
 - [x] Ngân hàng câu hỏi phỏng vấn và câu trả lời
-- [ ] AI phỏng vấn thử theo JD, chấm và góp ý từng câu *(Code xong, chưa chạy thành công với Gemini thật.)*
+- [x] AI phỏng vấn thử theo JD, chấm và góp ý từng câu
 - [x] Số commit từ GitHub API, tự tick LeetCode mỗi ngày
 - [x] Build React chung vào image Docker của API, deploy: https://dunghub-demo.onrender.com
 - [x] ~~Bản demo riêng chỉ có dữ liệu giả~~ Bỏ ngày 15/12/2026, thay bằng web thật: đăng ký, hồ sơ, đổi mật khẩu, xóa tài khoản

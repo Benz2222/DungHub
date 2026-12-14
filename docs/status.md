@@ -18,15 +18,15 @@ Ghi ngày 15/12/2026. Muốn làm tiếp thì nói số mục, ví dụ "làm m�
 | Xin việc | Đơn theo trạng thái, lịch sử, ghi chú, JD, ngày phỏng vấn, nhiều phiên bản CV, ngân hàng câu hỏi |
 | Lịch học | Buổi học, thi, deadline, phỏng vấn tự hiện theo đơn, nhắc trước 1–2 ngày trong app |
 | Ví | Ghi nhanh, nhóm chi tiêu, ngân sách, cảnh báo 80% và 100%, biểu đồ |
+| AI (Gemini) | Chấm JD, phỏng vấn thử và chấm câu trả lời, đọc hóa đơn, đoán nhóm chi tiêu |
 | Chung | Điện thoại, nền tối, CI, deploy bằng Docker |
 
 ## A. Đang lỗi hoặc chưa ổn
 
 | Mục | Vấn đề | Hướng làm |
 |---|---|---|
-| A1 | **AI lúc được lúc không.** Gemini miễn phí hay quá tải; có lần cả 4 tính năng đều lỗi | Đã viết phần tự chuyển sang model nhẹ hơn (commit `12406cb`). Cần bấm Manual Deploy trên Render rồi thử lại với Google thật |
-| A2 | **Phỏng vấn thử bằng AI chưa chạy thành công lần nào** với Gemini thật. Chấm JD và đọc hóa đơn đã chạy đúng, mất khoảng 36 giây | Thử lại sau A1 |
-| A3 | **Ghi nhanh ở Ví có thể chờ tới 1 phút** khi gặp tên món lạ, vì phải đợi AI đoán nhóm | Sau A1 còn chậm thì cho hiện form ngay, AI đoán nhóm sau |
+| A1 | **AI đôi khi vẫn lỗi** nếu cả hai model Gemini cùng quá tải. Lần thử 15/12 sau khi có model dự phòng: cả 4 tính năng đều chạy | Bấm lại sau ít phút. Hay gặp thì đổi model hoặc dùng gói trả phí |
+| A3 | **Ghi nhanh ở Ví vẫn có thể chờ hơn 20 giây** khi gặp tên món lạ và model chính không trả lời kịp | Cho hiện form ngay, AI đoán nhóm sau; hoặc hỏi thẳng model nhẹ |
 | A4 | **Render không tự cập nhật** khi có code mới, phải bấm Manual Deploy | Nối Render với tài khoản GitHub, bật Auto-Deploy |
 | A5 | Mở link mà không tick "Ghi nhớ" thì đăng xuất luôn **các tab khác** đang mở | Cố ý làm vậy để mở link là hỏi đăng nhập. Thấy phiền thì đổi |
 | A6 | Một lần CI chạy image mất 14 phút, gần chạm giới hạn 15 phút. Chưa rõ nguyên nhân | Theo dõi; lặp lại thì tìm tiếp |
@@ -53,12 +53,12 @@ Ghi ngày 15/12/2026. Muốn làm tiếp thì nói số mục, ví dụ "làm m�
 
 ## Việc Dũng tự làm
 
-- [ ] Bấm Manual Deploy trên Render để có bản sửa AI (A1)
+- [x] Bấm Manual Deploy trên Render để có bản sửa AI
 - [ ] Tạo tài khoản trên web, lưu mật khẩu, điền tên GitHub
 - [ ] Thêm 4 chứng chỉ Coursera đã có ở trang Lộ trình, vì cần ngày cấp chính xác
 
 ## Gợi ý thứ tự
 
-A1 và A2, rồi B4, B3, B2, B1. Phần còn lại tùy lúc dùng thấy cần.
+A3, rồi B4, B3, B2, B1. Phần còn lại tùy lúc dùng thấy cần.
 
 Xem thêm: [plan.md](plan.md), [decisions.md](decisions.md), [deploy.md](deploy.md).
