@@ -4,7 +4,7 @@ Web app nhiều người dùng, mỗi người có dữ liệu riêng, gom vào 
 
 Đọc kèm: [architecture.md](architecture.md), [database.md](database.md), [ui-design.md](ui-design.md), bản vẽ [ui-mockup.html](ui-mockup.html).
 
-**Trạng thái (14/12/2026): code xong cả 4 đợt, Dũng chưa dùng thử.** Mục còn trống là mục chưa kiểm tra được với dịch vụ thật hoặc chưa làm, lý do ghi ngay cạnh. Các chỗ tự quyết nằm trong [decisions.md](decisions.md).
+**Trạng thái (14/12/2026): code xong cả 4 đợt, Dũng chưa dùng thử.** Mục còn trống là mục chưa kiểm tra được với dịch vụ thật hoặc chưa làm, lý do ghi ngay cạnh. Lỗi và việc còn lại nằm trong [status.md](status.md), các chỗ tự quyết trong [decisions.md](decisions.md).
 
 ## Đợt 1: khung dự án, Lộ trình, Xin việc
 
@@ -26,9 +26,9 @@ Cần có trước: Docker Desktop đang bật.
 
 Cần có trước: API key Gemini (hoặc Ollama trên máy), mật khẩu ứng dụng Gmail.
 
-- [ ] `IAiService` và hai bản cài đặt Gemini, Ollama; chọn bằng cấu hình *(Code xong, test với máy chủ giả; chưa gọi Gemini hay Ollama thật.)*
+- [ ] `IAiService` và hai bản cài đặt Gemini, Ollama; chọn bằng cấu hình *(Gemini đã chạy thật; chưa thử Ollama.)*
 - [x] Lưu các phiên bản CV (dạng chữ), che số điện thoại và email trước khi gửi AI
-- [ ] Chấm JD so với CV: điểm 0–100, kỹ năng đã có, còn thiếu, gợi ý sửa *(Code và giao diện xong, chưa chạy với AI thật.)*
+- [x] Chấm JD so với CV: điểm 0–100, kỹ năng đã có, còn thiếu, gợi ý sửa *(Đã chạy với Gemini thật, nhưng gói miễn phí hay quá tải.)*
 - [x] Giới hạn số lần gọi AI mỗi ngày; không gọi lại khi CV và JD không đổi
 - [x] Lịch học: buổi học, lịch thi, deadline, phỏng vấn; xem theo ngày và tuần
 - [x] Ngày phỏng vấn bên Xin việc tự hiện trong Lịch học
@@ -41,7 +41,7 @@ Cần có trước: API key Gemini (hoặc Ollama trên máy), mật khẩu ứn
 - [x] Thêm/sửa/xóa khoản chi, nhóm chi tiêu, ngân sách tháng
 - [x] Ghi nhanh: "cơm tấm 35k" thành tên, 35.000đ, nhóm Ăn uống. Đọc số tiền bằng code, AI chỉ đoán nhóm
 - [x] Biểu đồ theo nhóm và theo tháng, cảnh báo khi dùng 80% và 100% ngân sách
-- [ ] Chụp hóa đơn, AI đọc ra số tiền và cửa hàng. Làm cuối, bỏ được nếu thiếu thời gian *(Code và giao diện xong, chưa chạy với AI thật.)*
+- [x] Chụp hóa đơn, AI đọc ra số tiền và cửa hàng. Làm cuối, bỏ được nếu thiếu thời gian *(Đã chạy với Gemini thật, nhưng gói miễn phí hay quá tải.)*
 
 **Xong khi:** "35k", "35.000", "1tr2" đều ra đúng số tiền; người dùng luôn xác nhận trước khi lưu.
 
@@ -50,7 +50,7 @@ Cần có trước: API key Gemini (hoặc Ollama trên máy), mật khẩu ứn
 Cần có trước: chọn nơi deploy và có tài khoản ở đó.
 
 - [x] Ngân hàng câu hỏi phỏng vấn và câu trả lời
-- [ ] AI phỏng vấn thử theo JD, chấm và góp ý từng câu *(Code và giao diện xong, chưa chạy với AI thật.)*
+- [ ] AI phỏng vấn thử theo JD, chấm và góp ý từng câu *(Code xong, chưa chạy thành công với Gemini thật.)*
 - [x] Số commit từ GitHub API, tự tick LeetCode mỗi ngày
 - [x] Build React chung vào image Docker của API, deploy: https://dunghub-demo.onrender.com
 - [x] ~~Bản demo riêng chỉ có dữ liệu giả~~ Bỏ ngày 15/12/2026, thay bằng web thật: đăng ký, hồ sơ, đổi mật khẩu, xóa tài khoản
