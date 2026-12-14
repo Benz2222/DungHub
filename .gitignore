@@ -1,0 +1,25 @@
+# Riêng tư
+private/
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+*.pfx
+.claude/settings.local.json
+
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+.vs/
+
+# Frontend
+node_modules/
+dist/
+coverage/
+
+# Khác
+*.log
+.DS_Store
+Thumbs.db

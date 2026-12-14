@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DungHub: bản vẽ giao diện</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+<style>
+body{margin:0;padding:24px;background:#E6F1FB;font-family:"Segoe UI",system-ui,sans-serif}
+#app{max-width:860px;margin:0 auto}
+button,input{font:inherit}button{cursor:pointer;padding:8px 12px}
+input[type=text]{padding:8px 10px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+*{box-sizing:border-box}
+</style>
+</head>
+<body>
+<h2 class="sr-only">Bản vẽ giao diện DungHub nền xanh dương, gồm năm màn hình: Hôm nay, Lộ trình, Xin việc, Lịch học và Ví, dùng dữ liệu mẫu.</h2>
+<style>
+#app{display:grid;grid-template-columns:140px minmax(0,1fr);border-radius:16px;overflow:hidden;background:#185FA5;color:#042C53;font-size:13px;line-height:1.5}
+#app nav{background:#042C53;padding:16px 8px;color:#fff}
+#app nav button{display:flex;align-items:center;gap:8px;width:100%;border:none;background:transparent;color:#B5D4F4;text-align:left;font-size:13px;padding:9px 8px;margin-bottom:4px;border-radius:8px}
+#app nav button[aria-current=page]{background:#378ADD;color:#042C53;font-weight:500}
+#app section{padding:18px}
+#app h3{margin:0 0 14px;font-size:20px;color:#fff;font-weight:500}
+#app h4{margin:0 0 8px;font-size:14px;font-weight:500;color:#042C53;display:flex;align-items:center;gap:6px}
+#app .c{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+#app .k{border-radius:12px;padding:12px}#app .k b{display:block;font-size:24px;font-weight:500;line-height:1.3}
+#app .r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
+#app .m{color:#5F5E5A;font-size:12px}#app .w{color:#E6F1FB;font-size:12px}
+#app .b{font-size:12px;padding:2px 8px;border-radius:8px;white-space:nowrap}
+#app .bar{height:8px;border-radius:4px;background:#E6F1FB;overflow:hidden;margin:8px 0}#app .bar i{display:block;height:100%}
+#app .g{display:grid;gap:10px}#app label{display:flex;align-items:center;gap:8px;padding:5px 0;color:#042C53}#app input[type=checkbox]{accent-color:#185FA5}
+#app .p{background:#FAC775;color:#412402;border:none;border-radius:8px;font-weight:500}
+.vi{background:#EEEDFE;color:#3C3489}.co{background:#FAECE7;color:#712B13}.te{background:#E1F5EE;color:#085041}.am{background:#FAEEDA;color:#633806}.re{background:#FCEBEB;color:#791F1F}.bl{background:#E6F1FB;color:#0C447C}
+</style>
+<div id="app">
+<nav aria-label="Menu chính">
+<div style="font-size:17px;font-weight:500;padding:0 8px 16px;color:#fff">Dung<span style="color:#FAC775">Hub</span></div>
+<button data-s="home" aria-current="page"><i class="ti ti-home" aria-hidden="true"></i>Hôm nay</button>
+<button data-s="road"><i class="ti ti-map" aria-hidden="true"></i>Lộ trình</button>
+<button data-s="job"><i class="ti ti-briefcase" aria-hidden="true"></i>Xin việc</button>
+<button data-s="cal"><i class="ti ti-calendar" aria-hidden="true"></i>Lịch học</button>
+<button data-s="wal"><i class="ti ti-wallet" aria-hidden="true"></i>Ví</button>
+<div class="w" style="padding:16px 8px 0">Dữ liệu mẫu</div>
+</nav>
+<main>
+<section id="home">
+<h3>Chào Dũng, hôm nay 14/12</h3>
+<div class="g" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px">
+<div class="k vi"><i class="ti ti-map" style="font-size:20px" aria-hidden="true"></i><b>3/8</b>Lộ trình tuần 1</div>
+<div class="k co"><i class="ti ti-briefcase" style="font-size:20px" aria-hidden="true"></i><b>3</b>Đơn đang chờ</div>
+<div class="k am"><i class="ti ti-wallet" style="font-size:20px" aria-hidden="true"></i><b>1,24tr</b>Đã chi tháng này</div>
+</div>
+<div class="c"><h4><i class="ti ti-checklist" style="color:#534AB7" aria-hidden="true"></i>Nên làm hôm nay</h4>
+<label><input type="checkbox" checked>Thi SQL (Basic) trên HackerRank</label>
+<label><input type="checkbox">Nộp Financial Aid trên Coursera</label>
+<label><input type="checkbox">Ôn câu hỏi phỏng vấn cho Công ty B</label></div>
+<div class="c"><h4><i class="ti ti-clock" style="color:#0F6E56" aria-hidden="true"></i>Sắp tới</h4>
+<div class="r"><span>Nộp bài SWP391</span><span class="b re">Ngày mai</span></div>
+<div class="r"><span>Phỏng vấn Công ty B</span><span class="b am">Thứ Năm, 14:00</span></div></div>
+<div class="g" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="k bl"><i class="ti ti-brand-github" aria-hidden="true"></i> 12 commit tuần này</div>
+<div class="k te"><i class="ti ti-flame" aria-hidden="true"></i> LeetCode 4 ngày liên tục</div></div>
+</section>
+<section id="road">
+<h3>Lộ trình 12 tuần</h3>
+<div class="c"><div class="r" style="padding:0"><h4 style="margin:0">Tuần 1: chứng chỉ nhanh</h4><span class="b vi">Đang học</span></div>
+<div class="bar"><i style="width:38%;background:#7F77DD"></i></div>
+<label><input type="checkbox" checked>C# (Basic)</label>
+<label><input type="checkbox" checked>SQL (Basic)</label>
+<label><input type="checkbox" checked>GitHub Student Pack</label>
+<label><input type="checkbox">REST API (Intermediate)</label>
+<label><input type="checkbox">Postman Student Expert</label>
+<div class="m">và 3 việc khác</div></div>
+<div class="c r"><span>Tuần 2–3: SQL và database</span><span class="b bl">0/4</span></div>
+<div class="c r"><span>Tuần 4–5: .NET nâng cao, bảo mật</span><span class="b bl">0/3</span></div>
+</section>
+<section id="job">
+<div class="r" style="padding:0 0 14px"><h3 style="margin:0">Xin việc</h3><button class="p"><i class="ti ti-plus" aria-hidden="true"></i> Thêm đơn</button></div>
+<div class="g" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px">
+<div class="k bl" style="padding:8px"><div style="font-weight:500;margin-bottom:6px">Đã nộp</div><div class="c" style="padding:8px;margin-bottom:8px">Công ty A<div class="m">Backend .NET</div></div><div class="c" style="padding:8px;margin:0">Công ty C<div class="m">Java fresher</div></div></div>
+<div class="k am" style="padding:8px"><div style="font-weight:500;margin-bottom:6px">Phỏng vấn</div><div class="c" style="padding:8px;margin:0">Công ty B<div class="m">Backend .NET</div></div></div>
+<div class="k te" style="padding:8px"><div style="font-weight:500;margin-bottom:6px">Offer</div>Chưa có</div>
+<div class="k re" style="padding:8px"><div style="font-weight:500;margin-bottom:6px">Trượt</div><div class="c" style="padding:8px;margin:0">Công ty D<div class="m">Fullstack</div></div></div>
+</div>
+<div class="c"><h4>Công ty B: CV so với JD</h4>
+<div class="r"><span>Độ phù hợp</span><span style="font-size:24px;font-weight:500;color:#0F6E56">72/100</span></div>
+<div class="bar"><i style="width:72%;background:#1D9E75"></i></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px"><span class="b te">C#</span><span class="b te">PostgreSQL</span><span class="b te">Docker</span><span class="b re">Thiếu Angular</span><span class="b re">Thiếu Kubernetes</span></div>
+<button class="p"><i class="ti ti-message" aria-hidden="true"></i> Phỏng vấn thử</button></div>
+</section>
+<section id="cal">
+<div class="r" style="padding:0 0 14px"><h3 style="margin:0">Lịch học</h3><button class="p"><i class="ti ti-plus" aria-hidden="true"></i> Thêm lịch</button></div>
+<div class="c"><h4>Thứ Hai, 14/12</h4><div class="r"><span>Học SWP391</span><span class="b bl">07:30, phòng 301</span></div></div>
+<div class="c"><h4>Thứ Ba, 15/12</h4><div class="r"><span>Nộp bài SWP391</span><span class="b re">Deadline 23:59</span></div></div>
+<div class="c"><h4>Thứ Năm, 17/12</h4><div class="r"><span>Phỏng vấn Công ty B</span><span class="b am">14:00</span></div><div class="m"><i class="ti ti-bell" aria-hidden="true"></i> Nhắc trước 1 ngày</div></div>
+</section>
+<section id="wal">
+<h3>Ví tháng 12</h3>
+<div class="c"><div class="r" style="padding:0"><span style="font-size:24px;font-weight:500">1.240.000đ</span><span class="m">trên 3.000.000đ</span></div>
+<div class="bar" style="display:flex"><i style="width:22.7%;background:#D85A30"></i><i style="width:13.3%;background:#7F77DD"></i><i style="width:5.3%;background:#1D9E75"></i></div>
+<div class="r"><span class="b co">Ăn uống</span><span>680.000đ</span></div><div class="r"><span class="b vi">KTX</span><span>400.000đ</span></div><div class="r"><span class="b te">Đi lại</span><span>160.000đ</span></div></div>
+<div class="c"><h4>Ghi nhanh</h4>
+<div style="display:flex;gap:8px"><input type="text" aria-label="Khoản chi" value="cơm tấm 35k" style="flex:1;min-width:0;background:#fff;color:#042C53;border:0.5px solid #85B7EB"><button aria-label="Chụp hóa đơn" style="color:#0C447C;background:#E6F1FB;border:none"><i class="ti ti-camera" aria-hidden="true"></i></button></div>
+<div class="r" style="margin-top:8px"><span>Cơm tấm, 35.000đ <span class="b co">Ăn uống</span></span><button class="p">Lưu</button></div></div>
+</section>
+</main>
+</div>
+<script>
+const nav=[...document.querySelectorAll('#app nav button')],secs=[...document.querySelectorAll('#app section')];
+function go(id){secs.forEach(s=>{s.style.display=s.id===id?'block':'none'});nav.forEach(b=>b.dataset.s===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+nav.forEach(b=>b.addEventListener('click',()=>go(b.dataset.s)));
+go('home');
+</script>
+</body>
+</html>

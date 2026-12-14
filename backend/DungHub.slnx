@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DungHub.Api/DungHub.Api.csproj" />
+    <Project Path="src/DungHub.Business/DungHub.Business.csproj" />
+    <Project Path="src/DungHub.Data/DungHub.Data.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DungHub.Tests/DungHub.Tests.csproj" />
+  </Folder>
+</Solution>

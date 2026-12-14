@@ -1,0 +1,89 @@
+/* Every colour in the app is defined here. Roles and light values come from docs/ui-design.md. */
+:root {
+  color-scheme: light;
+  --page: #185fa5;
+  --page-line: rgb(255 255 255 / 5%);
+  --on-page: #ffffff;
+  --on-page-soft: #dceafa;
+  --nav: #042c53;
+  --nav-ink: #b5d4f4;
+  --nav-active: #378add;
+  --nav-active-ink: #021a33;
+  --card: #ffffff;
+  --ink: #042c53;
+  --ink-soft: #5f5e5a;
+  --line: #d5e3f1;
+  --field: #ffffff;
+  --field-line: #6d93b8;
+  --action: #fac775;
+  --action-hover: #f7b850;
+  --action-ink: #412402;
+  --focus-on-card: #185fa5;
+  --focus-on-page: #fac775;
+  --backdrop: rgb(2 21 41 / 60%);
+
+  --purple-bg: #eeedfe;
+  --purple-ink: #3c3489;
+  --purple-mark: #7f77dd;
+  --orange-bg: #faece7;
+  --orange-ink: #712b13;
+  --orange-mark: #d85a30;
+  --green-bg: #e1f5ee;
+  --green-ink: #085041;
+  --green-mark: #1d9e75;
+  --yellow-bg: #faeeda;
+  --yellow-ink: #633806;
+  --yellow-mark: #ba7517;
+  --red-bg: #fcebeb;
+  --red-ink: #791f1f;
+  --red-mark: #e24b4a;
+  --blue-bg: #e6f1fb;
+  --blue-ink: #0c447c;
+  --blue-mark: #378add;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #04213f;
+  --page-line: rgb(255 255 255 / 3%);
+  --on-page-soft: #b5d4f4;
+  --nav: #021529;
+  --card: #0b3a66;
+  --ink: #eef5fc;
+  --ink-soft: #b3cbe3;
+  --line: #22527f;
+  --field: #072c50;
+  --field-line: #6f9cc7;
+  --focus-on-card: #fac775;
+
+  --purple-bg: #322d6e;
+  --purple-ink: #e2dffd;
+  --purple-mark: #a19bea;
+  --orange-bg: #5c2916;
+  --orange-ink: #fcdfd4;
+  --orange-mark: #ea7f5a;
+  --green-bg: #0a4d3e;
+  --green-ink: #cdf1e4;
+  --green-mark: #3cbf93;
+  --yellow-bg: #573a0d;
+  --yellow-ink: #fbe6c1;
+  --yellow-mark: #dd9a3a;
+  --red-bg: #642323;
+  --red-ink: #fbd9d9;
+  --red-mark: #f07a79;
+  --blue-bg: #11508c;
+  --blue-ink: #dcebfb;
+  --blue-mark: #6db1f2;
+}
+
+/* A component sets data-tone and reads these three, so one rule covers all six colours. */
+[data-tone='purple'] { --tone-bg: var(--purple-bg); --tone-ink: var(--purple-ink); --tone-mark: var(--purple-mark); }
+[data-tone='orange'] { --tone-bg: var(--orange-bg); --tone-ink: var(--orange-ink); --tone-mark: var(--orange-mark); }
+[data-tone='green'] { --tone-bg: var(--green-bg); --tone-ink: var(--green-ink); --tone-mark: var(--green-mark); }
+[data-tone='yellow'] { --tone-bg: var(--yellow-bg); --tone-ink: var(--yellow-ink); --tone-mark: var(--yellow-mark); }
+[data-tone='red'] { --tone-bg: var(--red-bg); --tone-ink: var(--red-ink); --tone-mark: var(--red-mark); }
+[data-tone='blue'] { --tone-bg: var(--blue-bg); --tone-ink: var(--blue-ink); --tone-mark: var(--blue-mark); }

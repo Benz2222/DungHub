@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/bin
+**/obj
+**/TestResults
+**/.env*
+**/appsettings.Local.json
+.git
+.claude
+private
