@@ -2,7 +2,7 @@
 
 ## Demo trên Render và Neon (miễn phí)
 
-Đang chạy: https://dunghub-demo.onrender.com. Render tự deploy lại khi nhánh `main` có commit mới. Cấu hình nằm sẵn trong [render.yaml](../render.yaml).
+Đang chạy: https://dunghub-demo.onrender.com. Khi nhánh `main` có commit mới mà Render không tự cập nhật, vào service `dunghub-demo`, bấm **Manual Deploy → Deploy latest commit**. Cấu hình nằm sẵn trong [render.yaml](../render.yaml).
 
 1. Vào [neon.com](https://neon.com), tạo project PostgreSQL ở Singapore (đã chạy được trên 17 và 18). Bấm **Connect**, tắt **Connection pooling**, chọn dạng **.NET**, copy chuỗi kết nối.
 2. Mở https://render.com/deploy?repo=https://github.com/Benz2222/DungHub và đăng nhập.
