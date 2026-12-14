@@ -72,6 +72,7 @@ builder.Services.AddAntiforgery(options =>
 {
     options.HeaderName = CsrfFilter.HeaderName;
     options.Cookie.Name = "dunghub.csrf";
+    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
     options.Cookie.SameSite = SameSiteMode.Strict;
 });
 builder.Services.AddRateLimiter(options =>
