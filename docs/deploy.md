@@ -2,9 +2,9 @@
 
 ## Demo trên Render và Neon (miễn phí)
 
-Cấu hình nằm sẵn trong [render.yaml](../render.yaml).
+Đang chạy: https://dunghub-demo.onrender.com. Render tự deploy lại khi nhánh `main` có commit mới. Cấu hình nằm sẵn trong [render.yaml](../render.yaml).
 
-1. Vào [neon.com](https://neon.com), tạo project PostgreSQL 17 ở Singapore. Bấm **Connect**, tắt **Connection pooling**, chọn dạng **.NET**, copy chuỗi kết nối.
+1. Vào [neon.com](https://neon.com), tạo project PostgreSQL ở Singapore (đã chạy được trên 17 và 18). Bấm **Connect**, tắt **Connection pooling**, chọn dạng **.NET**, copy chuỗi kết nối.
 2. Mở https://render.com/deploy?repo=https://github.com/Benz2222/DungHub và đăng nhập.
 3. Dán chuỗi đó vào ô `ConnectionStrings__Default`, rồi bấm nút tạo. Không lưu chuỗi này vào repo.
 4. Chờ build xong, mở link `onrender.com` và kiểm tra có dải vàng "Bản demo".

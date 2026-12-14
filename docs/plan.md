@@ -52,7 +52,7 @@ Cần có trước: chọn nơi deploy và có tài khoản ở đó.
 - [x] Ngân hàng câu hỏi phỏng vấn và câu trả lời
 - [ ] AI phỏng vấn thử theo JD, chấm và góp ý từng câu *(Code và giao diện xong, mới chạy với AI mô phỏng.)*
 - [x] Số commit từ GitHub API, tự tick LeetCode mỗi ngày
-- [ ] Build React chung vào image Docker của API, deploy *(Image build và chạy được trên máy; có sẵn `render.yaml`, chưa deploy.)*
+- [x] Build React chung vào image Docker của API, deploy: https://dunghub-demo.onrender.com
 - [x] Bản demo riêng chỉ có dữ liệu giả
 - [x] README tiếng Anh: ảnh chụp, kiến trúc, cách chạy
 

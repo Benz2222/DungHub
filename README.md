@@ -4,6 +4,8 @@
 
 A personal dashboard for a student looking for a first backend job. It keeps a 12-week learning roadmap, job applications, a study schedule and spending in one place, with optional AI help. The interface is in Vietnamese.
 
+**[Live demo](https://dunghub-demo.onrender.com)**: choose "Vào xem bản demo", no account needed. It uses fake data and simulated AI. The free server sleeps when idle, so the first visit can take about a minute.
+
 ![Today page](docs/images/today.png)
 
 | Job application with CV and JD comparison | Wallet |
