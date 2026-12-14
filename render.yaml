@@ -1,0 +1,20 @@
+# Public demo on Render: fake data and simulated AI only. See docs/deploy.md.
+services:
+  - type: web
+    name: dunghub-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      # Render asks for this value when the Blueprint is created. It is never stored in the repo.
+      - key: ConnectionStrings__Default
+        sync: false
+      - key: Demo__Enabled
+        value: "true"
+      - key: Ai__Provider
+        value: Demo
+      - key: PORT
+        value: "8080"
+      - key: ASPNETCORE_FORWARDEDHEADERS_ENABLED
+        value: "true"
