@@ -11,7 +11,7 @@ Web app cá nhân, một người dùng, gom vào một chỗ: lộ trình học
 Cần có trước: Docker Desktop đang bật.
 
 - [x] Solution .NET 3 lớp, project test, frontend Vite, PostgreSQL trong Docker
-- [ ] CI trên GitHub Actions: build và test cả backend lẫn frontend *(Chưa có.)*
+- [x] CI trên GitHub Actions: build và test cả backend lẫn frontend
 - [x] Đăng nhập, đăng xuất. Không có đăng ký công khai; tài khoản duy nhất tạo từ user-secrets
 - [x] Khung giao diện: menu, 5 trang, dùng được trên điện thoại. Trang chưa làm ghi "Sắp có"
 - [x] Lộ trình: nhập một lần từ `docs/roadmap-seed.md`, sau đó database là nguồn chính
@@ -51,8 +51,8 @@ Cần có trước: chọn nơi deploy và có tài khoản ở đó.
 
 - [x] Ngân hàng câu hỏi phỏng vấn và câu trả lời
 - [ ] AI phỏng vấn thử theo JD, chấm và góp ý từng câu *(Code và giao diện xong, mới chạy với AI mô phỏng.)*
-- [ ] Số commit từ GitHub API, tự tick LeetCode mỗi ngày *(Tick LeetCode xong; phần commit mới test với máy chủ giả.)*
-- [ ] Build React chung vào image Docker của API, deploy *(Image build và chạy được trên máy; chưa deploy.)*
+- [x] Số commit từ GitHub API, tự tick LeetCode mỗi ngày
+- [ ] Build React chung vào image Docker của API, deploy *(Image build và chạy được trên máy; có sẵn `render.yaml`, chưa deploy.)*
 - [x] Bản demo riêng chỉ có dữ liệu giả
 - [x] README tiếng Anh: ảnh chụp, kiến trúc, cách chạy
 

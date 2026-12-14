@@ -1,6 +1,19 @@
 # Deploy
 
-Chưa deploy. Image chạy được ở bất kỳ nơi nào nhận Docker và có PostgreSQL 17. Chạy **hai bản tách nhau**: bản thật và bản demo, mỗi bản một database.
+## Demo trên Render và Neon (miễn phí)
+
+Cấu hình nằm sẵn trong [render.yaml](../render.yaml).
+
+1. Vào [neon.com](https://neon.com), tạo project PostgreSQL 17 ở Singapore. Bấm **Connect**, tắt **Connection pooling**, chọn dạng **.NET**, copy chuỗi kết nối.
+2. Mở https://render.com/deploy?repo=https://github.com/Benz2222/DungHub và đăng nhập.
+3. Dán chuỗi đó vào ô `ConnectionStrings__Default`, rồi bấm nút tạo. Không lưu chuỗi này vào repo.
+4. Chờ build xong, mở link `onrender.com` và kiểm tra có dải vàng "Bản demo".
+
+App ngủ sau 15 phút không có người vào; lần mở sau chờ khoảng một phút.
+
+## Nơi khác
+
+Image chạy được ở bất kỳ nơi nào nhận Docker và có PostgreSQL 17. Chạy **hai bản tách nhau**: bản thật và bản demo, mỗi bản một database.
 
 ## Biến môi trường
 

@@ -6,8 +6,8 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 
 1. **AI đang tắt** (`Ai:Provider = None`). Điều khoản gói miễn phí của Gemini ghi Google dùng nội dung gửi lên để cải thiện sản phẩm, người của họ có thể đọc, và khuyên không gửi thông tin cá nhân. App che email và số điện thoại, **không che tên, địa chỉ, trường học**. Muốn kín hẳn thì dùng Ollama chạy trên máy.
 2. **4 chứng chỉ Coursera đã có chưa được nhập**, vì file lộ trình chỉ ghi tháng còn app cần ngày chính xác. Thêm tay ở trang Lộ trình.
-3. **Chưa deploy**, vì chưa chọn nơi và chưa có tài khoản. Image đã chạy được trên máy; xem [deploy.md](deploy.md).
-4. **Chưa có CI.** Công cụ Claude Code chặn lệnh có chứa bước tạo workflow, nên mục này còn để trống trong plan.
+3. **Deploy chọn Render (app) và Neon (PostgreSQL), chỉ đưa bản demo lên.** Render miễn phí nhưng database của nó hết hạn sau 30 ngày nên dùng Neon. Cần Dũng tự tạo tài khoản; xem [deploy.md](deploy.md).
+4. **CI có 3 job:** test backend, test frontend, và chạy thử image demo tới khi `/health` đạt.
 
 ## Phạm vi và kiến trúc
 

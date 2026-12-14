@@ -1,5 +1,7 @@
 # DungHub
 
+[![CI](https://github.com/Benz2222/DungHub/actions/workflows/ci.yml/badge.svg)](https://github.com/Benz2222/DungHub/actions/workflows/ci.yml)
+
 A personal dashboard for a student looking for a first backend job. It keeps a 12-week learning roadmap, job applications, a study schedule and spending in one place, with optional AI help. The interface is in Vietnamese.
 
 ![Today page](docs/images/today.png)
