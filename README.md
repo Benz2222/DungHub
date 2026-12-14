@@ -2,13 +2,13 @@
 
 [![CI](https://github.com/Benz2222/DungHub/actions/workflows/ci.yml/badge.svg)](https://github.com/Benz2222/DungHub/actions/workflows/ci.yml)
 
-A personal dashboard for a student looking for a first backend job. It keeps a 12-week learning roadmap, job applications, a study schedule and spending in one place, with optional AI help. The interface is in Vietnamese.
+A web app for students looking for a first backend job. It keeps a 12-week learning roadmap, job applications, a study schedule and spending in one place, with optional AI help. The interface is in Vietnamese.
 
-**[Live demo](https://dunghub-demo.onrender.com)**: choose "Vào xem bản demo", no account needed. It uses fake data and simulated AI. The free server sleeps when idle, so the first visit can take about a minute.
+**[Open the app](https://dunghub-demo.onrender.com)** and create an account. Every account has its own data. The free server sleeps when idle, so the first visit can take about a minute.
 
 ![Today page](docs/images/today.png)
 
-| Job application with CV and JD comparison | Wallet |
+| Job application | Wallet |
 |---|---|
 | ![Job application](docs/images/job-detail.png) | ![Wallet](docs/images/wallet.png) |
 
@@ -21,12 +21,12 @@ A personal dashboard for a student looking for a first backend job. It keeps a 1
 
 </details>
 
-All screenshots use fake demo data.
+The screenshots show made-up data.
 
 ## Features
 
 - **Today**: what to do next, upcoming events, missed reminders, commits this week and LeetCode streak.
-- **Roadmap**: phases, tasks, progress and certificates, imported once from a Markdown file.
+- **Roadmap**: phases, tasks, progress and certificates, ready to use when you sign up.
 - **Jobs**: application board with status history, CV versions, CV-to-JD scoring, a question bank and mock interviews.
 - **Schedule**: classes, exams, deadlines and interviews, with email reminders one or two days ahead.
 - **Wallet**: quick entry such as `cơm tấm 35k` or `1tr2`, budgets, charts and receipt reading.
@@ -49,22 +49,20 @@ flowchart LR
 Arrows between projects are compile-time references. `Business` does not know about `Data`, so tests can replace AI, email and GitHub with fakes.
 
 - **Data isolation**: a global query filter limits every query to the signed-in user.
-- **Sign-in**: HttpOnly, SameSite cookie with CSRF tokens, lockout and rate limiting. There is no public registration.
+- **Sign-in**: HttpOnly, SameSite cookie with CSRF tokens, lockout and rate limiting. Anyone can sign up, change their password and delete their account with all its data.
 - **Reminders**: Hangfire jobs stored in PostgreSQL. A reminder is claimed before it is sent, so overlapping jobs do not send it twice.
 - **AI output is untrusted**: responses must match a JSON schema and are validated. Email addresses and phone numbers are masked before text is sent.
 
 **Stack**: .NET 10, ASP.NET Core, EF Core 10, PostgreSQL 17, Hangfire, React 19, TypeScript, Vite, TanStack Query, xUnit v3, Testcontainers, Vitest, Docker.
 
-## Run the demo
-
-You need Docker. The demo has its own database, fake data and simulated AI.
+## Run with Docker
 
 ```powershell
 Copy-Item .env.example .env   # then set DB_PASSWORD to any long random value
 docker compose --profile app up -d --build
 ```
 
-Open http://localhost:8080 and choose "Vào xem bản demo".
+Open http://localhost:8080 and create an account.
 
 ## Develop
 
@@ -95,7 +93,7 @@ Set these with `dotnet user-secrets set "<key>" "<value>" --project backend/src/
 | Gemini | `Ai:Provider` = `Gemini`, `Ai:Gemini:ApiKey` |
 | Ollama | `Ai:Provider` = `Ollama`, `Ai:Ollama:Model` |
 | Gmail reminders | `Email:Username`, `Email:Password` (an app password) |
-| GitHub commits | `GitHub:Username`, and `GitHub:Token` to include private repositories |
+| GitHub commits | No setup: each user enters a GitHub name under "Tài khoản". `GitHub:Token` is optional and raises the request limit |
 
 Names, addresses and schools are not masked. Check the provider's data terms before using a real CV.
 

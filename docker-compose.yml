@@ -1,5 +1,5 @@
 # Local development: `docker compose up -d` starts only the database.
-# `docker compose --profile app up -d --build` also runs the production image in demo mode at http://localhost:8080.
+# `docker compose --profile app up -d --build` also runs the production image, with its own database, at http://localhost:8080.
 name: dunghub
 
 services:
@@ -19,32 +19,33 @@ services:
       timeout: 3s
       retries: 20
 
-  demo-db:
+  app-db:
     profiles: [app]
     image: postgres:17-alpine
     environment:
-      POSTGRES_DB: dunghub_demo
+      POSTGRES_DB: dunghub
       POSTGRES_USER: dunghub
       POSTGRES_PASSWORD: ${DB_PASSWORD:?Run scripts/setup-dev.ps1 first}
+    volumes:
+      - app-db-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U dunghub -d dunghub_demo"]
+      test: ["CMD-SHELL", "pg_isready -U dunghub -d dunghub"]
       interval: 5s
       timeout: 3s
       retries: 20
 
-  demo:
+  app:
     profiles: [app]
     build: .
     image: dunghub:local
     depends_on:
-      demo-db:
+      app-db:
         condition: service_healthy
     environment:
-      ConnectionStrings__Default: Host=demo-db;Database=dunghub_demo;Username=dunghub;Password=${DB_PASSWORD}
-      Demo__Enabled: "true"
-      Ai__Provider: Demo
+      ConnectionStrings__Default: Host=app-db;Database=dunghub;Username=dunghub;Password=${DB_PASSWORD}
     ports:
       - "127.0.0.1:8080:8080"
 
 volumes:
   db-data:
+  app-db-data:

@@ -6,8 +6,6 @@ public enum AiProvider
     Gemini,
     Ollama,
 
-    /// <summary>Canned answers built by code. For the public demo and for trying the UI without a key.</summary>
-    Demo,
 }
 
 public enum AiFeature

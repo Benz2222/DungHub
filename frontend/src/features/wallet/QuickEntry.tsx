@@ -54,7 +54,6 @@ export function QuickEntry({ categories }: { categories: Category[] }) {
           title="Xem lại rồi lưu"
           initial={draft}
           categories={categories}
-          note={draft.source === 'Receipt' && provider === 'Demo' ? 'Số liệu mô phỏng, không đọc từ ảnh của bạn.' : undefined}
           onSaved={() => setValue('')}
           onClose={() => setDraft(null)}
         />

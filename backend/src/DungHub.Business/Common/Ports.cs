@@ -42,11 +42,12 @@ public interface ICurrentUser
     Guid? Id { get; }
 }
 
-public sealed record AppUserInfo(Guid Id, string Email, string DisplayName);
+public sealed record AppUserInfo(Guid Id, string Email, string DisplayName, string? GitHubUsername = null);
 
 public interface IUserDirectory
 {
     Task<IReadOnlyList<AppUserInfo>> ListAsync(CancellationToken ct);
+    Task<string?> GetGitHubUsernameAsync(Guid userId, CancellationToken ct);
 }
 
 public interface IEmailSender

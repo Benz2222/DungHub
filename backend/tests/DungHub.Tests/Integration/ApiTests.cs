@@ -87,14 +87,6 @@ public class ApiTests(AppFixture app)
     }
 
     [Fact]
-    public async Task Demo_sign_in_is_off_outside_demo_mode()
-    {
-        var client = app.CreateClient();
-        await UseFreshCsrfToken(client);
-        Assert.Equal(HttpStatusCode.NotFound, (await client.PostAsync("/api/auth/demo", null, Ct)).StatusCode);
-    }
-
-    [Fact]
     public async Task Repeated_wrong_passwords_lock_the_account_then_hit_the_rate_limit()
     {
         var user = await app.NewUserAsync();

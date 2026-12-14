@@ -1,6 +1,6 @@
 # Plan DungHub
 
-Web app cá nhân, một người dùng, gom vào một chỗ: lộ trình học, xin việc, lịch học và chi tiêu. AI chỉ hỗ trợ.
+Web app nhiều người dùng, mỗi người có dữ liệu riêng, gom vào một chỗ: lộ trình học, xin việc, lịch học và chi tiêu. AI chỉ hỗ trợ.
 
 Đọc kèm: [architecture.md](architecture.md), [database.md](database.md), [ui-design.md](ui-design.md), bản vẽ [ui-mockup.html](ui-mockup.html).
 
@@ -12,7 +12,7 @@ Cần có trước: Docker Desktop đang bật.
 
 - [x] Solution .NET 3 lớp, project test, frontend Vite, PostgreSQL trong Docker
 - [x] CI trên GitHub Actions: build và test cả backend lẫn frontend
-- [x] Đăng nhập, đăng xuất. Không có đăng ký công khai; tài khoản duy nhất tạo từ user-secrets
+- [x] Đăng ký, đăng nhập, đăng xuất (ban đầu chỉ một tài khoản; Dũng đổi thành ai cũng đăng ký được ngày 15/12/2026)
 - [x] Khung giao diện: menu, 5 trang, dùng được trên điện thoại. Trang chưa làm ghi "Sắp có"
 - [x] Lộ trình: nhập một lần từ `docs/roadmap-seed.md`, sau đó database là nguồn chính
 - [x] Lộ trình: tick việc đã xong, % theo giai đoạn, thêm/sửa/xóa việc, lưu chứng chỉ (tên, nơi cấp, ngày, link)
@@ -28,7 +28,7 @@ Cần có trước: API key Gemini (hoặc Ollama trên máy), mật khẩu ứn
 
 - [ ] `IAiService` và hai bản cài đặt Gemini, Ollama; chọn bằng cấu hình *(Code xong, test với máy chủ giả; chưa gọi Gemini hay Ollama thật.)*
 - [x] Lưu các phiên bản CV (dạng chữ), che số điện thoại và email trước khi gửi AI
-- [ ] Chấm JD so với CV: điểm 0–100, kỹ năng đã có, còn thiếu, gợi ý sửa *(Code và giao diện xong, mới chạy với AI mô phỏng.)*
+- [ ] Chấm JD so với CV: điểm 0–100, kỹ năng đã có, còn thiếu, gợi ý sửa *(Code và giao diện xong, chưa chạy với AI thật.)*
 - [x] Giới hạn số lần gọi AI mỗi ngày; không gọi lại khi CV và JD không đổi
 - [x] Lịch học: buổi học, lịch thi, deadline, phỏng vấn; xem theo ngày và tuần
 - [x] Ngày phỏng vấn bên Xin việc tự hiện trong Lịch học
@@ -41,7 +41,7 @@ Cần có trước: API key Gemini (hoặc Ollama trên máy), mật khẩu ứn
 - [x] Thêm/sửa/xóa khoản chi, nhóm chi tiêu, ngân sách tháng
 - [x] Ghi nhanh: "cơm tấm 35k" thành tên, 35.000đ, nhóm Ăn uống. Đọc số tiền bằng code, AI chỉ đoán nhóm
 - [x] Biểu đồ theo nhóm và theo tháng, cảnh báo khi dùng 80% và 100% ngân sách
-- [ ] Chụp hóa đơn, AI đọc ra số tiền và cửa hàng. Làm cuối, bỏ được nếu thiếu thời gian *(Code và giao diện xong, mới chạy với AI mô phỏng.)*
+- [ ] Chụp hóa đơn, AI đọc ra số tiền và cửa hàng. Làm cuối, bỏ được nếu thiếu thời gian *(Code và giao diện xong, chưa chạy với AI thật.)*
 
 **Xong khi:** "35k", "35.000", "1tr2" đều ra đúng số tiền; người dùng luôn xác nhận trước khi lưu.
 
@@ -50,17 +50,17 @@ Cần có trước: API key Gemini (hoặc Ollama trên máy), mật khẩu ứn
 Cần có trước: chọn nơi deploy và có tài khoản ở đó.
 
 - [x] Ngân hàng câu hỏi phỏng vấn và câu trả lời
-- [ ] AI phỏng vấn thử theo JD, chấm và góp ý từng câu *(Code và giao diện xong, mới chạy với AI mô phỏng.)*
+- [ ] AI phỏng vấn thử theo JD, chấm và góp ý từng câu *(Code và giao diện xong, chưa chạy với AI thật.)*
 - [x] Số commit từ GitHub API, tự tick LeetCode mỗi ngày
 - [x] Build React chung vào image Docker của API, deploy: https://dunghub-demo.onrender.com
-- [x] Bản demo riêng chỉ có dữ liệu giả
+- [x] ~~Bản demo riêng chỉ có dữ liệu giả~~ Bỏ ngày 15/12/2026, thay bằng web thật: đăng ký, hồ sơ, đổi mật khẩu, xóa tài khoản
 - [x] README tiếng Anh: ảnh chụp, kiến trúc, cách chạy
 
-**Xong khi:** có link demo đưa vào CV được và không lộ dữ liệu thật.
+**Xong khi:** có link đưa vào CV được, người mới tự đăng ký dùng được và không thấy dữ liệu của người khác.
 
 ## Không làm
 
-Nhiều người dùng, app điện thoại riêng, tự lấy lịch từ FAP, tự lấy dữ liệu LeetCode, microservices, Redis, Kubernetes. Muốn thêm phải hỏi Dũng trước.
+App điện thoại riêng, tự lấy lịch từ FAP, tự lấy dữ liệu LeetCode, microservices, Redis, Kubernetes. Muốn thêm phải hỏi Dũng trước.
 
 ## Rủi ro đã biết
 

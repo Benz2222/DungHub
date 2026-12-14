@@ -1,4 +1,4 @@
-import { MutationCache, QueryCache, QueryClient, queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { MutationCache, QueryCache, QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, ApiError, forgetCsrfToken } from './client'
 import type {
   ApplicationDetail, ApplicationSummary, CvVersion, InterviewSession, InterviewSessionSummary,
@@ -38,27 +38,26 @@ function endSession(client: QueryClient) {
   client.removeQueries({ predicate: (q) => q.queryKey[0] !== sessionKey[0] })
 }
 
-const infoQuery = queryOptions({
-  queryKey: ['info'],
-  staleTime: Infinity,
-  queryFn: () => api.get<{ demoMode: boolean }>('/api/auth/info'),
-})
+const rememberKey = 'remember'
 
-/** True when the page was opened from a link or the address bar, false after a reload or the back button. */
-const openedFromLink = () => {
+/** True when the page was opened from another site or the address bar, false after a reload, the back button or one of our own links. */
+const openedFromOutside = () => {
   const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
-  return entry?.type === 'navigate'
+  return entry?.type === 'navigate' && !document.referrer.startsWith(location.origin)
 }
 
-/** The signed-in user, or null. The demo link always starts at the sign-in screen, even if the last visit is still signed in. */
+/** The signed-in user, or null. Opening the site asks to sign in again unless the user ticked "remember me". */
 export const useSession = () =>
   useQuery({
     queryKey: sessionKey,
     staleTime: Infinity,
-    queryFn: async ({ client }) => {
-      if (openedFromLink() && (await client.ensureQueryData(infoQuery)).demoMode) return null
+    queryFn: async () => {
       try {
-        return await api.get<SessionUser>('/api/auth/me')
+        const user = await api.get<SessionUser>('/api/auth/me')
+        if (!openedFromOutside() || localStorage.getItem(rememberKey)) return user
+        await api.post('/api/auth/logout')
+        forgetCsrfToken()
+        return null
       } catch (e) {
         if (e instanceof ApiError && e.status === 401) return null
         throw e
@@ -66,18 +65,33 @@ export const useSession = () =>
     },
   })
 
-export const useDemoMode = () => useQuery(infoQuery).data?.demoMode ?? false
-
-export function useSignIn() {
+/** Signs in, or creates an account and signs in to it. */
+function useEnter<T extends object>(path: string) {
   const client = useQueryClient()
   return useMutation({
-    mutationFn: (credentials: { email: string; password: string } | 'demo') =>
-      credentials === 'demo' ? api.post<SessionUser>('/api/auth/demo') : api.post<SessionUser>('/api/auth/login', credentials),
-    onSuccess: (user) => {
+    mutationFn: (form: T & { rememberMe: boolean }) => api.post<SessionUser>(path, form),
+    onSuccess: (user, { rememberMe }) => {
       forgetCsrfToken()
+      if (rememberMe) localStorage.setItem(rememberKey, '1')
+      else localStorage.removeItem(rememberKey)
       client.setQueryData(sessionKey, user)
     },
   })
+}
+export const useSignIn = () => useEnter<{ email: string; password: string }>('/api/auth/login')
+export const useRegister = () => useEnter<{ displayName: string; email: string; password: string }>('/api/auth/register')
+
+export function useSaveProfile() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (profile: { displayName: string; gitHubUsername: string | null }) => api.put<SessionUser>('/api/auth/me', profile),
+    onSuccess: (user) => client.setQueryData(sessionKey, user),
+  })
+}
+
+export function useDeleteAccount() {
+  const client = useQueryClient()
+  return useMutation({ mutationFn: (password: string) => api.post('/api/auth/me/delete', { password }), onSuccess: () => endSession(client) })
 }
 
 export function useSignOut() {

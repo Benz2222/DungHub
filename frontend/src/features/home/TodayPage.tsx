@@ -153,7 +153,7 @@ function CodingCard({ coding }: { coding: Coding }) {
               )}
             </>
           ) : (
-            <span className="grow muted">Chưa khai báo tài khoản GitHub trong cấu hình</span>
+            <span className="grow muted">Nhập tên GitHub trong mục Tài khoản để đếm commit</span>
           )}
         </li>
         <li>

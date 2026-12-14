@@ -14,13 +14,7 @@ using Microsoft.AspNetCore.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
 var configuration = builder.Configuration;
-var demo = configuration.GetValue<bool>("Demo:Enabled");
 var jobsEnabled = configuration.GetValue<bool>("Jobs:Enabled");
-
-if (demo && configuration.GetValue<AiProvider>("Ai:Provider") is AiProvider.Gemini or AiProvider.Ollama)
-{
-    throw new InvalidOperationException("The public demo must not use a real AI provider. Set Ai:Provider to Demo or None.");
-}
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddHttpContextAccessor();
@@ -28,7 +22,7 @@ builder.Services.AddScoped<CurrentUser>();
 builder.Services.AddScoped<ICurrentUser>(provider => provider.GetRequiredService<CurrentUser>());
 builder.Services.AddData(configuration);
 builder.Services.AddBusiness();
-builder.Services.AddOptions<DemoOptions>().BindConfiguration(DemoOptions.Section);
+builder.Services.AddScoped<AccountService>();
 
 // Sign-in: one cookie, kept valid across restarts by storing the keys in PostgreSQL.
 builder.Services.AddDataProtection().SetApplicationName("DungHub").PersistKeysToDbContext<AppDbContext>();
@@ -81,6 +75,9 @@ builder.Services.AddRateLimiter(options =>
     options.AddPolicy(AuthController.SignInLimit, context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
+    options.AddPolicy(AuthController.SignUpLimit, context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 20, Window = TimeSpan.FromMinutes(10) }));
 });
 
 builder.Services
@@ -132,9 +129,9 @@ app.UseAuthorization();
 app.MapControllers();
 app.MapHealthChecks("/health").AllowAnonymous();
 app.Map("/api/{**path}", () => Results.Problem(statusCode: StatusCodes.Status404NotFound, title: "Không tìm thấy"));
-if (jobsEnabled && !demo)
+if (jobsEnabled)
 {
-    app.MapHangfireDashboard("/hangfire", new DashboardOptions { Authorization = [new HangfireSetup.SignedInOnly()] });
+    app.MapHangfireDashboard("/hangfire", new DashboardOptions { Authorization = [new HangfireSetup.OwnerOnly(OwnerOptions.From(configuration))] });
 }
 
 app.MapFallbackToFile("index.html").AllowAnonymous();
@@ -143,7 +140,7 @@ await StartupTasks.RunAsync(app);
 if (jobsEnabled)
 {
     BackgroundJobs.Schedule(
-        app.Services.GetRequiredService<IRecurringJobManager>(), app.Services.GetRequiredService<IBackgroundJobClient>(), demo);
+        app.Services.GetRequiredService<IRecurringJobManager>(), app.Services.GetRequiredService<IBackgroundJobClient>());
 }
 
 await app.RunAsync();

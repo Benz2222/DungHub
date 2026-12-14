@@ -1,6 +1,5 @@
 using DungHub.Business.Ai;
 using DungHub.Business.Coding;
-using DungHub.Business.Demo;
 using DungHub.Business.Home;
 using DungHub.Business.Interview;
 using DungHub.Business.Jobs;
@@ -27,6 +26,5 @@ public static class BusinessServices
         .AddScoped<QuestionBankService>()
         .AddScoped<MockInterviewService>()
         .AddScoped<CodingStatsService>()
-        .AddScoped<TodayService>()
-        .AddScoped<DemoDataService>();
+        .AddScoped<TodayService>();
 }

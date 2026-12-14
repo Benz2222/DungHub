@@ -48,13 +48,13 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - name: Start the demo image
+      - name: Start the production image
         run: |
           echo "DB_PASSWORD=$(openssl rand -hex 16)" > .env
-          docker compose --profile app up -d --build demo
+          docker compose --profile app up -d --build app
       - name: Wait for the health check
         run: |
           curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8080/health
       - name: Show logs
         if: failure()
-        run: docker compose --profile app logs demo
+        run: docker compose --profile app logs app

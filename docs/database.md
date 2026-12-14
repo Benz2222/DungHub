@@ -47,7 +47,7 @@ erDiagram
 | 4 | `interview_answers` | session_id, question_id (có thể trống), question_text, answer, score, feedback, sort_order |
 | 4 | `daily_coding_stats` | date, commit_count, leetcode_done |
 
-Ngoài ra có các bảng của ASP.NET Core Identity, `data_protection_keys` (giữ đăng nhập khi khởi động lại) và schema `hangfire`.
+Ngoài ra có các bảng của ASP.NET Core Identity (`users` thêm `display_name`, `github_username`), `data_protection_keys` (giữ đăng nhập khi khởi động lại) và schema `hangfire`.
 
 ## Giá trị cố định
 

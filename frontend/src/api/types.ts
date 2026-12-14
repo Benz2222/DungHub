@@ -1,7 +1,7 @@
 // Mirrors the DTOs in DungHub.Business. Dates are yyyy-MM-dd, instants are ISO strings in UTC.
 
-export type AiProvider = 'None' | 'Gemini' | 'Ollama' | 'Demo'
-export interface SessionUser { displayName: string; email: string; aiProvider: AiProvider }
+export type AiProvider = 'None' | 'Gemini' | 'Ollama'
+export interface SessionUser { displayName: string; email: string; gitHubUsername: string | null; aiProvider: AiProvider }
 
 export interface RoadmapTask { id: string; phaseId: string; title: string; link: string | null; completedAt: string | null }
 export interface RoadmapPhase {

@@ -1,43 +1,35 @@
 # Deploy
 
-## Demo trên Render và Neon (miễn phí)
+Web đang chạy: https://dunghub-demo.onrender.com. App ở Render, database ở Neon, đều là gói miễn phí. Địa chỉ còn chữ "demo" vì tạo từ trước; đổi tên thì phải tạo service mới.
 
-Đang chạy: https://dunghub-demo.onrender.com. Khi nhánh `main` có commit mới mà Render không tự cập nhật, vào service `dunghub-demo`, bấm **Manual Deploy → Deploy latest commit**. Cấu hình nằm sẵn trong [render.yaml](../render.yaml).
+## Cập nhật bản mới
+
+Vào service `dunghub-demo` trên Render, bấm **Manual Deploy → Deploy latest commit**. App tự chạy migration khi khởi động. Xong thì mở `/health`, phải thấy `Healthy`.
+
+## Tạo lại từ đầu
 
 1. Vào [neon.com](https://neon.com), tạo project PostgreSQL ở Singapore (đã chạy được trên 17 và 18). Bấm **Connect**, tắt **Connection pooling**, chọn dạng **.NET**, copy chuỗi kết nối.
 2. Mở https://render.com/deploy?repo=https://github.com/Benz2222/DungHub và đăng nhập.
 3. Dán chuỗi đó vào ô `ConnectionStrings__Default`, rồi bấm nút tạo. Không lưu chuỗi này vào repo.
-4. Chờ build xong, mở link `onrender.com` và kiểm tra có dải vàng "Bản demo".
 
-App ngủ sau 15 phút không có người vào; lần mở sau chờ khoảng một phút.
-
-## Nơi khác
-
-Image chạy được ở bất kỳ nơi nào nhận Docker và có PostgreSQL 17. Chạy **hai bản tách nhau**: bản thật và bản demo, mỗi bản một database.
+Nơi khác cũng được, miễn là chạy Docker, có PostgreSQL 17 trở lên và HTTPS. Chỉ chạy một bản sao tại một thời điểm.
 
 ## Biến môi trường
 
-| Biến | Bản thật | Bản demo |
-|---|---|---|
-| `ConnectionStrings__Default` | database thật | database demo, khác hẳn database thật |
-| `Demo__Enabled` | `false` | `true` |
-| `Owner__Email`, `Owner__Password` | bắt buộc, mật khẩu từ 10 ký tự | không cần |
-| `Ai__Provider` | `None`, `Gemini` hoặc `Ollama` | `Demo` |
-| `Ai__Gemini__ApiKey` | nếu dùng Gemini | không đặt |
-| `Email__Username`, `Email__Password` | nếu muốn nhắc qua email | không đặt |
-| `GitHub__Username`, `GitHub__Token` | tùy chọn | không đặt |
-| `ASPNETCORE_FORWARDEDHEADERS_ENABLED` | `true` nếu đứng sau proxy HTTPS | như bên trái |
+| Biến | Giá trị |
+|---|---|
+| `ConnectionStrings__Default` | bắt buộc |
+| `ASPNETCORE_FORWARDEDHEADERS_ENABLED` | `true` khi đứng sau proxy HTTPS, để cookie có cờ `Secure` |
+| `Ai__Provider` | không đặt hoặc `None` là tắt AI; `Gemini` để bật |
+| `Ai__Gemini__ApiKey` | bắt buộc nếu bật Gemini |
+| `Email__Username`, `Email__Password` | Gmail và mật khẩu ứng dụng, nếu muốn nhắc qua email |
+| `GitHub__Token` | tùy chọn, tăng giới hạn số lần hỏi GitHub |
+| `Owner__Email`, `Owner__Password` | tùy chọn: tạo sẵn tài khoản chủ app, chỉ người này mở được `/hangfire` |
 
-Biến cuối cần thiết để app biết trình duyệt đang dùng HTTPS (cookie mới có cờ `Secure`) và biết đúng địa chỉ IP khi giới hạn số lần đăng nhập. Chỉ bật khi app không mở cổng thẳng ra internet.
+## Cần biết trước khi bật thêm
 
-## Các bước
-
-1. `docker build -t dunghub .`
-2. Đẩy image lên nơi chạy, đặt biến như bảng trên, mở cổng 8080 qua HTTPS.
-3. App tự chạy migration khi khởi động. Chỉ chạy một bản sao tại một thời điểm.
-4. Mở `/health`, phải thấy `Healthy`.
-5. Với bản demo: mở bằng cửa sổ ẩn danh và kiểm tra có dải vàng "Bản demo". Nhìn thấy dải này rồi mới đưa link vào CV.
-
-Nơi nào cho app "ngủ" khi không có người dùng thì email nhắc sẽ không gửi đúng giờ. Bản thật nên đặt ở nơi luôn chạy; bản demo thì ngủ cũng được.
-
-Sao lưu bản thật: `pg_dump` định kỳ, giữ file ngoài repo.
+- **AI:** mọi người đăng ký đều dùng chung một key, mỗi người 20 lần mỗi ngày cho từng tính năng (`Ai__DailyLimit`).
+- **Email:** app chưa xác minh email khi đăng ký, nên người khác có thể đăng ký bằng email không phải của họ và làm app gửi nhắc tới đó.
+- **App ngủ** sau 15 phút không có người vào, lần mở sau chờ khoảng một phút. Trong lúc ngủ, email nhắc không gửi; lời nhắc vẫn hiện khi mở app.
+- **Quên mật khẩu:** chưa có chức năng tự lấy lại.
+- **Sao lưu:** dữ liệu là thật, nên `pg_dump` định kỳ và giữ file ngoài repo.

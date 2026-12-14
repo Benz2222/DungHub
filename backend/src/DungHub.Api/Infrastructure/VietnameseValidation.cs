@@ -9,16 +9,19 @@ public sealed class VietnameseValidation : IValidationMetadataProvider
 {
     public void CreateValidationMetadata(ValidationMetadataProviderContext context)
     {
+        // Email and URL attributes come with an English message already set, so theirs is always replaced.
         foreach (var attribute in context.ValidationMetadata.ValidatorMetadata.OfType<ValidationAttribute>())
         {
             var message = attribute switch
             {
                 RequiredAttribute => "Còn ô bắt buộc chưa điền.",
+                StringLengthAttribute { MinimumLength: > 0 } => "Cần ít nhất {2} ký tự.",
+                EmailAddressAttribute => "Email chưa đúng.",
                 StringLengthAttribute => "Nội dung dài quá {1} ký tự.",
                 UrlAttribute => "Link phải bắt đầu bằng http:// hoặc https://.",
                 _ => null,
             };
-            if (message is not null && attribute.ErrorMessage is null)
+            if (message is not null && (attribute is DataTypeAttribute || attribute.ErrorMessage is null))
             {
                 attribute.ErrorMessage = message;
             }

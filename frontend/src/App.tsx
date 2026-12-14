@@ -1,8 +1,10 @@
-import { IconBriefcase, IconCalendar, IconHome, IconLogout, IconMap, IconMoon, IconSun, IconWallet } from '@tabler/icons-react'
+import { IconBriefcase, IconCalendar, IconHome, IconLogout, IconMap, IconMoon, IconSun, IconUser, IconWallet } from '@tabler/icons-react'
 import { useState } from 'react'
 import { Link, NavLink, Navigate, Route, Routes } from 'react-router'
-import { useDemoMode, useSession, useSignOut } from './api/hooks'
+import { useSession, useSignOut } from './api/hooks'
+import type { SessionUser } from './api/types'
 import { QueryView } from './components/ui'
+import { AccountDialog } from './features/auth/AccountDialog'
 import { LoginPage } from './features/auth/LoginPage'
 import { TodayPage } from './features/home/TodayPage'
 import { InterviewPage } from './features/interview/InterviewPage'
@@ -25,44 +27,43 @@ const pages = [
 export function App() {
   const session = useSession()
   if (session.data === undefined) return <main className="main"><QueryView query={session}>{() => null}</QueryView></main>
-  return session.data ? <Shell /> : <LoginPage />
+  return session.data ? <Shell user={session.data} /> : <LoginPage />
 }
 
-function Shell() {
-  const demo = useDemoMode()
+function Shell({ user }: { user: SessionUser }) {
+  const [account, setAccount] = useState(false)
   const signOut = useSignOut()
   return (
-    <>
-      {demo && <div className="demo-note">Bản demo, toàn bộ là dữ liệu giả và được đặt lại mỗi đêm. Đừng nhập thông tin thật.</div>}
-      <div className="shell">
-        <div className="nav">
-          <Link className="brand" to="/">DungHub</Link>
-          <nav className="nav-links" aria-label="Menu chính">
-            {pages.map(({ to, label, Icon }) => (
-              <NavLink key={to} to={to} end={to === '/'}><Icon size={20} aria-hidden />{label}</NavLink>
-            ))}
-          </nav>
-          <div className="nav-tools">
-            <ThemeButton />
-            <button onClick={() => signOut.mutate()}><IconLogout size={20} aria-hidden /><span>Đăng xuất</span></button>
-          </div>
+    <div className="shell">
+      <div className="nav">
+        <Link className="brand" to="/">DungHub</Link>
+        <nav className="nav-links" aria-label="Menu chính">
+          {pages.map(({ to, label, Icon }) => (
+            <NavLink key={to} to={to} end={to === '/'}><Icon size={20} aria-hidden />{label}</NavLink>
+          ))}
+        </nav>
+        <div className="nav-tools">
+          <button onClick={() => setAccount(true)}><IconUser size={20} aria-hidden /><span>Tài khoản</span></button>
+          <ThemeButton />
+          <button onClick={() => signOut.mutate()}><IconLogout size={20} aria-hidden /><span>Đăng xuất</span></button>
         </div>
-        <main className="main">
-          <Routes>
-            <Route path="/" element={<TodayPage />} />
-            <Route path="/lo-trinh" element={<RoadmapPage />} />
-            <Route path="/xin-viec" element={<JobsPage />} />
-            <Route path="/xin-viec/cau-hoi" element={<QuestionsPage />} />
-            <Route path="/xin-viec/cv" element={<CvsPage />} />
-            <Route path="/xin-viec/phong-van/:id" element={<InterviewPage />} />
-            <Route path="/xin-viec/:id" element={<ApplicationPage />} />
-            <Route path="/lich-hoc" element={<SchedulePage />} />
-            <Route path="/vi" element={<WalletPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </main>
       </div>
-    </>
+      <main className="main">
+        <Routes>
+          <Route path="/" element={<TodayPage />} />
+          <Route path="/lo-trinh" element={<RoadmapPage />} />
+          <Route path="/xin-viec" element={<JobsPage />} />
+          <Route path="/xin-viec/cau-hoi" element={<QuestionsPage />} />
+          <Route path="/xin-viec/cv" element={<CvsPage />} />
+          <Route path="/xin-viec/phong-van/:id" element={<InterviewPage />} />
+          <Route path="/xin-viec/:id" element={<ApplicationPage />} />
+          <Route path="/lich-hoc" element={<SchedulePage />} />
+          <Route path="/vi" element={<WalletPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+      {account && <AccountDialog user={user} onClose={() => setAccount(false)} />}
+    </div>
   )
 }
 

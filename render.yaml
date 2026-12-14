@@ -1,6 +1,7 @@
-# Public demo on Render: fake data and simulated AI only. See docs/deploy.md.
+# The public site on Render. AI and email keys are added in the dashboard, see docs/deploy.md.
 services:
   - type: web
+    # Renaming it here would create a second service with a new address.
     name: dunghub-demo
     runtime: docker
     plan: free
@@ -10,10 +11,6 @@ services:
       # Render asks for this value when the Blueprint is created. It is never stored in the repo.
       - key: ConnectionStrings__Default
         sync: false
-      - key: Demo__Enabled
-        value: "true"
-      - key: Ai__Provider
-        value: Demo
       - key: PORT
         value: "8080"
       - key: ASPNETCORE_FORWARDEDHEADERS_ENABLED

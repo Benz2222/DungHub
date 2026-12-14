@@ -63,9 +63,6 @@ public static class DataServices
             case AiProvider.Ollama:
                 services.AddHttpClient<IAiService, OllamaAiService>(c => Configure(c, options.Ollama.BaseUrl));
                 break;
-            case AiProvider.Demo:
-                services.AddSingleton<IAiService, DemoAiService>();
-                break;
             default:
                 services.AddSingleton<IAiService, DisabledAiService>();
                 break;

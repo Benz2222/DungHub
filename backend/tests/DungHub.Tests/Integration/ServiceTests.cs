@@ -1,7 +1,6 @@
 using DungHub.Business.Ai;
 using DungHub.Business.Coding;
 using DungHub.Business.Common;
-using DungHub.Business.Demo;
 using DungHub.Business.Home;
 using DungHub.Business.Interview;
 using DungHub.Business.Jobs;
@@ -31,10 +30,10 @@ public class ServiceTests(AppFixture app)
         var user = await app.NewUserAsync();
         var seed = RoadmapSeedParser.ParseEmbedded();
 
-        Assert.True(await user.Run<RoadmapService, bool>(s => s.ImportSeedAsync(seed, Ct)));
+        Assert.True(await user.Run<RoadmapService, bool>(s => s.ImportSeedAsync(seed, null, Ct)));
         var first = await user.Run<RoadmapService, RoadmapDto>(s => s.GetAsync(Ct));
         await user.Run<RoadmapService>(s => s.DeleteTaskAsync(first.Phases[0].Tasks[0].Id, Ct));
-        Assert.False(await user.Run<RoadmapService, bool>(s => s.ImportSeedAsync(seed, Ct)));
+        Assert.False(await user.Run<RoadmapService, bool>(s => s.ImportSeedAsync(seed, null, Ct)));
 
         var second = await user.Run<RoadmapService, RoadmapDto>(s => s.GetAsync(Ct));
         Assert.Equal(8, second.Phases.Count);
@@ -45,7 +44,7 @@ public class ServiceTests(AppFixture app)
     public async Task Progress_counts_completed_tasks()
     {
         var user = await app.NewUserAsync();
-        await user.Run<RoadmapService, bool>(s => s.ImportSeedAsync(RoadmapSeedParser.ParseEmbedded(), Ct));
+        await user.Run<RoadmapService, bool>(s => s.ImportSeedAsync(RoadmapSeedParser.ParseEmbedded(), null, Ct));
         var tasks = (await user.Run<RoadmapService, RoadmapDto>(s => s.GetAsync(Ct))).Phases[0].Tasks;
         foreach (var task in tasks.Take(3))
         {
@@ -63,7 +62,7 @@ public class ServiceTests(AppFixture app)
     public async Task A_task_holds_one_certificate_and_deleting_the_task_keeps_the_certificate()
     {
         var user = await app.NewUserAsync();
-        await user.Run<RoadmapService, bool>(s => s.ImportSeedAsync(RoadmapSeedParser.ParseEmbedded(), Ct));
+        await user.Run<RoadmapService, bool>(s => s.ImportSeedAsync(RoadmapSeedParser.ParseEmbedded(), null, Ct));
         var task = (await user.Run<RoadmapService, RoadmapDto>(s => s.GetAsync(Ct))).Phases[0].Tasks[0];
         var request = new SaveCertificateRequest(task.Id, "C# (Basic)", "HackerRank", new DateOnly(2026, 12, 10), null);
 
@@ -400,23 +399,5 @@ public class ServiceTests(AppFixture app)
         await user.Run<CodingStatsService>(s => s.SyncCommitsAsync(Ct));
 
         Assert.Equal(new CodingDto(true, 2, true, 1), await user.Run<CodingStatsService, CodingDto>(s => s.GetAsync(Ct)));
-    }
-
-    [Fact]
-    public async Task Demo_reset_can_run_again_and_leaves_other_users_alone()
-    {
-        var other = await app.NewUserAsync();
-        await other.Run<JobApplicationService, ApplicationDetailDto>(s => s.CreateAsync(Job(), Ct));
-        var demo = await app.NewUserAsync();
-        await demo.Run<DemoDataService>(s => s.ResetAsync(Ct));
-        await demo.Run<DemoDataService>(s => s.ResetAsync(Ct));
-
-        var today = await demo.Run<TodayService, TodayDto>(s => s.GetAsync(Ct));
-        Assert.Equal(3, today.WaitingApplications);
-        Assert.Equal(1_000_000, today.Spending.Spent);
-        Assert.Equal((4, false), (today.Coding.LeetcodeStreak, today.Coding.LeetcodeDoneToday));
-        Assert.Contains(today.Upcoming, i => i.Type == ScheduleItemType.Interview);
-        Assert.Equal(1, today.Phases.ToList().FindIndex(p => p.IsCurrent));
-        Assert.Single(await other.Run<JobApplicationService, IReadOnlyList<ApplicationSummaryDto>>(s => s.ListAsync(Ct)));
     }
 }

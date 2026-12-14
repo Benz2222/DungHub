@@ -9,7 +9,8 @@ public sealed class RoadmapService(IAppDbContext db, TimeProvider time)
     /// Imports the seed once. After that the database is the source of truth, so a second run does nothing
     /// and tasks the user deleted do not come back.
     /// </summary>
-    public async Task<bool> ImportSeedAsync(IReadOnlyList<SeedPhase> seed, CancellationToken ct)
+    /// <param name="startOn">Moves the whole plan so that it starts on this day. Null keeps the dates of the seed.</param>
+    public async Task<bool> ImportSeedAsync(IReadOnlyList<SeedPhase> seed, DateOnly? startOn, CancellationToken ct)
     {
         if (await db.RoadmapPhases.AnyAsync(ct))
         {
@@ -17,13 +18,14 @@ public sealed class RoadmapService(IAppDbContext db, TimeProvider time)
         }
 
         var now = time.GetUtcNow();
+        var shift = startOn is { } start ? start.DayNumber - seed.Min(p => p.StartDate).DayNumber : 0;
         foreach (var (phase, phaseIndex) in seed.Select((p, i) => (p, i)))
         {
             var entity = new RoadmapPhase
             {
                 Title = phase.Title,
-                StartDate = phase.StartDate,
-                EndDate = phase.EndDate,
+                StartDate = phase.StartDate.AddDays(shift),
+                EndDate = phase.EndDate.AddDays(shift),
                 IsParallel = phase.IsParallel,
                 SortOrder = phaseIndex,
                 SeedKey = phase.Key,

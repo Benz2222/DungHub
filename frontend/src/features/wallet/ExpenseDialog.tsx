@@ -1,18 +1,17 @@
 import { api } from '../../api/client'
 import { useWrite } from '../../api/hooks'
 import type { Category, Expense, ExpenseDraft, ExpenseInput } from '../../api/types'
-import { Field, FormDialog, Note, text } from '../../components/ui'
+import { Field, FormDialog, text } from '../../components/ui'
 
 interface Props {
   title: string
   initial: ExpenseDraft | Expense
   categories: Category[]
-  note?: string | undefined
   onSaved?: () => void
   onClose: () => void
 }
 
-export function ExpenseDialog({ title, initial, categories, note, onSaved, onClose }: Props) {
+export function ExpenseDialog({ title, initial, categories, onSaved, onClose }: Props) {
   const id = 'id' in initial ? initial.id : null
   const save = useWrite((body: ExpenseInput) => (id ? api.put(`/api/wallet/expenses/${id}`, body) : api.post('/api/wallet/expenses', body)))
   const remove = useWrite((expenseId: string) => api.delete(`/api/wallet/expenses/${expenseId}`))
@@ -32,7 +31,6 @@ export function ExpenseDialog({ title, initial, categories, note, onSaved, onClo
       }}
       onDelete={id ? () => remove.mutateAsync(id) : undefined}
     >
-      {note && <Note tone="blue">{note}</Note>}
       <Field label="Khoản chi"><input name="title" defaultValue={initial.title} maxLength={200} required /></Field>
       <div className="field-row">
         <Field label="Số tiền (đồng)"><input name="amount" type="number" inputMode="numeric" min={1} max={100_000_000_000} step={1} defaultValue={initial.amount || ''} required /></Field>

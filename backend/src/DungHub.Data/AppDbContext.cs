@@ -94,6 +94,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options, ICurren
         {
             b.ToTable("users");
             b.Property(u => u.DisplayName).HasMaxLength(100);
+            b.Property(u => u.GitHubUsername).HasColumnName("github_username").HasMaxLength(39);
         });
         builder.Entity<Microsoft.AspNetCore.Identity.IdentityUserClaim<Guid>>().ToTable("user_claims");
         builder.Entity<Microsoft.AspNetCore.Identity.IdentityUserLogin<Guid>>().ToTable("user_logins");

@@ -11,6 +11,6 @@ public sealed class CurrentUser(IHttpContextAccessor accessor) : ICurrentUser
     public Guid? Id => _actingFor
         ?? (Guid.TryParse(accessor.HttpContext?.User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : null);
 
-    /// <summary>Only for code that runs outside a request.</summary>
+    /// <summary>Only for code that runs outside a request, and for sign-up, where the account was just created.</summary>
     public void ActFor(Guid userId) => _actingFor = userId;
 }

@@ -1,7 +1,7 @@
 import { IconArrowLeft } from '@tabler/icons-react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { api } from '../../api/client'
-import { useInterview, useSession, useWrite } from '../../api/hooks'
+import { useInterview, useWrite } from '../../api/hooks'
 import type { InterviewAnswer, InterviewSession } from '../../api/types'
 import { Chip, Field, Note, PageHead, QueryView, SubmitButton, text } from '../../components/ui'
 
@@ -12,7 +12,6 @@ export function InterviewPage() {
 
 function Session({ session: s }: { session: InterviewSession }) {
   const navigate = useNavigate()
-  const demo = useSession().data?.aiProvider === 'Demo'
   const finish = useWrite(() => api.post(`/api/interview/sessions/${s.id}/finish`))
   const remove = useWrite(() => api.delete(`/api/interview/sessions/${s.id}`))
   const answered = s.answers.filter((a) => a.score !== null).length
@@ -25,7 +24,6 @@ function Session({ session: s }: { session: InterviewSession }) {
           : <button className="btn primary" disabled={finish.isPending} onClick={() => finish.mutate(undefined)}>Kết thúc buổi</button>}
       </PageHead>
       <div className="stack">
-        {demo && <Note tone="blue">Câu hỏi và điểm ở đây là mô phỏng, không phải AI thật.</Note>}
         {s.summary && <section className="card"><h2>Tổng kết</h2><p>{s.summary}</p></section>}
         {(finish.error ?? remove.error) && <Note tone="red">{(finish.error ?? remove.error)?.message}</Note>}
         <ol className="stack">

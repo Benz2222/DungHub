@@ -13,15 +13,15 @@ public sealed class DailyCodingStat : Entity
 /// <summary>Reads the author timestamps of the user's commits.</summary>
 public interface ICommitSource
 {
-    bool IsConfigured { get; }
-    Task<IReadOnlyList<DateTimeOffset>> GetCommitTimesAsync(DateOnly from, DateOnly to, CancellationToken ct);
+    Task<IReadOnlyList<DateTimeOffset>> GetCommitTimesAsync(string username, DateOnly from, DateOnly to, CancellationToken ct);
 }
 
 public sealed class CommitSourceException(string message, Exception? inner = null) : AppException(message, inner);
 
 public sealed record CodingDto(bool GitHubConfigured, int CommitsThisWeek, bool LeetcodeDoneToday, int LeetcodeStreak);
 
-public sealed class CodingStatsService(IAppDbContext db, ICommitSource commits, TimeProvider time)
+public sealed class CodingStatsService(
+    IAppDbContext db, ICommitSource commits, IUserDirectory users, ICurrentUser currentUser, TimeProvider time)
 {
     private const int SyncDays = 14;
 
@@ -32,7 +32,7 @@ public sealed class CodingStatsService(IAppDbContext db, ICommitSource commits, 
         var week = await db.DailyCodingStats.Where(s => s.Date >= monday && s.Date <= today).SumAsync(s => s.CommitCount, ct);
         var doneDates = await db.DailyCodingStats.Where(s => s.LeetcodeDone && s.Date <= today)
             .OrderByDescending(s => s.Date).Select(s => s.Date).Take(400).ToListAsync(ct);
-        return new CodingDto(commits.IsConfigured, week, doneDates.Contains(today), Streak(doneDates, today));
+        return new CodingDto(await GitHubUsernameAsync(ct) is not null, week, doneDates.Contains(today), Streak(doneDates, today));
     }
 
     /// <summary>Consecutive days ending today, or yesterday when today is not ticked yet.</summary>
@@ -59,14 +59,16 @@ public sealed class CodingStatsService(IAppDbContext db, ICommitSource commits, 
 
     public async Task SyncCommitsAsync(CancellationToken ct)
     {
-        if (!commits.IsConfigured)
+        if (await GitHubUsernameAsync(ct) is not { } username)
         {
+            // The account was removed from the profile, so its counts no longer mean anything.
+            await db.DailyCodingStats.Where(s => s.CommitCount > 0).ExecuteUpdateAsync(s => s.SetProperty(x => x.CommitCount, 0), ct);
             return;
         }
 
         var today = time.VietnamToday();
         var from = today.AddDays(1 - SyncDays);
-        var times = await commits.GetCommitTimesAsync(from, today, ct);
+        var times = await commits.GetCommitTimesAsync(username, from, today, ct);
         var counts = times.GroupBy(t => t.ToVietnamDate()).ToDictionary(g => g.Key, g => g.Count());
         var days = Enumerable.Range(0, SyncDays).Select(from.AddDays).ToList();
         foreach (var stat in await GetOrAddAsync(days, ct))
@@ -76,6 +78,9 @@ public sealed class CodingStatsService(IAppDbContext db, ICommitSource commits, 
 
         await db.SaveChangesAsync(ct);
     }
+
+    private async Task<string?> GitHubUsernameAsync(CancellationToken ct) =>
+        currentUser.Id is { } id ? await users.GetGitHubUsernameAsync(id, ct) : null;
 
     private async Task<List<DailyCodingStat>> GetOrAddAsync(List<DateOnly> dates, CancellationToken ct)
     {

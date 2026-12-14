@@ -92,9 +92,9 @@ public class OutsideServiceTests
         var handler = new StubHandler(m => Json(m.RequestUri!.Query.EndsWith("&page=1", StringComparison.Ordinal) ? full : """{"items":[]}"""));
         var source = new GitHubCommitSource(
             new HttpClient(handler) { BaseAddress = new Uri("https://github.example/") },
-            Options.Create(new GitHubOptions { Username = "someone" }));
+            Options.Create(new GitHubOptions()));
 
-        var times = await source.GetCommitTimesAsync(new(2026, 12, 1), new(2026, 12, 14), Ct);
+        var times = await source.GetCommitTimesAsync("someone", new(2026, 12, 1), new(2026, 12, 14), Ct);
         Assert.Equal(100, times.Count);
         Assert.Equal(new DateTimeOffset(2026, 12, 14, 1, 0, 0, TimeSpan.Zero), times[0]);
         Assert.Equal(2, handler.Calls.Count);

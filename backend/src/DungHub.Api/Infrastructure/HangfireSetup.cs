@@ -16,8 +16,10 @@ public static class HangfireSetup
         services.AddHangfireServer(o => o.WorkerCount = 2);
     }
 
-    public sealed class SignedInOnly : IDashboardAuthorizationFilter
+    /// <summary>The dashboard shows every user's jobs, so only the configured owner may open it. No owner means nobody.</summary>
+    public sealed class OwnerOnly(OwnerOptions owner) : IDashboardAuthorizationFilter
     {
-        public bool Authorize(DashboardContext context) => context.GetHttpContext().User.Identity?.IsAuthenticated == true;
+        public bool Authorize(DashboardContext context) =>
+            owner.IsSet && string.Equals(context.GetHttpContext().User.Identity?.Name, owner.Email, StringComparison.OrdinalIgnoreCase);
     }
 }

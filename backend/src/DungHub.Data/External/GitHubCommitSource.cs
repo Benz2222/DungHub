@@ -10,8 +10,6 @@ public sealed class GitHubOptions
 {
     public const string Section = "GitHub";
 
-    public string Username { get; set; } = "";
-
     /// <summary>Optional. Without it only public repositories are counted.</summary>
     public string Token { get; set; } = "";
 }
@@ -22,12 +20,10 @@ public sealed class GitHubCommitSource(HttpClient http, IOptions<GitHubOptions> 
     private const int PageSize = 100;
     private const int MaxPages = 5;
 
-    public bool IsConfigured => options.Value.Username.Length > 0;
-
-    public async Task<IReadOnlyList<DateTimeOffset>> GetCommitTimesAsync(DateOnly from, DateOnly to, CancellationToken ct)
+    public async Task<IReadOnlyList<DateTimeOffset>> GetCommitTimesAsync(string username, DateOnly from, DateOnly to, CancellationToken ct)
     {
         // Search works on UTC dates; start a day early so the first Vietnam morning is not cut off.
-        var query = Uri.EscapeDataString($"author:{options.Value.Username} author-date:{from.AddDays(-1):yyyy-MM-dd}..{to:yyyy-MM-dd}");
+        var query = Uri.EscapeDataString($"author:{username} author-date:{from.AddDays(-1):yyyy-MM-dd}..{to:yyyy-MM-dd}");
         var times = new List<DateTimeOffset>();
         try
         {
@@ -53,7 +49,7 @@ public sealed class GitHubCommitSource(HttpClient http, IOptions<GitHubOptions> 
         catch (Exception ex) when (ex is HttpRequestException or JsonException or KeyNotFoundException or FormatException
             || (ex is OperationCanceledException && !ct.IsCancellationRequested))
         {
-            throw new CommitSourceException("Không lấy được commit từ GitHub. Kiểm tra tên tài khoản, token hoặc thử lại sau.", ex);
+            throw new CommitSourceException("Không lấy được commit từ GitHub. Kiểm tra tên tài khoản GitHub hoặc thử lại sau.", ex);
         }
 
         return times;

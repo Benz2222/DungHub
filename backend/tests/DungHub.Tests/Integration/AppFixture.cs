@@ -72,7 +72,7 @@ public sealed class AppFixture : WebApplicationFactory<Program>, IAsyncLifetime
         Email.Reset();
         await using var scope = Services.CreateAsyncScope();
         var email = $"{Guid.NewGuid():N}@test.example";
-        var user = new AppUser { Id = Guid.CreateVersion7(), UserName = email, Email = email, DisplayName = "Test" };
+        var user = new AppUser { Id = Guid.CreateVersion7(), UserName = email, Email = email, DisplayName = "Test", GitHubUsername = "test-user" };
         var result = await scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>().CreateAsync(user, OwnerPassword);
         Assert.True(result.Succeeded);
         return new TestUser(this, new AppUserInfo(user.Id, email, "Test"));
@@ -152,9 +152,10 @@ public sealed class FakeEmail : IEmailSender
 
 public sealed class FakeCommits : ICommitSource
 {
-    public bool IsConfigured => true;
+    public const string UnknownUsername = "nobody-here";
+
     public List<DateTimeOffset> Times { get; } = [];
 
-    public Task<IReadOnlyList<DateTimeOffset>> GetCommitTimesAsync(DateOnly from, DateOnly to, CancellationToken ct) =>
-        Task.FromResult<IReadOnlyList<DateTimeOffset>>(Times);
+    public Task<IReadOnlyList<DateTimeOffset>> GetCommitTimesAsync(string username, DateOnly from, DateOnly to, CancellationToken ct) =>
+        username == UnknownUsername ? throw new CommitSourceException("Không thấy") : Task.FromResult<IReadOnlyList<DateTimeOffset>>(Times);
 }

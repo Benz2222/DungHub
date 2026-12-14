@@ -6,8 +6,8 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 
 1. **AI đang tắt** (`Ai:Provider = None`). Điều khoản gói miễn phí của Gemini ghi Google dùng nội dung gửi lên để cải thiện sản phẩm, người của họ có thể đọc, và khuyên không gửi thông tin cá nhân. App che email và số điện thoại, **không che tên, địa chỉ, trường học**. Muốn kín hẳn thì dùng Ollama chạy trên máy.
 2. **4 chứng chỉ Coursera đã có chưa được nhập**, vì file lộ trình chỉ ghi tháng còn app cần ngày chính xác. Thêm tay ở trang Lộ trình.
-3. **Deploy chọn Render (app) và Neon (PostgreSQL), chỉ đưa bản demo lên.** Render miễn phí nhưng database của nó hết hạn sau 30 ngày nên dùng Neon. Đang chạy ở https://dunghub-demo.onrender.com. Neon dùng PostgreSQL 18, trên máy và CI dùng 17. Xem [deploy.md](deploy.md).
-4. **CI có 3 job:** test backend, test frontend, và chạy thử image demo tới khi `/health` đạt.
+3. **Deploy ở Render (app) và Neon (PostgreSQL).** Render miễn phí nhưng database của nó hết hạn sau 30 ngày nên dùng Neon. Đang chạy ở https://dunghub-demo.onrender.com. Neon dùng PostgreSQL 18, trên máy và CI dùng 17. Xem [deploy.md](deploy.md).
+4. **CI có 3 job:** test backend, test frontend, và chạy thử image deploy tới khi `/health` đạt.
 
 ## Phạm vi và kiến trúc
 
@@ -24,13 +24,16 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 
 ## Đăng nhập và bảo mật
 
-12. Email và mật khẩu chủ app lấy từ user-secrets, đó là nguồn chính: đổi ở đó rồi khởi động lại là đổi theo.
-13. Không cần đăng nhập chỉ có: đăng nhập, vào demo, `/api/auth/info`, `/api/auth/csrf`, `/health` và file giao diện.
-14. Sai mật khẩu 5 lần thì khóa 15 phút. Mỗi địa chỉ IP được thử 10 lần mỗi phút.
+12. **Ai cũng đăng ký được** (Dũng chọn ngày 15/12/2026, thay cho một tài khoản và bản demo). Tài khoản chủ app từ cấu hình `Owner` là tùy chọn; đổi mật khẩu ở cấu hình rồi khởi động lại là đổi theo.
+13. Không cần đăng nhập chỉ có: đăng ký, đăng nhập, `/api/auth/csrf`, `/health` và file giao diện.
+14. Sai mật khẩu 5 lần thì khóa 15 phút. Mỗi địa chỉ IP được thử đăng nhập 10 lần mỗi phút, đăng ký 20 lần mỗi 10 phút.
+    - Mở link là hỏi đăng nhập lại, trừ khi tick "Ghi nhớ đăng nhập" (giữ 14 ngày). F5 thì vẫn ở trong app.
+    - Chưa xác minh email và chưa có quên mật khẩu, vì web chưa gửi được email.
+    - Xóa tài khoản phải nhập lại mật khẩu, và xóa luôn mọi dữ liệu.
 
 ## Lộ trình và Hôm nay
 
-15. Lộ trình nhập lúc khởi động, chỉ khi database chưa có giai đoạn nào. Việc đã xóa không tự quay lại.
+15. Lộ trình nhập một lần khi tạo tài khoản. Người tự đăng ký thì tuần 1 bắt đầu từ ngày đăng ký; tài khoản `Owner` giữ ngày trong file. Việc đã xóa không tự quay lại.
 16. Giai đoạn hiện tại tính theo ngày. Giai đoạn "song song" không bao giờ là hiện tại, chỉ hiện ở mục "Làm đều mỗi tuần".
 
 ## Xin việc
@@ -50,7 +53,7 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 
 24. Mỗi tính năng 20 lần gọi một ngày (`Ai:DailyLimit`). Chấm lại đúng CV, JD, vị trí và model cũ thì dùng kết quả đã lưu.
 25. Che email và số điện thoại trong cả JD và câu trả lời phỏng vấn, không chỉ CV.
-26. Có thêm chế độ `Demo`: kết quả mô phỏng, luôn ghi rõ là không phải AI thật.
+26. Không có AI mô phỏng. Chưa có key thì nút AI báo là đang tắt.
 27. Phỏng vấn thử có 5 câu, tối đa 2 câu lấy từ ngân hàng của bạn. Điểm tổng kết tính bằng code, không hỏi AI.
 
 ## Ví
@@ -58,10 +61,10 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 28. Chỉ gõ "35" thì app không đoán là 35 đồng hay 35 nghìn, mà yêu cầu gõ rõ.
 29. Đoán nhóm theo thứ tự: khoản cũ cùng tên, từ khóa, rồi mới hỏi AI.
 
-## Commit và demo
+## Commit GitHub
 
 30. Số commit lấy từ API tìm kiếm của GitHub, nên chỉ tính nhánh mặc định; không có token thì chỉ thấy repo công khai.
-31. Demo chạy database riêng, vào không cần mật khẩu, mở từ link thì luôn bắt đầu ở trang đăng nhập (F5 thì giữ nguyên), đặt lại dữ liệu mỗi lần khởi động và lúc 3 giờ sáng. Demo từ chối chạy nếu cấu hình AI thật, và không mở trang Hangfire.
+31. Tên GitHub khai báo theo từng người trong mục Tài khoản, chỉ lưu khi GitHub nhận ra tên đó.
 
 ## Giao diện
 

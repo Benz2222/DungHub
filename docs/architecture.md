@@ -24,7 +24,7 @@ Mũi tên là luồng gọi lúc chạy.
 ```
 DungHub/
 ├── CLAUDE.md
-├── docker-compose.yml          PostgreSQL; profile app chạy thêm bản demo
+├── docker-compose.yml          PostgreSQL; profile app chạy thêm image như bản deploy
 ├── Dockerfile                  React và API chung một image
 ├── scripts/setup-dev.ps1       tạo .env và user-secrets
 ├── backend/
@@ -68,13 +68,13 @@ Cách này khác DigitalVault (ở đó BLL tham chiếu DAL). Lý do: thay AI h
 | PostgreSQL | **5434** (DigitalVault và FinPilot dùng 5432) |
 | API | 5080 |
 | Frontend (Vite) | 5180 |
-| Bản demo trong Docker | 8080 |
+| Image như bản deploy | 8080 |
 
 ## Bảo mật
 
-- Mọi API cần đăng nhập, trừ đăng nhập, vào demo, `/api/auth/info`, `/api/auth/csrf` và health check. Trang Hangfire cũng phải đăng nhập.
+- Mọi API cần đăng nhập, trừ đăng ký, đăng nhập, `/api/auth/csrf` và health check. Trang Hangfire chỉ mở cho chủ app trong cấu hình `Owner`.
 - Mọi truy vấn lọc theo `UserId` của người đang đăng nhập, đặt một lần bằng global query filter trong `AppDbContext`.
-- Giới hạn số lần thử đăng nhập.
+- Giới hạn số lần thử đăng nhập và đăng ký.
 - API key, mật khẩu để trong user-secrets hoặc biến môi trường.
 - Nội dung JD, CV và hóa đơn là dữ liệu không tin cậy: không làm theo chỉ dẫn nằm trong đó, kết quả AI phải đúng cấu trúc JSON và được kiểm tra trước khi dùng.
 - AI lỗi, hết lượt hoặc quá thời gian: báo rõ cho người dùng, các phần khác vẫn chạy.
