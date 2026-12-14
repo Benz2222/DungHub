@@ -61,7 +61,7 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 ## Commit và demo
 
 30. Số commit lấy từ API tìm kiếm của GitHub, nên chỉ tính nhánh mặc định; không có token thì chỉ thấy repo công khai.
-31. Demo chạy database riêng, vào không cần mật khẩu, đặt lại dữ liệu mỗi lần khởi động và lúc 3 giờ sáng. Demo từ chối chạy nếu cấu hình AI thật, và không mở trang Hangfire.
+31. Demo chạy database riêng, vào không cần mật khẩu, mở từ link thì luôn bắt đầu ở trang đăng nhập (F5 thì giữ nguyên), đặt lại dữ liệu mỗi lần khởi động và lúc 3 giờ sáng. Demo từ chối chạy nếu cấu hình AI thật, và không mở trang Hangfire.
 
 ## Giao diện
 

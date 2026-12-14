@@ -1,4 +1,4 @@
-import { MutationCache, QueryCache, QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { MutationCache, QueryCache, QueryClient, queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api, ApiError, forgetCsrfToken } from './client'
 import type {
   ApplicationDetail, ApplicationSummary, CvVersion, InterviewSession, InterviewSessionSummary,
@@ -38,12 +38,25 @@ function endSession(client: QueryClient) {
   client.removeQueries({ predicate: (q) => q.queryKey[0] !== sessionKey[0] })
 }
 
-/** The signed-in user, or null. */
+const infoQuery = queryOptions({
+  queryKey: ['info'],
+  staleTime: Infinity,
+  queryFn: () => api.get<{ demoMode: boolean }>('/api/auth/info'),
+})
+
+/** True when the page was opened from a link or the address bar, false after a reload or the back button. */
+const openedFromLink = () => {
+  const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+  return entry?.type === 'navigate'
+}
+
+/** The signed-in user, or null. The demo link always starts at the sign-in screen, even if the last visit is still signed in. */
 export const useSession = () =>
   useQuery({
     queryKey: sessionKey,
     staleTime: Infinity,
-    queryFn: async () => {
+    queryFn: async ({ client }) => {
+      if (openedFromLink() && (await client.ensureQueryData(infoQuery)).demoMode) return null
       try {
         return await api.get<SessionUser>('/api/auth/me')
       } catch (e) {
@@ -53,8 +66,7 @@ export const useSession = () =>
     },
   })
 
-export const useDemoMode = () =>
-  useQuery({ queryKey: ['info'], staleTime: Infinity, queryFn: () => api.get<{ demoMode: boolean }>('/api/auth/info') }).data?.demoMode ?? false
+export const useDemoMode = () => useQuery(infoQuery).data?.demoMode ?? false
 
 export function useSignIn() {
   const client = useQueryClient()
