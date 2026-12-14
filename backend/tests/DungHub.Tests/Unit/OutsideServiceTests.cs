@@ -30,9 +30,9 @@ public class OutsideServiceTests
     private static HttpResponseMessage Json(string body, HttpStatusCode status = HttpStatusCode.OK) =>
         new(status) { Content = new StringContent(body, Encoding.UTF8, "application/json") };
 
-    private static GeminiAiService Gemini(HttpMessageHandler handler) => new(
+    private static GeminiAiService Gemini(HttpMessageHandler handler, string fallback = "") => new(
         new HttpClient(handler) { BaseAddress = new Uri("https://ai.example/") },
-        Options.Create(new AiOptions { Gemini = new() { Model = "model-x", ApiKey = "test-key" } }),
+        Options.Create(new AiOptions { Gemini = new() { Model = "model-x", FallbackModel = fallback, ApiKey = "test-key" } }),
         NullLogger<GeminiAiService>.Instance);
 
     [Fact]
@@ -51,7 +51,8 @@ public class OutsideServiceTests
 
     [Theory]
     [InlineData(HttpStatusCode.TooManyRequests, "{}", AiFailure.ProviderLimit)]
-    [InlineData(HttpStatusCode.Forbidden, "{}", AiFailure.Unavailable)]
+    [InlineData(HttpStatusCode.Forbidden, "{}", AiFailure.Rejected)]
+    [InlineData(HttpStatusCode.ServiceUnavailable, "{}", AiFailure.Unavailable)]
     [InlineData(HttpStatusCode.OK, "{}", AiFailure.InvalidAnswer)]
     [InlineData(HttpStatusCode.OK, """{"candidates":[]}""", AiFailure.InvalidAnswer)]
     [InlineData(HttpStatusCode.OK, "<html>", AiFailure.InvalidAnswer)]
@@ -59,6 +60,30 @@ public class OutsideServiceTests
     {
         var service = Gemini(new StubHandler(_ => Json(body, status)));
         Assert.Equal(expected, (await Assert.ThrowsAsync<AiException>(() => service.GenerateJsonAsync(Request, Ct))).Failure);
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.ServiceUnavailable)]
+    [InlineData(HttpStatusCode.TooManyRequests)]
+    public async Task A_busy_gemini_model_is_replaced_by_the_fallback(HttpStatusCode status)
+    {
+        var service = Gemini(
+            new StubHandler(m => m.RequestUri!.AbsolutePath.Contains("model-x", StringComparison.Ordinal)
+                ? Json("{}", status)
+                : Json("""{"candidates":[{"content":{"parts":[{"text":"{}"}]}}]}""")),
+            fallback: "model-lite");
+        Assert.Equal("model-x", service.Model);
+        Assert.Equal("{}", await service.GenerateJsonAsync(Request, Ct));
+        Assert.Equal("model-lite", service.Model);
+    }
+
+    [Fact]
+    public async Task A_rejected_key_is_not_tried_again()
+    {
+        var handler = new StubHandler(_ => Json("{}", HttpStatusCode.Forbidden));
+        var service = Gemini(handler, fallback: "model-lite");
+        Assert.Equal(AiFailure.Rejected, (await Assert.ThrowsAsync<AiException>(() => service.GenerateJsonAsync(Request, Ct))).Failure);
+        Assert.Single(handler.Calls);
     }
 
     [Fact]

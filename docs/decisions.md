@@ -53,7 +53,7 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 
 24. Mỗi tính năng 20 lần gọi một ngày (`Ai:DailyLimit`). Chấm lại đúng CV, JD, vị trí và model cũ thì dùng kết quả đã lưu.
 25. Che email và số điện thoại trong cả JD và câu trả lời phỏng vấn, không chỉ CV.
-26. Không có AI mô phỏng. Chưa có key thì nút AI báo là đang tắt.
+26. Gemini quá tải, hết lượt hoặc quá 20 giây thì app tự hỏi lại bằng model nhẹ hơn. Không có AI mô phỏng. Chưa có key thì nút AI báo là đang tắt.
 27. Phỏng vấn thử có 5 câu, tối đa 2 câu lấy từ ngân hàng của bạn. Điểm tổng kết tính bằng code, không hỏi AI.
 
 ## Ví

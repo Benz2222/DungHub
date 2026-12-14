@@ -34,7 +34,7 @@ public sealed class OllamaAiService(HttpClient http, IOptions<AiOptions> options
             }),
         };
 
-        var root = await AiHttp.SendAsync(http, message, logger, ct);
+        var root = await AiHttp.SendAsync(http, message, logger, timeout: null, ct);
         return root.ValueKind == JsonValueKind.Object
             && root.TryGetProperty("message", out var reply)
             && reply.TryGetProperty("content", out var text)

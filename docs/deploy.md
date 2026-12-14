@@ -22,6 +22,7 @@ Nơi khác cũng được, miễn là chạy Docker, có PostgreSQL 17 trở lê
 | `ASPNETCORE_FORWARDEDHEADERS_ENABLED` | `true` khi đứng sau proxy HTTPS, để cookie có cờ `Secure` |
 | `Ai__Provider` | không đặt hoặc `None` là tắt AI; `Gemini` để bật |
 | `Ai__Gemini__ApiKey` | bắt buộc nếu bật Gemini |
+| `Ai__Gemini__Model`, `Ai__Gemini__FallbackModel` | tùy chọn: model chính và model dùng khi model chính quá tải |
 | `Email__Username`, `Email__Password` | Gmail và mật khẩu ứng dụng, nếu muốn nhắc qua email |
 | `GitHub__Token` | tùy chọn, tăng giới hạn số lần hỏi GitHub |
 | `Owner__Email`, `Owner__Password` | tùy chọn: tạo sẵn tài khoản chủ app, chỉ người này mở được `/hangfire` |

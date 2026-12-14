@@ -11,12 +11,33 @@ namespace DungHub.Data.Ai;
 /// <summary>Calls models/{model}:generateContent and asks for JSON that follows the feature's schema.</summary>
 public sealed class GeminiAiService(HttpClient http, IOptions<AiOptions> options, ILogger<GeminiAiService> logger) : IAiService
 {
+    /// <summary>The first model gets less time, so there is enough left for the second one.</summary>
+    private static readonly TimeSpan FirstTryTimeout = TimeSpan.FromSeconds(20);
+
     private readonly GeminiOptions _options = options.Value.Gemini;
 
     public AiProvider Provider => AiProvider.Gemini;
-    public string Model => _options.Model;
+    public string Model { get; private set; } = options.Value.Gemini.Model;
 
     public async Task<string> GenerateJsonAsync(AiRequest request, CancellationToken ct)
+    {
+        if (_options.FallbackModel.Length == 0)
+        {
+            return await AskAsync(_options.Model, request, timeout: null, ct);
+        }
+
+        try
+        {
+            return await AskAsync(_options.Model, request, FirstTryTimeout, ct);
+        }
+        catch (AiException ex) when (ex.Failure is AiFailure.Unavailable or AiFailure.Timeout or AiFailure.ProviderLimit)
+        {
+            logger.LogWarning("{Model} failed with {Failure}, asking {Fallback}", _options.Model, ex.Failure, _options.FallbackModel);
+            return await AskAsync(_options.FallbackModel, request, timeout: null, ct);
+        }
+    }
+
+    private async Task<string> AskAsync(string model, AiRequest request, TimeSpan? timeout, CancellationToken ct)
     {
         var parts = new JsonArray(new JsonObject { ["text"] = AiPrompt.Format(request) });
         if (request.Image is { } image)
@@ -27,7 +48,7 @@ public sealed class GeminiAiService(HttpClient http, IOptions<AiOptions> options
             });
         }
 
-        using var message = new HttpRequestMessage(HttpMethod.Post, $"v1beta/models/{Uri.EscapeDataString(Model)}:generateContent")
+        using var message = new HttpRequestMessage(HttpMethod.Post, $"v1beta/models/{Uri.EscapeDataString(model)}:generateContent")
         {
             Content = JsonContent.Create(new JsonObject
             {
@@ -44,7 +65,8 @@ public sealed class GeminiAiService(HttpClient http, IOptions<AiOptions> options
         // In a header, not the URL, so the key never ends up in logs.
         message.Headers.Add("x-goog-api-key", _options.ApiKey);
 
-        var root = await AiHttp.SendAsync(http, message, logger, ct);
+        var root = await AiHttp.SendAsync(http, message, logger, timeout, ct);
+        Model = model;
         try
         {
             var text = string.Concat(root.GetProperty("candidates")[0].GetProperty("content").GetProperty("parts").EnumerateArray()
@@ -73,11 +95,17 @@ internal static class AiPrompt
 internal static class AiHttp
 {
     /// <summary>Sends the request and maps every expected failure to an <see cref="AiException"/>.</summary>
-    public static async Task<JsonElement> SendAsync(HttpClient http, HttpRequestMessage message, ILogger logger, CancellationToken ct)
+    public static async Task<JsonElement> SendAsync(HttpClient http, HttpRequestMessage message, ILogger logger, TimeSpan? timeout, CancellationToken ct)
     {
+        using var limited = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        if (timeout is { } time)
+        {
+            limited.CancelAfter(time);
+        }
+
         try
         {
-            using var response = await http.SendAsync(message, ct);
+            using var response = await http.SendAsync(message, limited.Token);
             if (response.StatusCode == HttpStatusCode.TooManyRequests)
             {
                 throw new AiException(AiFailure.ProviderLimit);
@@ -86,10 +114,10 @@ internal static class AiHttp
             if (!response.IsSuccessStatusCode)
             {
                 logger.LogWarning("AI provider answered with status {Status}", (int)response.StatusCode);
-                throw new AiException(AiFailure.Unavailable);
+                throw new AiException((int)response.StatusCode < 500 ? AiFailure.Rejected : AiFailure.Unavailable);
             }
 
-            return await response.Content.ReadFromJsonAsync<JsonElement>(ct);
+            return await response.Content.ReadFromJsonAsync<JsonElement>(limited.Token);
         }
         catch (OperationCanceledException ex) when (!ct.IsCancellationRequested)
         {
