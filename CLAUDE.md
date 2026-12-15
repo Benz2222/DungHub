@@ -8,6 +8,7 @@ Web app cá nhân của Dũng (sinh viên FPT, đang tìm việc fresher backend
 2. `docs/architecture.md`: các lớp, phụ thuộc, cổng, bảo mật
 3. `docs/database.md`: bảng và ràng buộc
 4. `docs/ui-design.md` và `docs/ui-mockup.html`: giao diện
+5. `docs/wireframes/`: bản vẽ Dũng tự vẽ. Trang nào đã có bản vẽ thì bố cục theo bản vẽ, luật nằm trong `docs/wireframes/README.md`
 
 ## Cách làm việc
 
