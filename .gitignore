@@ -1,5 +1,6 @@
 # Riêng tư
 private/
+images/
 .env
 .env.*
 !.env.example

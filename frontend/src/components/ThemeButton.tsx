@@ -1,20 +1,18 @@
-import { IconMoon, IconSun } from '@tabler/icons-react'
-import { useState } from 'react'
+import { IconClock, IconMoon, IconSun } from '@tabler/icons-react'
+import { setThemeMode, useTheme, type ThemeMode } from './theme'
 
-/** Switches the sea between day and night, and remembers the choice on this device. */
+const next: Record<ThemeMode, ThemeMode> = { auto: 'light', light: 'dark', dark: 'auto' }
+const labels: Record<ThemeMode, string> = { auto: 'Biển theo giờ', light: 'Biển ban ngày', dark: 'Biển ban đêm' }
+const icons = { auto: IconClock, light: IconSun, dark: IconMoon }
+
+/** Cycles the sea: by the real hour, always day, always night. The choice is remembered on this device. */
 export function ThemeButton() {
-  const [night, setNight] = useState(document.documentElement.dataset.theme === 'dark')
-  function toggle() {
-    const theme = night ? 'light' : 'dark'
-    document.documentElement.dataset.theme = theme
-    localStorage.setItem('theme', theme)
-    setNight(!night)
-  }
-  const label = night ? 'Biển ban ngày' : 'Biển ban đêm'
+  const { mode } = useTheme()
+  const Icon = icons[mode]
   return (
-    <button type="button" className="theme-btn" onClick={toggle} aria-label={`Đổi sang ${label.toLowerCase()}`}>
-      {night ? <IconSun size={20} aria-hidden /> : <IconMoon size={20} aria-hidden />}
-      <span>{label}</span>
+    <button type="button" className="theme-btn" onClick={() => setThemeMode(next[mode])} aria-label={`${labels[mode]}. Đổi sang ${labels[next[mode]].toLowerCase()}`}>
+      <Icon size={20} aria-hidden />
+      <span>{labels[mode]}</span>
     </button>
   )
 }

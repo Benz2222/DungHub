@@ -124,8 +124,8 @@ export function Floatie({ name, colours, onWater = true, className = '' }: { nam
 export const ringFor: Record<CreatureName, RingColours | null> = { whale: null, turtle: 'orange', crab: 'blue', octopus: 'mint', puffer: 'pink' }
 
 /** Decoration only, so screen readers skip it. */
-export function Creature({ name, className = '' }: { name: CreatureName; className?: string }) {
-  return <svg className={`creature ${className}`} viewBox="0 0 168 124" aria-hidden focusable="false">{drawings[name]}</svg>
+export function Creature({ name, className = '', children }: { name: CreatureName; className?: string; children?: ReactNode }) {
+  return <svg className={`creature ${className}`} viewBox="0 0 168 124" aria-hidden focusable="false">{drawings[name]}{children}</svg>
 }
 
 export function creatureFor(path: string): CreatureName {

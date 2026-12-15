@@ -1,5 +1,3 @@
-import { Creature, Floatie } from './Creatures'
-
 /** Scenery. All of it is decoration: hidden from screen readers and never in the way of a click. */
 
 /** Three periods of the same wave, so sliding by one period (1440 units) looks endless. */
@@ -51,7 +49,7 @@ export function Shore() {
   )
 }
 
-function Shell({ className }: { className: string }) {
+export function Shell({ className }: { className: string }) {
   return (
     <svg className={`seashell ${className}`} viewBox="0 0 26 22" focusable="false">
       <path className="seashell-body" d="M13 20 3.5 12.5C1.5 7 6.5 2 13 2s11.5 5 9.5 10.5Z" />
@@ -60,11 +58,11 @@ function Shell({ className }: { className: string }) {
   )
 }
 
-function Starfish({ className }: { className: string }) {
+export function Starfish({ className }: { className: string }) {
   return <svg className={`starfish ${className}`} viewBox="0 0 34 34" focusable="false"><path d="m17 2 4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1Z" /></svg>
 }
 
-function Ball() {
+export function Ball() {
   return (
     <svg className="ball" viewBox="0 0 46 46" focusable="false">
       <circle className="ball-white" cx="23" cy="23" r="20" />
@@ -75,7 +73,7 @@ function Ball() {
   )
 }
 
-function Umbrella() {
+export function Umbrella() {
   return (
     <svg className="umbrella" viewBox="0 0 200 200" focusable="false">
       <path className="umbrella-pole" d="M104 60 92 196" />
@@ -86,7 +84,7 @@ function Umbrella() {
   )
 }
 
-function Towel() {
+export function Towel() {
   return (
     <svg className="towel" viewBox="0 0 170 40" focusable="false">
       <path className="towel-body" d="M10 8h150l-8 28H18Z" />
@@ -107,33 +105,6 @@ export function Beach() {
         <Ball />
         <Towel />
         <Umbrella />
-      </div>
-    </div>
-  )
-}
-
-/** The whole beach behind the sign-in screen, with every animal out for the day. */
-export function BeachScene() {
-  return (
-    <div className="beach-scene" aria-hidden>
-      <div className="scene-sky"><i className="hero-sun" /><Sky /></div>
-      <div className="scene-sea">
-        <Sparkles />
-        <Floatie name="turtle" colours="orange" className="f-turtle" />
-        <Floatie name="puffer" colours="mint" className="f-puffer" />
-      </div>
-      <Creature name="whale" className="f-whale" />
-      <div className="scene-sand">
-        <Shore />
-        <Shell className="s1" />
-        <Shell className="s2" />
-        <Shell className="s3" />
-        <Starfish className="st1" />
-        <Ball />
-        <Towel />
-        <Umbrella />
-        <Floatie name="crab" colours="blue" onWater={false} className="f-crab" />
-        <Creature name="octopus" className="f-octo" />
       </div>
     </div>
   )

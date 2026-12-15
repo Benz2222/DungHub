@@ -1,0 +1,182 @@
+/*
+ * The beach behind the sign-in screen: docs/wireframes/00-dang-nhap-song-dong.html.
+ * Everything is placed against the whole screen; --horizon and --shore (set on .login) split sky, sea and sand.
+ * Colours are the --scene-* tokens, which change with [data-sky] (day, dusk, night).
+ */
+.beach-scene {
+  --cloud: var(--scene-cloud);
+  --gull: var(--scene-gull);
+  --wash-far: var(--scene-wash-far);
+  --wash-near: var(--scene-wash-near);
+  --foam: var(--scene-foam);
+  position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; background: var(--scene-sand);
+}
+/* A hidden tab rests; the ship is rebuilt from the clock when it comes back. */
+.beach-scene.resting, .beach-scene.resting * { animation-play-state: paused !important; }
+
+/* Sky */
+.scene-sky { position: absolute; inset: 0 0 auto; height: var(--horizon); background: linear-gradient(var(--scene-sky-top), var(--scene-sky-low)); }
+.scene-sun { position: absolute; right: 10%; top: 9vh; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, var(--scene-sun) 0 52%, transparent 72%); animation: glow 6s ease-in-out infinite; }
+.scene-sky[data-time='dusk'] .scene-sun { top: 20vh; }
+.moon { position: absolute; right: 12%; top: 8vh; width: 60px; height: 60px; border-radius: 50%; background: var(--moon); box-shadow: 0 0 0 14px var(--moon-glow), 0 0 0 30px var(--moon-glow); }
+.stars { position: absolute; inset: 0; }
+.stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: var(--star); animation: twinkle 2.5s ease-in-out infinite; }
+.scene-sky .cloud.c1 { top: 38%; }
+.scene-sky .cloud.c2 { top: 62%; }
+.scene-sky .gull.g1 { top: 48%; width: 34px; }
+.scene-sky .gull.g2 { top: 64%; }
+.kite { position: absolute; left: 64%; top: 7vh; width: 70px; overflow: visible; animation: kite 4s ease-in-out infinite; }
+.kite-body { fill: var(--cr-purple); stroke: var(--cr-line); stroke-width: 3; stroke-linejoin: round; }
+.kite-line { fill: none; stroke: var(--cr-line); stroke-width: 2; }
+.kite-bow { fill: none; stroke: var(--cr-yellow); stroke-width: 6; stroke-linecap: round; }
+
+/* Sea */
+.scene-sea { position: absolute; inset: var(--horizon) 0 auto; height: calc(var(--shore) - var(--horizon) + 6vh); overflow: hidden; background: linear-gradient(var(--scene-sea-far), var(--scene-sea) 45%, var(--scene-sea-near)); }
+.sea-glints i { position: absolute; height: 3px; border-radius: 3px; background: var(--scene-glint); animation: twinkle 3s ease-in-out infinite; }
+.swell { position: absolute; left: 0; width: 200%; height: 14px; animation: swell 12s linear infinite; }
+.swell path { fill: none; stroke: var(--scene-foam); stroke-width: 2; opacity: 0.4; }
+.swell.sw1 { top: 30%; }
+.swell.sw2 { top: 62%; animation-duration: 9s; }
+
+/* Shore and sand */
+.scene-sand { position: absolute; inset: var(--shore) 0 0; background: linear-gradient(var(--scene-sand-deep), var(--scene-sand) 25%); }
+.scene-wet { position: absolute; inset: var(--shore) 0 auto; height: 9vh; background: var(--scene-sand-wet); opacity: 0.25; animation: wet 7s ease-in-out infinite; }
+.scene-shore { position: absolute; inset: calc(var(--shore) - 5vh) 0 auto; height: 9vh; }
+.scene-shore .shore { height: 100%; }
+.scene-shore .wash { animation-name: wash-up; }
+
+/* The ship */
+.ship { position: absolute; left: 0; top: calc(var(--horizon) - 58px); width: 150px; animation: sail 180s linear infinite; }
+.ship-bob { display: block; width: 100%; overflow: visible; transform-origin: 50% 90%; animation: ship-bob 3s ease-in-out infinite; }
+.smoke { fill: var(--cr-white); opacity: 0.9; transform-box: fill-box; transform-origin: center; animation: smoke 3s ease-out infinite; }
+.smoke.s2 { animation-delay: -1s; }
+.smoke.s3 { animation-delay: -2s; }
+.wake { fill: none; stroke: var(--scene-foam); stroke-width: 3; stroke-linecap: round; animation: wake 1.4s ease-in-out infinite; }
+.ship-funnel { fill: var(--cr-orange); stroke: var(--cr-line); stroke-width: 3; }
+.ship-white { fill: var(--cr-white); }
+.ship-cabin { fill: var(--cr-white); stroke: var(--cr-line); stroke-width: 3; }
+.ship-window { fill: var(--cr-pale); stroke: var(--cr-line); stroke-width: 2.5; }
+.lamp { fill: var(--lamp); opacity: 0; transition: opacity 1s; }
+:root[data-sky='dusk'] .lamp, :root[data-sky='night'] .lamp { opacity: 1; }
+.ship-flag { fill: var(--cr-yellow); stroke: var(--cr-line); stroke-width: 3; stroke-linejoin: round; }
+.ship-hull { fill: var(--cr-blue-deep); stroke: var(--cr-line); stroke-width: 3; stroke-linejoin: round; }
+.ship-stripe { fill: none; stroke: var(--cr-white); stroke-width: 5; }
+.ship-eye { fill: var(--cr-line); }
+.ship-smile { fill: none; stroke: var(--cr-line); stroke-width: 2; stroke-linecap: round; }
+
+/* Things on the sand */
+.palm { position: absolute; left: -10px; bottom: 9vh; width: 190px; overflow: visible; }
+.palm-edge { fill: none; stroke: var(--cr-line); stroke-width: 22; stroke-linecap: round; }
+.palm-trunk { fill: none; stroke: var(--palm-trunk); stroke-width: 15; stroke-linecap: round; }
+.palm-leaves { stroke: var(--cr-line); stroke-width: 3; stroke-linejoin: round; transform-origin: 120px 70px; animation: sway 5s ease-in-out infinite; }
+.leaf { fill: var(--palm-leaf); }
+.leaf.dark { fill: var(--palm-leaf-dark); }
+.coconut { fill: var(--coconut); }
+.castle { position: absolute; left: 40%; bottom: 3vh; width: 150px; overflow: visible; }
+.castle-dark, .castle-light, .castle-door { stroke: var(--cr-line); stroke-width: 3; stroke-linejoin: round; }
+.castle-dark { fill: var(--scene-sand-deep); }
+.castle-light { fill: var(--scene-sand); }
+.castle-door { fill: var(--castle-door); }
+.castle-pole { fill: none; stroke: var(--cr-line); stroke-width: 3; }
+.castle-flag { fill: var(--cr-orange); stroke: var(--cr-line); stroke-width: 2.5; stroke-linejoin: round; transform-box: fill-box; transform-origin: 0 50%; animation: flag 1s ease-in-out infinite; }
+.footprints i { position: absolute; width: 14px; height: 20px; border-radius: 50%; background: var(--footprint); }
+.beach-scene .umbrella { right: 4%; bottom: 6vh; width: 200px; z-index: 1; }
+.beach-scene .towel { right: 6%; bottom: 3vh; width: 170px; }
+.beach-scene .ball { left: 30%; bottom: 5vh; width: 46px; }
+.beach-scene .seashell.s1 { left: 22%; bottom: 14vh; width: 26px; }
+.beach-scene .seashell.s2 { left: 48%; bottom: 3vh; width: 26px; }
+.beach-scene .seashell.s3 { left: 64%; bottom: 11vh; width: 26px; }
+.beach-scene .st1 { left: 56%; bottom: 20vh; width: 30px; }
+
+/* The animals: only they take the mouse */
+.critter { position: absolute; z-index: 2; pointer-events: auto; cursor: pointer; }
+.critter > svg, .critter > img { display: block; width: 100%; height: auto; overflow: visible; }
+.critter g.cr-plain { transform-box: fill-box; transform-origin: center; animation: blink var(--blink, 5s) infinite; }
+.critter:hover > svg, .critter:hover > img { animation: hop 0.5s ease; }
+.mood-cheer .critter > svg, .mood-cheer .critter > img { animation: hop 0.5s ease 2; }
+.mood-shake .critter > svg, .mood-shake .critter > img { animation: no 0.5s ease 2; }
+
+.f-turtle { left: 7%; top: calc(var(--horizon) + 8vh); width: 150px; animation: bobble 4s ease-in-out infinite, drift-x 18s ease-in-out infinite alternate; }
+.f-turtle .creature { transform-box: fill-box; transform-origin: 50% 80%; animation: look 7s ease-in-out infinite; }
+.f-puffer { right: 6%; top: calc(var(--horizon) + 12vh); width: 130px; animation: bobble 3.4s ease-in-out -1s infinite, drift-x 22s ease-in-out infinite alternate-reverse; }
+.f-puffer .creature { transform-box: fill-box; transform-origin: center; animation: puff 6s ease-in-out infinite; }
+.f-whale { left: 16%; top: calc(var(--horizon) - 22px); width: 78px; animation: bobble 5s ease-in-out -2s infinite; }
+.drop { fill: var(--cr-pale); stroke: var(--cr-blue-deep); stroke-width: 2; opacity: 0; animation: spout 5s ease-out infinite; }
+.drop.d2 { animation-delay: 0.1s; }
+.drop.d3 { animation-delay: 0.2s; }
+.f-crab { left: 5%; bottom: 4vh; width: 150px; animation: crab-walk 14s ease-in-out infinite; }
+.f-octo { right: 9%; bottom: 7vh; width: 120px; animation: sway 3s ease-in-out infinite; }
+.p-star { left: 62%; bottom: 13vh; width: 84px; }
+.pal-body { fill: var(--cr-orange); stroke: var(--cr-line); stroke-width: 3; stroke-linejoin: round; }
+.pal-body.arm { transform-origin: 60px 54px; animation: wave-arm 1.2s ease-in-out infinite; }
+.pal-smile { fill: none; stroke: var(--cr-line); stroke-width: 2.5; stroke-linecap: round; }
+
+/* Picture skin (dev only, see PokemonSkins.tsx): ripples on water, a shadow on sand */
+.skin img { filter: drop-shadow(0 3px 0 var(--critter-edge)); user-select: none; -webkit-user-drag: none; }
+.skin::after { content: ''; position: absolute; z-index: -1; border-radius: 50%; }
+.skin.on-water { animation: bobble 4s ease-in-out infinite; }
+.skin.on-water::after { left: 4%; right: 4%; bottom: 2%; height: 22px; border: 3px solid var(--scene-foam); opacity: 0.8; animation: ripple 2s ease-out infinite; }
+.skin.on-sand::after { left: 12%; right: 12%; bottom: -6px; height: 18px; background: var(--critter-shade); }
+.skin.on-sand img { transform-origin: 50% 100%; animation: breathe 3.5s ease-in-out infinite; }
+.skin.on-sand:hover img { animation: hop 0.5s ease; }
+.mood-cheer .skin img { animation: hop 0.5s ease 2; }
+.mood-shake .skin img { animation: no 0.5s ease 2; }
+.skin.surf { animation: bobble 2.6s ease-in-out infinite, surf 14s ease-in-out infinite alternate; }
+.skinned .f-turtle, .skinned .f-puffer, .skinned .f-crab, .skinned .f-octo { display: none; }
+.skinned .umbrella, .skinned .towel { right: 20%; }
+
+/* Hearts and bubbles from a click, drawn at the mouse (in the body, see Critter.tsx) */
+.puff { position: fixed; z-index: 20; width: 0; height: 0; pointer-events: none; }
+.puff i { position: absolute; left: -11px; top: -11px; width: 22px; animation: fx 1.1s ease-out both; }
+.puff svg { display: block; width: 100%; overflow: visible; }
+.fx-heart { fill: var(--cr-pink); stroke: var(--cr-line); stroke-width: 1.5; }
+.fx-bubble { fill: var(--cr-pale); fill-opacity: 0.8; stroke: var(--cr-blue-deep); stroke-width: 1.5; }
+.fx-shine { fill: var(--cr-white); }
+.fx-spark { fill: var(--cr-yellow); stroke: var(--cr-line); stroke-width: 1.5; stroke-linejoin: round; }
+
+@keyframes glow { 50% { transform: scale(1.08); } }
+@keyframes kite { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg) translateY(10px); } }
+@keyframes swell { to { transform: translateX(-50%); } }
+@keyframes wet { 40% { opacity: 0.85; } }
+@keyframes wash-up { 40% { transform: translateY(5.5vh) scaleY(1.05); } 60% { transform: translateY(4.5vh); } }
+@keyframes sail { from { transform: translateX(-180px); } to { transform: translateX(calc(100vw + 40px)); } }
+@keyframes ship-bob { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(4px); } }
+@keyframes smoke { from { transform: scale(0.4); opacity: 0.9; } to { transform: translate(-22px, -34px) scale(1.4); opacity: 0; } }
+@keyframes wake { 50% { opacity: 0.35; transform: translateX(-6px); } }
+@keyframes flag { 50% { transform: scaleX(0.75); } }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes hop { 40% { transform: translateY(-16px) scale(1.05); } }
+@keyframes no { 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+@keyframes bobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: translateY(-9px) rotate(3deg); } }
+@keyframes drift-x { to { translate: 40px 0; } }
+@keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes look { 0%, 60%, 100% { transform: translate(0, -6px); } 68%, 85% { transform: translate(0, -6px) rotate(-8deg); } }
+@keyframes puff { 0%, 70%, 100% { transform: translate(0, -6px); } 76%, 86% { transform: translate(0, -6px) scale(1.22); } }
+@keyframes spout { 0%, 60% { opacity: 0; transform: none; } 65% { opacity: 1; } 85% { opacity: 1; transform: translate(var(--dx), -34px); } to { opacity: 0; transform: translate(calc(var(--dx) * 1.6), -8px); } }
+@keyframes crab-walk { 0%, 30%, 90%, 100% { translate: 0 0; } 45%, 75% { translate: 90px 0; } }
+@keyframes wave-arm { 50% { transform: rotate(-18deg); } }
+@keyframes breathe { 50% { transform: scaleY(1.03) translateY(-2px); } }
+@keyframes surf { to { translate: -160px 14px; } }
+@keyframes fx { to { transform: translate(var(--dx), -80px) scale(1.4); opacity: 0; } }
+
+/* Phone: only the ship, the umbrella and two animals on the sand */
+@media (max-width: 640px) {
+  .login { --horizon: 20vh; --shore: 42vh; }
+  .beach-scene :is(.f-turtle, .f-puffer, .f-whale, .p-star, .towel, .ball, .gull, .kite, .palm, .castle, .footprints, .seashell, .starfish) { display: none; }
+  .skin:not(.on-phone) { display: none; }
+  .skin.on-phone { width: var(--phone-width) !important; }
+  .scene-sun { top: 7vh; width: 56px; height: 56px; }
+  .moon { top: 6vh; width: 40px; height: 40px; }
+  .scene-sky .cloud.c1 { top: 70%; }
+  .scene-sky .cloud.c2 { top: 86%; }
+  .ship { width: 96px; top: calc(var(--horizon) - 38px); }
+  .f-crab { left: 3%; bottom: 2vh; width: 110px; }
+  .f-octo { right: 8%; bottom: 4vh; width: 80px; }
+  .beach-scene .umbrella { right: 2%; bottom: 4vh; width: 130px; }
+  .skinned .umbrella { right: 36%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ship { transform: translateX(30vw); }
+  .puff { display: none; }
+}

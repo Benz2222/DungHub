@@ -59,21 +59,34 @@ Khai báo một chỗ dưới dạng biến CSS, không viết mã màu rải r�
 
 ## Trang đăng nhập (đã chốt 15/12/2026)
 
-Làm giống [wireframes/00-dang-nhap-demo.html](wireframes/00-dang-nhap-demo.html), Dũng đã duyệt. Bản phác gốc: `wireframes/00-dang-nhap.excalidraw`.
+Làm giống [wireframes/00-dang-nhap-song-dong.html](wireframes/00-dang-nhap-song-dong.html), Dũng đã duyệt. Bản phác gốc: `wireframes/00-dang-nhap.excalidraw`.
 
-- Nền là **bãi biển** nhìn ngang, không phải cột nước: trời (mặt trời, mây, chim) ở trên, biển ở giữa, cát ở dưới.
-- Sóng ở bờ đánh lên cát rồi rút ra, 2 lớp sóng có bọt trắng lệch nhau, cát chỗ sóng rút sẫm lại.
-- Con vật ngồi phao bơi: rùa và cá nóc nổi trên biển, cua ngồi phao trên cát, bạch tuộc dưới ô cầm ly nước, cá voi ở xa. Dùng con vật trong `Creatures.tsx`, không dùng Pokemon.
-- Thanh trên: logo bên trái, 2 nút Đăng nhập / Đăng ký góc phải.
-- **Mở trang chỉ thấy bãi biển**, không có thẻ. Bấm Đăng nhập hoặc Đăng ký ở thanh trên thì thẻ mới hiện, nảy nhẹ lên, con trỏ vào ô đầu tiên. Bấm nút đang sáng lần nữa, nút ×, phím Esc hoặc bấm ra bãi biển thì thẻ đóng. Link `#dang-nhap` mở thẳng thẻ đăng nhập (dùng cho link xác nhận email, đặt lại mật khẩu).
-- Mở trang chỉ thấy bãi biển, chưa có thẻ. Bấm "Đăng nhập" hoặc "Đăng ký" ở thanh trên thì thẻ nảy lên và con trỏ vào ô đầu tiên. Đóng bằng nút ×, phím Esc, bấm ra ngoài thẻ, hoặc bấm lại nút đang sáng; đóng xong focus về nút vừa bấm. Link có `#dang-nhap` mở thẳng thẻ đăng nhập.
-- Thẻ trắng ở giữa, nằm đè lên đường bờ. Máy tính: nhãn "Tài khoản" và "Mật khẩu" nằm bên trái ô nhập. Điện thoại: nhãn nằm trên ô.
-- "Tài khoản" là ô email. Giữ đủ chức năng đang có: hiện mật khẩu, ghi nhớ, quên mật khẩu, đăng ký, xác nhận email.
-- Điện thoại chỉ giữ cua, bạch tuộc và ô (ẩn cả vỏ sò, sao biển, bóng). Cảnh biển chỉ để trang trí: `aria-hidden`, không bắt chuột. Bật giảm chuyển động thì cảnh và hiệu ứng nảy đứng yên.
+- **Mở trang chỉ thấy bãi biển**, chưa có thẻ. Bấm "Đăng nhập" hoặc "Đăng ký" ở thanh trên thì thẻ nảy lên và con trỏ vào ô đầu tiên. Đóng bằng nút ×, phím Esc, bấm ra bãi biển, hoặc bấm lại nút đang sáng; đóng xong focus về nút vừa bấm. Link có `#dang-nhap` mở thẳng thẻ đăng nhập (dùng cho link xác nhận email, đặt lại mật khẩu).
+- Trời: mặt trời, mây, chim, diều. Biển: ánh lấp lánh, 2 đường sóng ngang. Bờ: 2 lớp sóng vỗ lên cát rồi rút, cát ướt sẫm lại. Cát: cây dừa, lâu đài cát có cờ bay, ô, khăn, bóng, vỏ sò, dấu chân, sao biển biết vẫy tay.
+- Tàu nhỏ chạy ngang biển, 1 vòng 180 giây, vị trí theo đồng hồ thật nên tải lại vẫn đúng chỗ. Có khói, vệt nước, tối thì bật đèn.
+- Con vật lấy từ `Creatures.tsx`: rùa và cá nóc ngồi phao trên biển, cá voi ở xa, cua ngồi phao trên cát, bạch tuộc dưới ô. Mỗi con chớp mắt một nhịp riêng; cá nóc phồng, rùa quay đầu, cá voi phun nước, cua bò ngang. Rê chuột thì nhảy, bấm thì bay tim và bong bóng. Đăng nhập sai thì cả bãi lắc đầu, đúng thì nhảy mừng.
+- Thanh trên: logo bên trái; nút biển, nhạc và Đăng nhập / Đăng ký bên phải.
+- Thẻ trắng ở giữa, đè lên đường bờ. Máy tính: nhãn nằm bên trái ô nhập. Điện thoại: nhãn nằm trên ô, nút rộng hết thẻ, chữ trên nút không xuống dòng.
+- "Tài khoản" là ô email. Giữ đủ chức năng: hiện mật khẩu, ghi nhớ, quên mật khẩu, đăng ký, xác nhận email.
+- Điện thoại chỉ giữ tàu, ô, cua và bạch tuộc (có skin thì là 2 con trên cát của skin).
+- Cảnh biển chỉ để trang trí: `aria-hidden`, phím Tab không vào được. Chỉ con vật nhận chuột. Bật giảm chuyển động thì mọi thứ đứng yên. Tab bị ẩn thì cảnh dừng.
+- Code chia nhỏ trong `src/components/beach/`: `BeachScene`, `SkyByTime`, `Ship`, `SandProps`, `Floaties`, `Critter` (khung chung cho mọi con vật), `PokemonSkins` (chỉ dev). Form nằm trong `features/auth/`: `AuthCard`, `SignInForm`, `RegisterForm`, `PasswordInput`.
+
+### Skin ảnh riêng (chỉ trên máy)
+
+- Dũng có bản dùng ảnh Pokemon (`private/00-dang-nhap-pokemon.html`). **Ảnh Pokemon có bản quyền**, nên không bao giờ lên GitHub, Docker hay bản deploy. Bản trên web luôn là con vật tự vẽ.
+- Bỏ ảnh `.png` (nền trong suốt) vào `private/pokemon/` rồi tải lại trang khi đang chạy `npm run dev`. Ảnh chưa có dòng trong `skins.json` sẽ tự đứng vào chỗ trống (xen kẽ nước và cát). Muốn đặt chỗ thì thêm 1 dòng:
+  `{ "file": "eevee.png", "name": "Eevee", "where": "sand", "side": "left", "x": 6, "y": 3, "width": 150, "phone": true }`
+  - `where`: `water` (nổi trên biển, có gợn sóng) hoặc `sand` (ngồi trên cát, có bóng).
+  - `side` và `x`: cách mép trái hoặc phải bao nhiêu %. `y`: trên biển là số vh dưới đường chân trời, trên cát là số vh tính từ đáy.
+  - `width`: px trên máy tính. `surf: true`: lướt qua lại. `phone: true`: giữ trên điện thoại (nhỏ lại còn 62%).
+- Chỉ chạy khi có cả `import.meta.env.DEV` và `private/pokemon/skins.json`. Không có file đó thì dùng con vật tự vẽ. Ảnh đi qua plugin của Vite dev server, không copy vào `frontend/`.
+- Có skin thì ảnh thay rùa, cá nóc, cua, bạch tuộc; cá voi và sao biển vẫn giữ. Ảnh cũng nhảy, lắc đầu và bay tim như con vật tự vẽ.
 
 ## Ngày và đêm
 
-- Nút "Biển ban ngày" / "Biển ban đêm" ở thanh trên trang đăng nhập và trong cụm nút của menu. Điện thoại chỉ hiện biểu tượng mặt trời hoặc mặt trăng.
+- Trời theo giờ thật: 5:00 đến 16:59 là ngày, 17:00 đến 18:59 là chiều tà (trời cam, mặt trời xuống thấp), còn lại là đêm (sao, trăng, đèn tàu sáng). Thêm `?gio=18` vào link để xem thử. Màu từng buổi nằm trong `tokens.css`, nhóm `--scene-*` và `[data-sky]`.
+- Nút 3 trạng thái ở thanh trên trang đăng nhập và trong cụm nút của menu: "Biển theo giờ" → "Biển ban ngày" → "Biển ban đêm". Chọn ngày hoặc đêm thì máy nhớ; về "theo giờ" thì đi theo đồng hồ. Đêm dùng giao diện tối cho cả app. Điện thoại chỉ hiện biểu tượng.
 
 ## Nhạc nền
 

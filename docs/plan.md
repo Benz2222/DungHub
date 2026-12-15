@@ -63,6 +63,7 @@ Cần có trước: chọn nơi deploy và có tài khoản ở đó.
 - [x] Nhạc nền YouTube có nút bật/tắt và âm lượng (15/12/2026)
 - [x] Tài khoản mới bắt đầu trống, tự tạo giai đoạn lộ trình; ô Luyện code chỉ hiện khi dùng GitHub hoặc LeetCode (15/12/2026)
 - [x] Nút đổi biển ban ngày / ban đêm ở cả trang đăng nhập (15/12/2026)
+- [x] Trang đăng nhập sống động theo `wireframes/00-dang-nhap-song-dong.html`: trời theo giờ, tàu theo đồng hồ, con vật có phản ứng, skin ảnh riêng chỉ chạy trên máy (15/12/2026)
 
 ## Không làm
 

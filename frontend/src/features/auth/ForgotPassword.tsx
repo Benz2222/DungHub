@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { api } from '../../api/client'
 import { Field, Note, SubmitButton, text } from '../../components/ui'
-import { PasswordInput } from './LoginPage'
+import { PasswordInput } from './PasswordInput'
 
 const raw = (form: FormData, name: string) => (form.get(name) as string | null) ?? ''
 

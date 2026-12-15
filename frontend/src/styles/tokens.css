@@ -86,6 +86,35 @@
   --cr-yellow-deep: #e9a13f;
   --cr-cream: #fff4dd;
 
+  /* The sign-in beach. Day here; sunset and night under [data-sky] below. */
+  --scene-sky-top: #bfe0fa;
+  --scene-sky-low: #f1f9ff;
+  --scene-sun: #ffe6a3;
+  --scene-sea-far: #185fa5;
+  --scene-sea: #2a78c2;
+  --scene-sea-near: #4fa3e3;
+  --scene-sand: #f6e3b4;
+  --scene-sand-deep: #ebcf92;
+  --scene-sand-wet: #dcc08a;
+  --scene-wash-far: #7ec0ee;
+  --scene-wash-near: #4fa3e3;
+  --scene-foam: #ffffff;
+  --scene-cloud: #ffffff;
+  --scene-gull: #042c53;
+  --scene-glint: rgb(255 255 255 / 70%);
+  --moon: #fff6d8;
+  --moon-glow: rgb(255 246 216 / 18%);
+  --star: #ffffff;
+  --lamp: #ffe08a;
+  --palm-leaf: #3fb98d;
+  --palm-leaf-dark: #2fa37c;
+  --palm-trunk: #c98a4b;
+  --coconut: #8a5a2b;
+  --castle-door: #c9a066;
+  --footprint: rgb(160 120 60 / 25%);
+  --critter-shade: rgb(4 44 83 / 18%);
+  --critter-edge: rgb(4 44 83 / 25%);
+
   --radius-s: 8px;
   --radius-m: 14px;
   --radius-l: 22px;
@@ -146,6 +175,35 @@
   --blue-bg: #11508c;
   --blue-ink: #dcebfb;
   --blue-mark: #6db1f2;
+}
+
+:root[data-sky='dusk'] {
+  --scene-sky-top: #f7b27a;
+  --scene-sky-low: #fde3c3;
+  --scene-sun: #ff9f6b;
+  --scene-sea-far: #3e4e8c;
+  --scene-sea: #4e6bb0;
+  --scene-sea-near: #6e92d0;
+  --scene-wash-far: #8fa6d8;
+  --scene-wash-near: #6e92d0;
+}
+
+:root[data-sky='night'] {
+  --scene-sky-top: #0b1e3a;
+  --scene-sky-low: #25406b;
+  --scene-sea-far: #06152b;
+  --scene-sea: #0c2b52;
+  --scene-sea-near: #1d4a7e;
+  --scene-sand: #c9b48a;
+  --scene-sand-deep: #b39d72;
+  --scene-sand-wet: #9c875f;
+  --scene-wash-far: #24507f;
+  --scene-wash-near: #1d4a7e;
+  --scene-foam: #9fc6ea;
+  --scene-cloud: #5a6e91;
+  --scene-gull: #f1f9ff;
+  --scene-glint: rgb(181 212 244 / 35%);
+  --footprint: rgb(90 70 40 / 30%);
 }
 
 /* A component sets data-tone and reads these three, so one rule covers all six colours. */

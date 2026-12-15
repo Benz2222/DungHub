@@ -18,12 +18,14 @@ afterEach(() => {
   window.history.replaceState(null, '', '/')
 })
 
-/** A visitor who is not signed in. */
-function openBeach() {
+/** A visitor who is not signed in. Wrong passwords only; a skin list when one is given. */
+function openBeach(skins?: { skins: unknown; files: string[] }) {
   vi.spyOn(globalThis, 'fetch').mockImplementation((input) => {
     const url = input as string
     if (url.endsWith('/csrf')) return Promise.resolve(new Response(JSON.stringify({ token: 't' })))
     if (url.endsWith('/options')) return Promise.resolve(new Response(JSON.stringify({ canSendEmail: true })))
+    if (url === '/__skins/list') return Promise.resolve(skins ? new Response(JSON.stringify(skins)) : new Response('', { status: 404 }))
+    if (url.endsWith('/login')) return Promise.resolve(new Response(JSON.stringify({ detail: 'Email hoặc mật khẩu chưa đúng.' }), { status: 401 }))
     return Promise.resolve(new Response('{}', { status: 401 }))
   })
   render(<QueryClientProvider client={createQueryClient()}><MemoryRouter><App /></MemoryRouter></QueryClientProvider>)
@@ -114,14 +116,56 @@ test('a link ending in #dang-nhap opens the sign-in card at once', async () => {
   expect(await screen.findByRole('dialog', { name: 'Đăng nhập' })).toBeTruthy()
 })
 
-test('the sea switches between day and night and remembers it', async () => {
-  document.documentElement.dataset.theme = 'dark'
+test('the sea button goes from the hour to day, to night, and back, and remembers it', async () => {
   const user = openBeach()
-  await user.click(await screen.findByRole('button', { name: 'Đổi sang biển ban ngày' }))
+  await user.click(await screen.findByRole('button', { name: /^Biển theo giờ\./ }))
+  expect(document.documentElement.dataset.sky).toBe('day')
   expect(document.documentElement.dataset.theme).toBe('light')
   expect(localStorage.getItem('theme')).toBe('light')
-  await user.click(screen.getByRole('button', { name: 'Đổi sang biển ban đêm' }))
+  await user.click(screen.getByRole('button', { name: /^Biển ban ngày\./ }))
+  expect(document.documentElement.dataset.sky).toBe('night')
   expect(document.documentElement.dataset.theme).toBe('dark')
   expect(localStorage.getItem('theme')).toBe('dark')
+  await user.click(screen.getByRole('button', { name: /^Biển ban đêm\./ }))
+  expect(localStorage.getItem('theme')).toBeNull()
+  expect(screen.getByRole('button', { name: /^Biển theo giờ\./ })).toBeTruthy()
 })
 
+test('"?gio=18" shows the sunset sky', async () => {
+  window.history.replaceState(null, '', '/?gio=18')
+  openBeach()
+  await topButton('Đăng nhập')
+  expect(document.documentElement.dataset.sky).toBe('dusk')
+  expect(document.documentElement.dataset.theme).toBe('light')
+})
+
+test('a wrong password shows the error and the animals shake their heads', async () => {
+  const user = openBeach()
+  await user.click(await topButton('Đăng nhập'))
+  await user.type(screen.getByLabelText('Tài khoản'), 'sai@example.com')
+  await user.type(screen.getByLabelText('Mật khẩu'), 'sai-mat-khau-1')
+  await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Đăng nhập' }))
+  expect(await screen.findByText('Email hoặc mật khẩu chưa đúng.')).toBeTruthy()
+  await waitFor(() => expect(document.querySelector('.beach-scene.mood-shake')).not.toBeNull())
+})
+
+test('without skins.json the drawn animals are on the beach', async () => {
+  openBeach()
+  await topButton('Đăng nhập')
+  const scene = document.querySelector('.beach-scene') as HTMLElement
+  expect(scene.getAttribute('aria-hidden')).toBe('true')
+  for (const animal of ['f-turtle', 'f-puffer', 'f-whale', 'f-crab', 'f-octo']) expect(scene.querySelector(`.${animal}`)).not.toBeNull()
+  await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledWith('/__skins/list', expect.anything()))
+  expect(scene.querySelector('.skin')).toBeNull()
+  expect(scene.classList.contains('skinned')).toBe(false)
+  // Decoration never takes the keyboard.
+  expect(scene.querySelectorAll('button, a, input, [tabindex]')).toHaveLength(0)
+})
+
+test('with a skin list, the pictures replace the drawn animals', async () => {
+  openBeach({ skins: [{ file: 'one.png', where: 'water', side: 'left', x: 3, y: 4, width: 200 }], files: ['one.png', 'two.png'] })
+  await topButton('Đăng nhập')
+  await waitFor(() => expect(document.querySelectorAll('.beach-scene .skin img')).toHaveLength(2))
+  expect(document.querySelector('.beach-scene')?.classList.contains('skinned')).toBe(true)
+  expect(document.querySelector<HTMLImageElement>('.skin img')?.getAttribute('src')).toBe('/__skins/one.png')
+})

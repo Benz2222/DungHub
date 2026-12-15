@@ -6,6 +6,7 @@ import type { SessionUser } from './api/types'
 import { Creature } from './components/Creatures'
 import { Beach, Sparkles } from './components/Sea'
 import { ThemeButton } from './components/ThemeButton'
+import { useSkyClock } from './components/theme'
 import { QueryView } from './components/ui'
 import { AccountDialog } from './features/auth/AccountDialog'
 import { LoginPage } from './features/auth/LoginPage'
@@ -28,8 +29,9 @@ const pages = [
   { to: '/vi', label: 'Ví', Icon: IconWallet },
 ]
 
-/** The music lives here, above sign-in and the pages, so changing page never stops it. */
+/** The music and the sky clock live here, above sign-in and the pages, so changing page never stops them. */
 export function App() {
+  useSkyClock()
   return <MusicProvider><Pages /></MusicProvider>
 }
 

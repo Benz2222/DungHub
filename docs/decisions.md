@@ -102,6 +102,16 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 45. Người tự đăng ký bắt đầu trống: không lộ trình, không chứng chỉ, không đơn, không lịch, không khoản chi. Lộ trình 12 tuần trong `roadmap-seed.md` là của Dũng, chỉ tài khoản Owner nhận. Giữ 6 nhóm chi tiêu mặc định vì đó giống cài đặt hơn là dữ liệu, và ghi nhanh cần có nhóm.
 46. Vì lộ trình có thể trống nên thêm tạo, sửa, xóa giai đoạn (`POST/PUT/DELETE /api/roadmap/phases`). Không đổi schema. Giai đoạn xếp theo ngày bắt đầu, giai đoạn song song xếp cuối. Xóa giai đoạn thì xóa việc trong đó; chứng chỉ gắn với việc đó vẫn giữ, chỉ bỏ liên kết.
 47. Ô "Luyện code" ở trang Hôm nay chỉ hiện khi người dùng đã nhập tên GitHub, đã có commit hoặc đã từng tick LeetCode. Không phải ai cũng luyện LeetCode.
-48. Nút "Biển ban ngày / Biển ban đêm" có cả ở trang đăng nhập (trước chỉ có trong menu). Lựa chọn lưu trên máy; chưa chọn thì theo chế độ sáng/tối của máy.
+48. Nút "Biển ban ngày / Biển ban đêm" có cả ở trang đăng nhập (trước chỉ có trong menu). Lựa chọn lưu trên máy; chưa chọn thì theo chế độ sáng/tối của máy. Đã đổi ở mục 50.
 49. Thanh âm lượng đi theo bình phương (kéo 50% thì YouTube 25, 25% thì 6). Đã đo: YouTube đổi âm lượng thẳng thành biên độ (50 là 0,5), mà tai nghe theo tỉ lệ, nên để thẳng thì phần trên như kẹt và gần 0 tụt mất. Lần đầu thử căn bậc hai là sai chiều, làm 70% trên nghe như nhau. YouTube chỉ nhận số nguyên, nên đoạn thấp nhất phát ở mức 1; chỉ đúng 0 mới im.
 
+## Trang đăng nhập sống động (15/12/2026, Dũng duyệt)
+
+50. Trời theo giờ thật: 5:00 đến 16:59 là ngày, 17:00 đến 18:59 là chiều tà, còn lại là đêm. Nút ngày/đêm thành 3 trạng thái, bấm lần lượt: "Biển theo giờ" (mặc định), "Biển ban ngày", "Biển ban đêm". Chọn ngày hoặc đêm thì nhớ trên máy (`localStorage` `theme`), về "theo giờ" thì xóa. Đêm là giao diện tối của cả app; ngày và chiều tà là giao diện sáng. Thêm `?gio=18` vào link để xem thử một giờ. `public/theme.js` tính y như vậy trước khi vẽ trang để không bị nháy màu.
+51. Tàu chạy 1 vòng 180 giây. Vị trí lấy từ đồng hồ (`animation-delay` âm bằng số giây đã trôi trong vòng hiện tại), nên tải lại trang tàu vẫn ở đúng chỗ, không cần lưu gì. Tab bị ẩn thì cảnh dừng và tàu được dựng lại theo đồng hồ khi quay lại.
+52. Skin ảnh riêng (ví dụ ảnh Pokemon) chỉ chạy trên máy: ảnh có bản quyền nên **không được** lên GitHub, Docker hay bản deploy.
+    - Ảnh và `skins.json` nằm trong `private/pokemon/` (đã bị `.gitignore` và `.dockerignore` bỏ qua). Không copy vào `public/`, `src/` hay `dist/`.
+    - Plugin `local-skins` trong `vite.config.ts` có `apply: 'serve'` nên chỉ chạy khi `npm run dev`; nó trả danh sách ở `/__skins/list` và ảnh ở `/__skins/<tên file>` (chỉ nhận tên file trơn, không có `/` hay `..`).
+    - Code vẽ skin chỉ được nạp sau `import.meta.env.DEV`, nên `vite build` bỏ hẳn nó. Đã kiểm tra: `dist` không có ảnh, không có chữ "pokemon"; image Docker cũng không có.
+    - Không có `skins.json` thì hiện con vật tự vẽ. Có thì ảnh thay rùa, cá nóc, cua, bạch tuộc; cá voi và sao biển vẫn giữ.
+53. Để `vite.config.ts` dùng được `node:fs`, thêm `@types/node` (chỉ cho dev) và tách tsconfig theo mẫu của Vite: `tsconfig.app.json` cho code app (không có kiểu Node), `tsconfig.node.json` cho `vite.config.ts`. Lệnh build đổi thành `tsc -b && vite build`.
