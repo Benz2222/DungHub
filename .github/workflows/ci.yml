@@ -58,3 +58,22 @@ jobs:
       - name: Show logs
         if: failure()
         run: docker compose --profile app logs app
+
+  # Every push to main that passes all checks goes live: GitHub calls the Render deploy hook
+  # (a secret, see docs/deploy.md). The frontend is built into the same image, so it updates too.
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [backend, frontend, image]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask Render to deploy this commit
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::RENDER_DEPLOY_HOOK is not set, so nothing was deployed. See docs/deploy.md."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST "$HOOK&ref=$GITHUB_SHA" -o /dev/null
+          echo "Render is deploying $GITHUB_SHA"

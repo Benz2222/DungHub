@@ -7,7 +7,7 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 1. **AI đang tắt** (`Ai:Provider = None`). Điều khoản gói miễn phí của Gemini ghi Google dùng nội dung gửi lên để cải thiện sản phẩm, người của họ có thể đọc, và khuyên không gửi thông tin cá nhân. App che email và số điện thoại, **không che tên, địa chỉ, trường học**. Muốn kín hẳn thì dùng Ollama chạy trên máy.
 2. **4 chứng chỉ Coursera đã có chưa được nhập**, vì file lộ trình chỉ ghi tháng còn app cần ngày chính xác. Thêm tay ở trang Lộ trình.
 3. **Deploy ở Render (app) và Neon (PostgreSQL).** Render miễn phí nhưng database của nó hết hạn sau 30 ngày nên dùng Neon. Đang chạy ở https://dunghub-demo.onrender.com. Neon dùng PostgreSQL 18, trên máy và CI dùng 17. Xem [deploy.md](deploy.md).
-4. **CI có 3 job:** test backend, test frontend, và chạy thử image deploy tới khi `/health` đạt.
+4. **CI có 3 job:** test backend, test frontend, và chạy thử image deploy tới khi `/health` đạt. Thêm job thứ 4 `deploy` từ 15/12/2026, xem mục 55.
 
 ## Phạm vi và kiến trúc
 
@@ -123,3 +123,7 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
     - Vị trí mây, sao, đốm sáng, đom đóm lấy từ một dãy số cố định (`spread.ts`) thay vì `Math.random`, nên lần nào vẽ cũng giống nhau, dễ test và chụp màn hình.
     - Quả Poké Ball cũng là đồ có bản quyền nên nằm trong `private/pokemon/pokeball.svg` (`"where": "ball"` trong `skins.json`), không có trong code. Bản build dùng bóng biển nhiều màu.
     - Thanh âm lượng nhạc ở thanh trên bị kéo cao theo kiểu ô nhập chung; đã đặt riêng cao 24px và giữ viền focus.
+
+## Tự deploy sau CI (15/12/2026, Dũng yêu cầu)
+
+55. Mỗi push lên `main` qua đủ 3 job CI thì job `deploy` gọi Deploy Hook của Render (secret `RENDER_DEPLOY_HOOK`) kèm `ref` là commit vừa test, nên web chạy đúng bản đã qua CI. Không dùng Auto-Deploy của Render: service tạo từ link repo công khai nên Render không nhận tín hiệu push, và Auto-Deploy cũng không chờ CI. Chưa có secret thì job bỏ qua, không làm CI đỏ.

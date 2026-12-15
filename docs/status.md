@@ -31,7 +31,7 @@ Ghi ngày 15/12/2026. Muốn làm tiếp thì nói số mục, ví dụ "làm m�
 |---|---|---|
 | A1 | **AI đôi khi vẫn lỗi** nếu cả hai model Gemini cùng quá tải. Lần thử 15/12 sau khi có model dự phòng: cả 4 tính năng đều chạy | Bấm lại sau ít phút. Hay gặp thì đổi model hoặc dùng gói trả phí |
 | A3 | **Ghi nhanh ở Ví phải chờ AI hơn 20 giây.** Đã sửa và thử trên máy: form hiện ngay, AI điền nhóm sau. Web thật chưa có bản này | Push, bấm Manual Deploy, rồi thử lại với Gemini thật |
-| A4 | **Render không tự cập nhật** khi có code mới, phải bấm Manual Deploy | Nối Render với tài khoản GitHub, bật Auto-Deploy |
+| A4 | **Render không tự cập nhật** khi có code mới (service tạo từ link repo nên không nhận tín hiệu từ GitHub) | CI đã có job `deploy` gọi Deploy Hook. Còn thiếu: Dũng thêm secret `RENDER_DEPLOY_HOOK` trên GitHub và tắt Auto-Deploy trên Render, xem [deploy.md](deploy.md) |
 | A5 | Mở link mà không tick "Ghi nhớ" thì đăng xuất luôn **các tab khác** đang mở | Cố ý làm vậy để mở link là hỏi đăng nhập. Thấy phiền thì đổi |
 | A6 | Một lần CI chạy image mất 14 phút, gần chạm giới hạn 15 phút. Chưa rõ nguyên nhân | Theo dõi; lặp lại thì tìm tiếp |
 

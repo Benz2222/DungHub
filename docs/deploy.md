@@ -4,7 +4,19 @@ Web đang chạy: https://dunghub-demo.onrender.com. App ở Render, database �
 
 ## Cập nhật bản mới
 
-Vào service `dunghub-demo` trên Render, bấm **Manual Deploy → Deploy latest commit**. App tự chạy migration khi khởi động. Xong thì mở `/health`, phải thấy `Healthy`.
+**Tự động:** mỗi lần push lên `main`, CI chạy đủ 3 job (backend, frontend, image). Đạt hết thì job `deploy` gọi Deploy Hook của Render, Render build lại theo đúng commit đó. Frontend nằm chung image nên cũng cập nhật. Một job hỏng thì không deploy, web giữ bản cũ. Từ lúc push tới lúc web có bản mới mất khoảng 15 đến 25 phút.
+
+Cài một lần:
+
+1. Render → service `dunghub-demo` → **Settings** → **Deploy Hook**, copy link (giữ bí mật, ai có link là deploy được).
+2. GitHub → repo → **Settings → Secrets and variables → Actions → New repository secret**. Tên `RENDER_DEPLOY_HOOK`, dán link vào.
+3. Render → **Settings → Auto-Deploy** chọn **Off**, để không bị deploy 2 lần.
+
+Chưa có secret thì job `deploy` chỉ báo cảnh báo và bỏ qua.
+
+**Bằng tay:** bấm **Manual Deploy → Deploy latest commit** trên Render.
+
+App tự chạy migration khi khởi động. Deploy xong thì mở `/health`, phải thấy `Healthy`. Trình duyệt luôn hỏi lại `index.html` nên tải lại trang là thấy bản mới.
 
 ## Tạo lại từ đầu
 
