@@ -78,7 +78,7 @@ Làm giống [wireframes/00-dang-nhap-demo.html](wireframes/00-dang-nhap-demo.ht
 ## Nhạc nền
 
 - Nút 🎵 "Tắt nhạc" / "Bật nhạc" và thanh âm lượng nhỏ, trên thanh trên của trang đăng nhập và ở cụm nút của menu. Điện thoại chỉ hiện 🎵 và thanh âm lượng, chữ vẫn đọc được bằng trình đọc màn hình.
-- Mở web là nhạc bật; tắt rồi thì lần sau vẫn tắt. Âm lượng mặc định 30%, thanh kéo đi theo độ to tai nghe (chỉ đúng 0 mới im), nhớ trong `localStorage` (`music`, `music-volume`).
+- Mở web là nhạc bật; tắt rồi thì lần sau vẫn tắt. Âm lượng mặc định 30%, thanh kéo đi theo bình phương để mỗi đoạn kéo nghe nhỏ đi đều nhau (chỉ đúng 0 mới im), nhớ trong `localStorage` (`music`, `music-volume`).
 - Player nằm ở layout chung (`MusicProvider` trong `App.tsx`), nên đổi trang hay đăng nhập không ngắt nhạc. Player ẩn, phím Tab và trình đọc màn hình bỏ qua nó.
 - Lỗi thì nút ghi "Không phát được nhạc". Quyết định và lý do xem [decisions.md](decisions.md) mục 37 đến 41.
 

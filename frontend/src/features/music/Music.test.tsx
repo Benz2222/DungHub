@@ -164,14 +164,19 @@ test('fade: silent at both ends, full volume in between', () => {
   expect(fadeAt(530)).toBe(0)
 })
 
-test('the slider is silent only at 0, and low positions are still heard', () => {
+test('the slider is silent only at 0 and steps down evenly to the ear, without a stuck top', () => {
   expect(playerVolume(0)).toBe(0)
-  expect(playerVolume(1)).toBe(10)
-  expect(playerVolume(10)).toBe(32)
-  expect(playerVolume(30)).toBe(55)
+  expect(playerVolume(1)).toBe(1)
+  expect(playerVolume(10)).toBe(1)
+  expect(playerVolume(25)).toBe(6)
+  expect(playerVolume(50)).toBe(25)
+  expect(playerVolume(75)).toBe(56)
+  expect(playerVolume(90)).toBe(81)
   expect(playerVolume(100)).toBe(100)
   expect(playerVolume(50, 0)).toBe(0)
   for (let slider = 1; slider < 100; slider++) expect(playerVolume(slider + 1)).toBeGreaterThanOrEqual(playerVolume(slider))
+  // The top fifth still changes the sound a lot, instead of sounding all the same.
+  expect(playerVolume(100) - playerVolume(80)).toBeGreaterThanOrEqual(30)
 })
 
 test('raising the volume from 0 lifts the mute YouTube puts on at 0', async () => {

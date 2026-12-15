@@ -103,5 +103,5 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 46. Vì lộ trình có thể trống nên thêm tạo, sửa, xóa giai đoạn (`POST/PUT/DELETE /api/roadmap/phases`). Không đổi schema. Giai đoạn xếp theo ngày bắt đầu, giai đoạn song song xếp cuối. Xóa giai đoạn thì xóa việc trong đó; chứng chỉ gắn với việc đó vẫn giữ, chỉ bỏ liên kết.
 47. Ô "Luyện code" ở trang Hôm nay chỉ hiện khi người dùng đã nhập tên GitHub, đã có commit hoặc đã từng tick LeetCode. Không phải ai cũng luyện LeetCode.
 48. Nút "Biển ban ngày / Biển ban đêm" có cả ở trang đăng nhập (trước chỉ có trong menu). Lựa chọn lưu trên máy; chưa chọn thì theo chế độ sáng/tối của máy.
-49. Thanh âm lượng đi theo căn bậc hai (vị trí 10% cho YouTube 32%), vì tai nghe độ to theo đường cong: trước đây kéo tới khoảng 10–20% đã gần như im. Chỉ đúng 0 mới im; kéo lên lại thì tự bỏ tắt tiếng của YouTube.
+49. Thanh âm lượng đi theo bình phương (kéo 50% thì YouTube 25, 25% thì 6). Đã đo: YouTube đổi âm lượng thẳng thành biên độ (50 là 0,5), mà tai nghe theo tỉ lệ, nên để thẳng thì phần trên như kẹt và gần 0 tụt mất. Lần đầu thử căn bậc hai là sai chiều, làm 70% trên nghe như nhau. YouTube chỉ nhận số nguyên, nên đoạn thấp nhất phát ở mức 1; chỉ đúng 0 mới im.
 

@@ -11,12 +11,14 @@ const fadeInSeconds = 3
 
 /**
  * The volume to give YouTube for a slider position from 0 to 100, during a fade from 0 to 1.
- * Ears hear loudness on a curve, so the slider follows a square root: 10% is still clearly heard,
- * and only 0 is silent.
+ * YouTube turns its volume straight into loudness (50 is half the sound wave), but ears hear in steps of
+ * ratio, so the slider follows a square: every stretch of the slider sounds like the same step down.
+ * YouTube only takes whole numbers, so the lowest positions all play at 1, and only 0 is silent.
  */
 export function playerVolume(slider: number, fade = 1) {
   if (slider <= 0 || fade <= 0) return 0
-  return Math.max(1, Math.round(100 * Math.sqrt(Math.min(slider, 100) / 100) * Math.min(fade, 1)))
+  const level = Math.min(slider, 100) / 100
+  return Math.max(1, Math.round(100 * level * level * Math.min(fade, 1)))
 }
 
 /** Sets the volume, and lifts YouTube's own mute, which it turns on by itself at volume 0. */
