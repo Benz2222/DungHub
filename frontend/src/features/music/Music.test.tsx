@@ -140,15 +140,15 @@ test('the music fades out before 8:50, jumps back, then fades in', async () => {
   act(() => player.options.events.onStateChange({ data: PlayerState.Playing }))
 
   player.time = 400
-  act(() => vi.advanceTimersByTime(200))
+  act(() => { vi.advanceTimersByTime(200) })
   expect(player.setVolume).toHaveBeenLastCalledWith(30)
 
   player.time = 527.5
-  act(() => vi.advanceTimersByTime(200))
+  act(() => { vi.advanceTimersByTime(200) })
   expect(player.setVolume).toHaveBeenLastCalledWith(15)
 
   player.time = 529.8
-  act(() => vi.advanceTimersByTime(200))
+  act(() => { vi.advanceTimersByTime(200) })
   expect(player.seekTo).toHaveBeenCalledWith(348, true)
 })
 
