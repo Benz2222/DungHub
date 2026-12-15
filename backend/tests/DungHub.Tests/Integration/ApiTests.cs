@@ -111,4 +111,18 @@ public class ApiTests(AppFixture app)
 
         Assert.Equal(HttpStatusCode.TooManyRequests, (await Login(client)).StatusCode);
     }
+
+    [Fact]
+    public async Task Security_policy_lets_in_only_the_YouTube_player_for_the_music()
+    {
+        var response = await app.CreateClient().GetAsync("/api/auth/csrf", Ct);
+        var policy = response.Headers.GetValues("Content-Security-Policy").Single();
+        var rules = policy.Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+
+        Assert.Contains("default-src 'self'", rules);
+        Assert.Contains("script-src 'self' https://www.youtube.com", rules);
+        Assert.Contains("frame-src https://www.youtube-nocookie.com", rules);
+        Assert.Contains("frame-ancestors 'none'", rules);
+        Assert.DoesNotContain("unsafe-inline", policy);
+    }
 }

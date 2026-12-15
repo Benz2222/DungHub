@@ -1,77 +1,116 @@
-import { useState, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { useAuthOptions, useRegister, useSignIn } from '../../api/hooks'
 import { Creature } from '../../components/Creatures'
-import { Bubbles, Seabed, Waves } from '../../components/Sea'
+import { BeachScene } from '../../components/Sea'
+import { MusicControls } from '../music/Music'
 import { Field, Note, SubmitButton, text } from '../../components/ui'
 import { ForgotPassword } from './ForgotPassword'
 
 /** Passwords are sent as typed, without trimming. */
 const password = (form: FormData, name = 'password') => (form.get(name) as string | null) ?? ''
 
+type View = 'sign-in' | 'register' | 'forgot'
+
+/** Laid out as docs/wireframes/00-dang-nhap: the brand and two tabs on top, one card in the middle of the beach. */
 export function LoginPage() {
-  const [view, setView] = useState<'sign-in' | 'register' | 'forgot'>('sign-in')
+  const [view, setView] = useState<View>('sign-in')
   const [changed, setChanged] = useState(false)
   const canSendEmail = useAuthOptions().data?.canSendEmail
-  const registering = view === 'register'
+  const panel = useId()
+  const tab = (target: 'sign-in' | 'register', label: string) => (
+    <button
+      type="button"
+      role="tab"
+      id={`${panel}-${target}`}
+      aria-controls={panel}
+      aria-selected={(view === 'forgot' ? 'sign-in' : view) === target}
+      onClick={() => setView(target)}
+    >
+      {label}
+    </button>
+  )
   return (
-    <main className="login">
-      <div className="login-sea" aria-hidden>
-        <i className="hero-sun" />
-        <Waves layer="back" />
-        <Creature name="whale" />
-        <Waves layer="front" />
-        <Bubbles />
-        <Creature name="turtle" />
-        <Creature name="octopus" />
-        <Creature name="puffer" />
-        <Creature name="crab" />
-        <Seabed />
-      </div>
-      <div className="login-title">
-        <h1>DungHub</h1>
-        <p>Lộ trình học, xin việc, lịch học và chi tiêu ở một chỗ.</p>
-      </div>
-      <div className="login-box">
-        {view === 'sign-in' && (
-          <SignInForm changed={changed}>
-            <button type="button" className="link-btn" onClick={() => setView('forgot')}>Quên mật khẩu?</button>
-          </SignInForm>
-        )}
-        {registering && <RegisterForm canSendEmail={canSendEmail} />}
-        {view === 'forgot' && (
-          <ForgotPassword
-            canSendEmail={canSendEmail !== false}
-            onDone={() => {
-              setChanged(true)
-              setView('sign-in')
-            }}
-          />
-        )}
-        <p>
-          {view === 'sign-in' ? 'Chưa có tài khoản? ' : registering ? 'Đã có tài khoản? ' : 'Nhớ ra mật khẩu? '}
-          <button className="link-btn" onClick={() => setView(view === 'sign-in' ? 'register' : 'sign-in')}>{view === 'sign-in' ? 'Tạo tài khoản' : 'Đăng nhập'}</button>
-        </p>
-      </div>
-    </main>
+    <div className="login">
+      <BeachScene />
+      <header className="login-top">
+        <h1 className="brand"><Creature name="whale" />DungHub</h1>
+        <div className="login-bar">
+          <MusicControls />
+          <div className="login-tabs" role="tablist" aria-label="Đăng nhập hoặc tạo tài khoản">
+            {tab('sign-in', 'Đăng nhập')}
+            {tab('register', 'Đăng ký')}
+          </div>
+        </div>
+      </header>
+      <main className="login-main">
+        <section className="card login-card" id={panel} role="tabpanel" aria-labelledby={`${panel}-${view === 'register' ? 'register' : 'sign-in'}`}>
+          {view === 'sign-in' && (
+            <SignInForm changed={changed} onForgot={() => setView('forgot')}>
+              <p className="login-foot">Chưa có tài khoản? <button type="button" className="link-btn" onClick={() => setView('register')}>Tạo tài khoản</button></p>
+            </SignInForm>
+          )}
+          {view === 'sign-in' || (
+            <>
+              {view === 'register' ? <RegisterForm canSendEmail={canSendEmail} /> : (
+                <ForgotPassword
+                  canSendEmail={canSendEmail !== false}
+                  onDone={() => {
+                    setChanged(true)
+                    setView('sign-in')
+                  }}
+                />
+              )}
+              <p className="login-foot">
+                {view === 'register' ? 'Đã có tài khoản? ' : 'Nhớ ra mật khẩu? '}
+                <button type="button" className="link-btn" onClick={() => setView('sign-in')}>Đăng nhập</button>
+              </p>
+            </>
+          )}
+        </section>
+      </main>
+    </div>
   )
 }
 
-function SignInForm({ changed, children }: { changed: boolean; children: ReactNode }) {
+function Heading({ title, note }: { title: string; note: string }) {
+  return (
+    <div className="login-heading">
+      <h2>{title}</h2>
+      <p>{note}</p>
+    </div>
+  )
+}
+
+/** A password box with a button that shows what was typed. */
+export function PasswordInput({ name, autoComplete, minLength }: { name: string; autoComplete: string; minLength?: number }) {
+  const [shown, setShown] = useState(false)
+  return (
+    <span className="pass">
+      <input name={name} type={shown ? 'text' : 'password'} autoComplete={autoComplete} minLength={minLength} maxLength={200} required />
+      <button type="button" aria-pressed={shown} aria-label="Hiện mật khẩu" onClick={() => setShown(!shown)}>{shown ? 'Ẩn' : 'Hiện'}</button>
+    </span>
+  )
+}
+
+function SignInForm({ changed, onForgot, children }: { changed: boolean; onForgot: () => void; children: ReactNode }) {
   const signIn = useSignIn()
   return (
     <form
-      className="card"
+      className="login-form"
       onSubmit={(event) => {
         event.preventDefault()
         const form = new FormData(event.currentTarget)
         signIn.mutate({ email: text(form, 'email') ?? '', password: password(form), rememberMe: form.has('remember') })
       }}
     >
-      <h2>Đăng nhập</h2>
+      <Heading title="Chào bạn, xuống biển thôi" note="Đăng nhập để xem hôm nay cần làm gì." />
       {changed && <Note tone="green">Đã đổi mật khẩu. Đăng nhập bằng mật khẩu mới nhé.</Note>}
-      <Field label="Email"><input name="email" type="email" autoComplete="username" required /></Field>
-      <Field label="Mật khẩu"><input name="password" type="password" autoComplete="current-password" required /></Field>
-      <RememberMe />
+      <Field label="Tài khoản"><input name="email" type="email" autoComplete="username" placeholder="ten@gmail.com" required /></Field>
+      <Field label="Mật khẩu"><PasswordInput name="password" autoComplete="current-password" /></Field>
+      <div className="login-row">
+        <label className="check"><input name="remember" type="checkbox" />Ghi nhớ trên máy này</label>
+        <button type="button" className="link-btn" onClick={onForgot}>Quên mật khẩu?</button>
+      </div>
       {signIn.isError && <Note tone="red">{signIn.error.message}</Note>}
       <SubmitButton busy={signIn.isPending}>Đăng nhập</SubmitButton>
       {children}
@@ -83,25 +122,21 @@ function RegisterForm({ canSendEmail }: { canSendEmail: boolean | undefined }) {
   const register = useRegister()
   return (
     <form
-      className="card"
+      className="login-form"
       onSubmit={(event) => {
         event.preventDefault()
         const form = new FormData(event.currentTarget)
         register.mutate({ displayName: text(form, 'displayName') ?? '', email: text(form, 'email') ?? '', password: password(form), rememberMe: false })
       }}
     >
-      <h2>Tạo tài khoản</h2>
+      <Heading title="Tạo tài khoản" note="Mất chưa tới một phút." />
       <Field label="Tên của bạn"><input name="displayName" autoComplete="name" maxLength={100} required /></Field>
-      <Field label="Email"><input name="email" type="email" autoComplete="username" maxLength={256} required /></Field>
+      <Field label="Email"><input name="email" type="email" autoComplete="username" placeholder="ten@gmail.com" maxLength={256} required /></Field>
       <Field label="Mật khẩu" hint={`Ít nhất 10 ký tự, có cả chữ thường và chữ số.${canSendEmail === false ? ' Web chưa đặt lại được mật khẩu khi quên, nên bạn nhớ lưu lại.' : ''}`}>
-        <input name="password" type="password" autoComplete="new-password" minLength={10} maxLength={200} required />
+        <PasswordInput name="password" autoComplete="new-password" minLength={10} />
       </Field>
       {register.isError && <Note tone="red">{register.error.message}</Note>}
       <SubmitButton busy={register.isPending}>Tạo tài khoản</SubmitButton>
     </form>
   )
-}
-
-function RememberMe() {
-  return <label className="check"><input name="remember" type="checkbox" />Ghi nhớ đăng nhập trên máy này</label>
 }

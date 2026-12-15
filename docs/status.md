@@ -23,6 +23,8 @@ Ghi ngày 15/12/2026. Muốn làm tiếp thì nói số mục, ví dụ "làm m�
 
 **Chưa đưa lên web** (đã thử trên máy ngày 15/12/2026): giao diện biển, sửa ghi nhanh (A3), xác minh email (B3), quên mật khẩu (B1).
 
+**Chưa commit** (15/12/2026): trang đăng nhập làm lại theo `wireframes/00-dang-nhap-demo.html` (trời, biển, bãi cát, con vật ngồi phao); 9 trang còn lại đổi sang kiểu bãi biển, giữ bố cục cũ. Các trang đó chưa có bản vẽ, khi Dũng vẽ thì làm lại theo bản vẽ. Thêm nhạc nền YouTube (nút ở thanh trên).
+
 ## A. Đang lỗi hoặc chưa ổn
 
 | Mục | Vấn đề | Hướng làm |

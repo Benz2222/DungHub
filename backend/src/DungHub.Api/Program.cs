@@ -123,7 +123,8 @@ app.Use(async (context, next) =>
     headers["Referrer-Policy"] = "same-origin";
     if (!context.Request.Path.StartsWithSegments("/hangfire"))
     {
-        headers.ContentSecurityPolicy = "default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+        // YouTube only for the background music: its player script, and the player frame from the no-cookie domain.
+        headers.ContentSecurityPolicy = "default-src 'self'; script-src 'self' https://www.youtube.com; frame-src https://www.youtube-nocookie.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
     }
 
     await next();

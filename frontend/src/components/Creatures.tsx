@@ -91,6 +91,38 @@ const drawings: Record<CreatureName, ReactNode> = {
   ),
 }
 
+/** Colours of a swim ring: the main colour and its stripes. */
+export type RingColours = 'orange' | 'mint' | 'blue' | 'pink' | 'yellow'
+
+const ringPath = (front: boolean) => `M14 104A70 20 0 0 ${front ? 0 : 1} 154 104`
+
+function RingHalf({ front, colours }: { front: boolean; colours: RingColours }) {
+  const d = ringPath(front)
+  return (
+    <g className={`ring-${colours}`}>
+      <path className="ring-edge" d={d} />
+      <path className="ring-main" d={d} />
+      <path className="ring-stripe" d={d} />
+      {front && <path className="ring-shine" d="M30 112q20 9 44 10" />}
+    </g>
+  )
+}
+
+/** An animal sitting in a swim ring: the back of the ring is drawn first and the front last, so the animal sits inside it. */
+export function Floatie({ name, colours, onWater = true, className = '' }: { name: CreatureName; colours: RingColours; onWater?: boolean; className?: string }) {
+  return (
+    <svg className={`floatie ${className}`} viewBox="0 0 168 136" aria-hidden focusable="false">
+      {onWater ? <ellipse className="ripple" cx="84" cy="116" rx="86" ry="14" /> : <ellipse className="shadow" cx="84" cy="128" rx="80" ry="10" />}
+      <RingHalf front={false} colours={colours} />
+      <g className="creature" transform="translate(0 -6)">{drawings[name]}</g>
+      <RingHalf front colours={colours} />
+    </svg>
+  )
+}
+
+/** The ring each page's animal sits in. The whale swims on its own. */
+export const ringFor: Record<CreatureName, RingColours | null> = { whale: null, turtle: 'orange', crab: 'blue', octopus: 'mint', puffer: 'pink' }
+
 /** Decoration only, so screen readers skip it. */
 export function Creature({ name, className = '' }: { name: CreatureName; className?: string }) {
   return <svg className={`creature ${className}`} viewBox="0 0 168 124" aria-hidden focusable="false">{drawings[name]}</svg>

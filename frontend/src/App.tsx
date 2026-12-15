@@ -4,7 +4,7 @@ import { Link, NavLink, Navigate, Route, Routes } from 'react-router'
 import { useSession, useSignOut } from './api/hooks'
 import type { SessionUser } from './api/types'
 import { Creature } from './components/Creatures'
-import { Bubbles, Seabed } from './components/Sea'
+import { Beach, Sparkles } from './components/Sea'
 import { QueryView } from './components/ui'
 import { AccountDialog } from './features/auth/AccountDialog'
 import { LoginPage } from './features/auth/LoginPage'
@@ -16,6 +16,7 @@ import { CvsPage } from './features/jobs/CvsPage'
 import { JobsPage } from './features/jobs/JobsPage'
 import { RoadmapPage } from './features/roadmap/RoadmapPage'
 import { SchedulePage } from './features/schedule/SchedulePage'
+import { MusicControls, MusicProvider } from './features/music/Music'
 import { WalletPage } from './features/wallet/WalletPage'
 
 const pages = [
@@ -26,7 +27,12 @@ const pages = [
   { to: '/vi', label: 'Ví', Icon: IconWallet },
 ]
 
+/** The music lives here, above sign-in and the pages, so changing page never stops it. */
 export function App() {
+  return <MusicProvider><Pages /></MusicProvider>
+}
+
+function Pages() {
   const session = useSession()
   if (session.data === undefined) return <main className="main loading"><QueryView query={session}>{() => null}</QueryView></main>
   return session.data ? <Shell user={session.data} /> : <LoginPage />
@@ -45,13 +51,14 @@ function Shell({ user }: { user: SessionUser }) {
           ))}
         </nav>
         <div className="nav-tools">
+          <MusicControls />
           <button onClick={() => setAccount(true)}><IconUser size={20} aria-hidden /><span>Tài khoản</span></button>
           <ThemeButton />
           <button onClick={() => signOut.mutate()}><IconLogout size={20} aria-hidden /><span>Đăng xuất</span></button>
         </div>
       </div>
       <main className="main">
-        <Bubbles />
+        <Sparkles />
         <Routes>
           <Route path="/" element={<TodayPage />} />
           <Route path="/lo-trinh" element={<RoadmapPage />} />
@@ -64,7 +71,7 @@ function Shell({ user }: { user: SessionUser }) {
           <Route path="/vi" element={<WalletPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-        <Seabed />
+        <Beach />
       </main>
       {account && <AccountDialog user={user} onClose={() => setAccount(false)} />}
     </div>

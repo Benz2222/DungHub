@@ -82,3 +82,15 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 34. Bật Docker Desktop (nó tự bật theo container `digitalvault-db-1` có sẵn, không ai đụng tới).
 35. Tạo `.env` và user-secrets `dunghub-local` với mật khẩu ngẫu nhiên.
 36. Chạy `git init`. Commit bằng email ẩn của GitHub (chỉ đặt trong repo này) để không lộ Gmail.
+
+## Nhạc nền (15/12/2026, Dũng yêu cầu)
+
+37. Nhạc là đoạn 5:48 đến 8:50 của video YouTube `e58VvFouyoY`, phát qua YouTube IFrame Player API từ `youtube-nocookie.com`. Không tải file nhạc về, không có mp3 trong repo.
+38. Mở web là nhạc bật luôn (Dũng chọn, muốn thì tự tắt). Trình duyệt chặn tiếng khi người dùng chưa bấm gì, nên nếu bị chặn thì nhạc chạy ở lần bấm chuột hoặc gõ phím đầu tiên (trừ bấm vào chính nút nhạc). Đã tắt thì lần sau mở web không tải gì từ YouTube.
+39. Content-Security-Policy mở thêm đúng 2 chỗ, và chỉ 2 chỗ này:
+    - `script-src https://www.youtube.com`: script `iframe_api` và script player nó kéo theo đều nằm ở domain này.
+    - `frame-src https://www.youtube-nocookie.com`: khung player, bản không đặt cookie theo dõi trước khi phát.
+    - Không thêm `unsafe-inline` hay domain khác. Có test kiểm tra header này.
+40. Lặp và nhỏ dần do app tự làm: cứ 0,2 giây xem tới đâu, nhỏ dần trong 5 giây cuối trước 8:50, tua về 5:48 rồi to dần trong 3 giây. Tab chạy nền làm đồng hồ chậm lại thì `end=530` của YouTube vẫn dừng đúng 8:50, app nghe sự kiện hết bài rồi phát lại từ 5:48.
+41. Video bị xóa, bị chặn nhúng hoặc YouTube không tải được trong 15 giây thì nút ghi "Không phát được nhạc", bấm lại để thử. App vẫn chạy bình thường.
+

@@ -58,6 +58,10 @@ Cần có trước: chọn nơi deploy và có tài khoản ở đó.
 
 **Xong khi:** có link đưa vào CV được, người mới tự đăng ký dùng được và không thấy dữ liệu của người khác.
 
+## Thêm theo yêu cầu của Dũng
+
+- [x] Nhạc nền YouTube có nút bật/tắt và âm lượng (15/12/2026)
+
 ## Không làm
 
 App điện thoại riêng, tự lấy lịch từ FAP, tự lấy dữ liệu LeetCode, microservices, Redis, Kubernetes. Muốn thêm phải hỏi Dũng trước.

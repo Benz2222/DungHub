@@ -57,6 +57,25 @@ Khai báo một chỗ dưới dạng biến CSS, không viết mã màu rải r�
 | Lịch học | Danh sách theo ngày, nhãn màu theo loại |
 | Ví | Đã chi so với ngân sách, chia theo nhóm, ô ghi nhanh |
 
+## Trang đăng nhập (đã chốt 15/12/2026)
+
+Làm giống [wireframes/00-dang-nhap-demo.html](wireframes/00-dang-nhap-demo.html), Dũng đã duyệt. Bản phác gốc: `wireframes/00-dang-nhap.excalidraw`.
+
+- Nền là **bãi biển** nhìn ngang, không phải cột nước: trời (mặt trời, mây, chim) ở trên, biển ở giữa, cát ở dưới.
+- Sóng ở bờ đánh lên cát rồi rút ra, 2 lớp sóng có bọt trắng lệch nhau, cát chỗ sóng rút sẫm lại.
+- Con vật ngồi phao bơi: rùa và cá nóc nổi trên biển, cua ngồi phao trên cát, bạch tuộc dưới ô cầm ly nước, cá voi ở xa. Dùng con vật trong `Creatures.tsx`, không dùng Pokemon.
+- Thanh trên: logo bên trái, 2 nút Đăng nhập / Đăng ký góc phải.
+- Thẻ trắng ở giữa, nằm đè lên đường bờ. Máy tính: nhãn "Tài khoản" và "Mật khẩu" nằm bên trái ô nhập. Điện thoại: nhãn nằm trên ô.
+- "Tài khoản" là ô email. Giữ đủ chức năng đang có: hiện mật khẩu, ghi nhớ, quên mật khẩu, đăng ký, xác nhận email.
+- Điện thoại chỉ giữ cua, bạch tuộc và ô. Bật giảm chuyển động thì cảnh đứng yên.
+
+## Nhạc nền
+
+- Nút 🎵 "Tắt nhạc" / "Bật nhạc" và thanh âm lượng nhỏ, trên thanh trên của trang đăng nhập và ở cụm nút của menu. Điện thoại chỉ hiện 🎵 và thanh âm lượng, chữ vẫn đọc được bằng trình đọc màn hình.
+- Mở web là nhạc bật; tắt rồi thì lần sau vẫn tắt. Âm lượng mặc định 30%, nhớ trong `localStorage` (`music`, `music-volume`).
+- Player nằm ở layout chung (`MusicProvider` trong `App.tsx`), nên đổi trang hay đăng nhập không ngắt nhạc. Player ẩn, phím Tab và trình đọc màn hình bỏ qua nó.
+- Lỗi thì nút ghi "Không phát được nhạc". Quyết định và lý do xem [decisions.md](decisions.md) mục 37 đến 41.
+
 ## Yêu cầu chung
 
 - Điện thoại rộng 375px: menu xuống dưới màn hình, cột trạng thái cuộn ngang hoặc đổi thành danh sách.

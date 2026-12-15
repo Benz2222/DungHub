@@ -3,8 +3,8 @@ import type { UseQueryResult } from '@tanstack/react-query'
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useLocation } from 'react-router'
 import type { Tone } from '../api/types'
-import { Creature, creatureFor } from './Creatures'
-import { Waves } from './Sea'
+import { Creature, creatureFor, Floatie, ringFor } from './Creatures'
+import { Sky, Waves } from './Sea'
 
 export function Chip({ tone, children }: { tone: Tone; children: ReactNode }) {
   return <span className="chip" data-tone={tone}>{children}</span>
@@ -31,9 +31,12 @@ export function Bar({ percent, tone, label }: { percent: number; tone: Tone; lab
 
 export function PageHead({ title, note, children }: { title: string; note?: string; children?: ReactNode }) {
   const { pathname } = useLocation()
+  const animal = creatureFor(pathname)
+  const ring = ringFor[animal]
   return (
     <header className="hero">
       <i className="hero-sun" aria-hidden />
+      <Sky />
       <Waves layer="back" />
       <div className="hero-in">
         <div className="hero-text">
@@ -41,7 +44,7 @@ export function PageHead({ title, note, children }: { title: string; note?: stri
           {note && <p>{note}</p>}
         </div>
         {children && <div className="hero-tools row wrap">{children}</div>}
-        <Creature name={creatureFor(pathname)} />
+        <div className="hero-animal" aria-hidden>{ring ? <Floatie name={animal} colours={ring} /> : <Creature name={animal} />}</div>
       </div>
       <Waves layer="front" />
     </header>
