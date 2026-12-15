@@ -31,7 +31,6 @@ Ghi ngày 15/12/2026. Muốn làm tiếp thì nói số mục, ví dụ "làm m�
 |---|---|---|
 | A1 | **AI đôi khi vẫn lỗi** nếu cả hai model Gemini cùng quá tải. Lần thử 15/12 sau khi có model dự phòng: cả 4 tính năng đều chạy | Bấm lại sau ít phút. Hay gặp thì đổi model hoặc dùng gói trả phí |
 | A3 | **Ghi nhanh ở Ví phải chờ AI hơn 20 giây.** Đã sửa và thử trên máy: form hiện ngay, AI điền nhóm sau. Web thật chưa có bản này | Push, bấm Manual Deploy, rồi thử lại với Gemini thật |
-| A4 | **Render không tự cập nhật** khi có code mới (service tạo từ link repo nên không nhận tín hiệu từ GitHub) | CI đã có job `deploy` gọi Deploy Hook. Còn thiếu: Dũng thêm secret `RENDER_DEPLOY_HOOK` trên GitHub và tắt Auto-Deploy trên Render, xem [deploy.md](deploy.md) |
 | A5 | Mở link mà không tick "Ghi nhớ" thì đăng xuất luôn **các tab khác** đang mở | Cố ý làm vậy để mở link là hỏi đăng nhập. Thấy phiền thì đổi |
 | A6 | Một lần CI chạy image mất 14 phút, gần chạm giới hạn 15 phút. Chưa rõ nguyên nhân | Theo dõi; lặp lại thì tìm tiếp |
 
@@ -58,11 +57,12 @@ Ghi ngày 15/12/2026. Muốn làm tiếp thì nói số mục, ví dụ "làm m�
 ## Việc Dũng tự làm
 
 - [x] Bấm Manual Deploy trên Render để có bản sửa AI
+- [x] Thêm secret `RENDER_DEPLOY_HOOK` trên GitHub và tắt Auto-Deploy trên Render: web tự cập nhật sau mỗi lần push qua CI (15/12/2026)
 - [ ] Tạo tài khoản trên web, lưu mật khẩu, điền tên GitHub
 - [ ] Thêm 4 chứng chỉ Coursera đã có ở trang Lộ trình, vì cần ngày cấp chính xác
 
 ## Gợi ý thứ tự
 
-Đưa bản mới lên web, rồi B2 (bật luôn B1 và B3), B4. Phần còn lại tùy lúc dùng thấy cần.
+Web đã tự cập nhật khi push. Tiếp theo B2 (bật luôn B1 và B3), B4. Phần còn lại tùy lúc dùng thấy cần.
 
 Xem thêm: [plan.md](plan.md), [decisions.md](decisions.md), [deploy.md](deploy.md).
