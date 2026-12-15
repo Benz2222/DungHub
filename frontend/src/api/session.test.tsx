@@ -53,7 +53,7 @@ test('a reload keeps the user signed in', async () => {
 test('a visitor can create an account', async () => {
   const calls = open('navigate', false)
   const typing = userEvent.setup()
-  await typing.click(await screen.findByRole('button', { name: 'Tạo tài khoản' }))
+  await typing.click(await screen.findByRole('button', { name: 'Đăng ký' }))
   await typing.type(screen.getByLabelText('Tên của bạn'), 'Lan')
   await typing.type(screen.getByLabelText('Email'), 'lan@test.example')
   await typing.type(screen.getByLabelText(/Mật khẩu/), 'matkhau-123')
@@ -80,7 +80,8 @@ function openSignIn(canSendEmail: boolean) {
 test('a forgotten password is replaced with the code from the email', async () => {
   const calls = openSignIn(true)
   const typing = userEvent.setup()
-  await typing.click(await screen.findByRole('button', { name: 'Quên mật khẩu?' }))
+  await typing.click(await screen.findByRole('button', { name: 'Đăng nhập' }))
+  await typing.click(screen.getByRole('button', { name: 'Quên mật khẩu?' }))
   await typing.type(screen.getByLabelText(/Email/), 'lan@test.example')
   await typing.click(screen.getByRole('button', { name: 'Gửi mã' }))
   await typing.type(await screen.findByLabelText('Mã 6 số'), '012345')
@@ -96,7 +97,8 @@ test('a forgotten password is replaced with the code from the email', async () =
 test('without a mail account the app says the password cannot be reset', async () => {
   openSignIn(false)
   const typing = userEvent.setup()
-  await typing.click(await screen.findByRole('button', { name: 'Quên mật khẩu?' }))
+  await typing.click(await screen.findByRole('button', { name: 'Đăng nhập' }))
+  await typing.click(screen.getByRole('button', { name: 'Quên mật khẩu?' }))
   expect(await screen.findByText(/chưa bật gửi email/)).toBeTruthy()
   expect(screen.queryByRole('button', { name: 'Gửi mã' })).toBeNull()
 })

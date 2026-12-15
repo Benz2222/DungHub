@@ -1,4 +1,5 @@
-import { useId, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { IconX } from '@tabler/icons-react'
 import { useAuthOptions, useRegister, useSignIn } from '../../api/hooks'
 import { Creature } from '../../components/Creatures'
 import { BeachScene } from '../../components/Sea'
@@ -10,63 +11,131 @@ import { ForgotPassword } from './ForgotPassword'
 const password = (form: FormData, name = 'password') => (form.get(name) as string | null) ?? ''
 
 type View = 'sign-in' | 'register' | 'forgot'
+type Opener = 'sign-in' | 'register'
 
-/** Laid out as docs/wireframes/00-dang-nhap: the brand and two tabs on top, one card in the middle of the beach. */
+/** A link ending in #dang-nhap opens the sign-in card straight away. */
+export const signInHash = '#dang-nhap'
+
+const titles: Record<View, string> = { 'sign-in': 'Đăng nhập', register: 'Tạo tài khoản', forgot: 'Quên mật khẩu' }
+
+/**
+ * Laid out as docs/wireframes/00-dang-nhap-demo.html. The page opens on the beach alone;
+ * "Đăng nhập" or "Đăng ký" in the top bar brings up the card.
+ */
 export function LoginPage() {
   const [view, setView] = useState<View>('sign-in')
+  const [open, setOpen] = useState(() => window.location.hash === signInHash)
   const [changed, setChanged] = useState(false)
   const canSendEmail = useAuthOptions().data?.canSendEmail
   const panel = useId()
-  const tab = (target: 'sign-in' | 'register', label: string) => (
+  const card = useRef<HTMLElement>(null)
+  const top = useRef<HTMLElement>(null)
+  const buttons = useRef<Partial<Record<Opener, HTMLButtonElement | null>>>({})
+  const opener = useRef<Opener>('sign-in')
+  const lit: Opener | null = open ? (view === 'register' ? 'register' : 'sign-in') : null
+
+  const close = useCallback(() => {
+    setOpen(false)
+    buttons.current[opener.current]?.focus()
+  }, [])
+
+  function press(target: Opener) {
+    if (lit === target) return close()
+    opener.current = target
+    setView(target)
+    setOpen(true)
+  }
+
+  useEffect(() => {
+    const onHash = () => {
+      if (window.location.hash !== signInHash) return
+      opener.current = 'sign-in'
+      setView('sign-in')
+      setOpen(true)
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  // The first box gets the focus whenever the card opens or shows another form.
+  useEffect(() => {
+    if (open) card.current?.querySelector<HTMLInputElement>('input')?.focus()
+  }, [open, view])
+
+  // Esc, or a click on the beach outside the card, closes it. The top bar handles its own clicks.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close()
+    }
+    const onPointer = (event: PointerEvent) => {
+      const target = event.target
+      if (!(target instanceof Node) || card.current?.contains(target) || top.current?.contains(target)) return
+      // Keeps the mouse from moving the focus away from the button that close() focuses.
+      event.preventDefault()
+      close()
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onPointer)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onPointer)
+    }
+  }, [open, close])
+
+  const openerButton = (target: Opener, label: string) => (
     <button
       type="button"
-      role="tab"
-      id={`${panel}-${target}`}
-      aria-controls={panel}
-      aria-selected={(view === 'forgot' ? 'sign-in' : view) === target}
-      onClick={() => setView(target)}
+      ref={(button) => { buttons.current[target] = button }}
+      aria-expanded={lit === target}
+      aria-controls={open ? panel : undefined}
+      onClick={() => press(target)}
     >
       {label}
     </button>
   )
+
   return (
     <div className="login">
       <BeachScene />
-      <header className="login-top">
+      <header className="login-top" ref={top}>
         <h1 className="brand"><Creature name="whale" />DungHub</h1>
         <div className="login-bar">
           <MusicControls />
-          <div className="login-tabs" role="tablist" aria-label="Đăng nhập hoặc tạo tài khoản">
-            {tab('sign-in', 'Đăng nhập')}
-            {tab('register', 'Đăng ký')}
+          <div className="login-tabs">
+            {openerButton('sign-in', 'Đăng nhập')}
+            {openerButton('register', 'Đăng ký')}
           </div>
         </div>
       </header>
       <main className="login-main">
-        <section className="card login-card" id={panel} role="tabpanel" aria-labelledby={`${panel}-${view === 'register' ? 'register' : 'sign-in'}`}>
-          {view === 'sign-in' && (
-            <SignInForm changed={changed} onForgot={() => setView('forgot')}>
-              <p className="login-foot">Chưa có tài khoản? <button type="button" className="link-btn" onClick={() => setView('register')}>Tạo tài khoản</button></p>
-            </SignInForm>
-          )}
-          {view === 'sign-in' || (
-            <>
-              {view === 'register' ? <RegisterForm canSendEmail={canSendEmail} /> : (
-                <ForgotPassword
-                  canSendEmail={canSendEmail !== false}
-                  onDone={() => {
-                    setChanged(true)
-                    setView('sign-in')
-                  }}
-                />
-              )}
-              <p className="login-foot">
-                {view === 'register' ? 'Đã có tài khoản? ' : 'Nhớ ra mật khẩu? '}
-                <button type="button" className="link-btn" onClick={() => setView('sign-in')}>Đăng nhập</button>
-              </p>
-            </>
-          )}
-        </section>
+        {open && (
+          <section className="card login-card" id={panel} ref={card} role="dialog" aria-label={titles[view]}>
+            <button type="button" className="login-close" aria-label="Đóng" onClick={close}><IconX size={22} aria-hidden /></button>
+            {view === 'sign-in' && (
+              <SignInForm changed={changed} onForgot={() => setView('forgot')}>
+                <p className="login-foot">Chưa có tài khoản? <button type="button" className="link-btn" onClick={() => setView('register')}>Tạo tài khoản</button></p>
+              </SignInForm>
+            )}
+            {view === 'sign-in' || (
+              <>
+                {view === 'register' ? <RegisterForm canSendEmail={canSendEmail} /> : (
+                  <ForgotPassword
+                    canSendEmail={canSendEmail !== false}
+                    onDone={() => {
+                      setChanged(true)
+                      setView('sign-in')
+                    }}
+                  />
+                )}
+                <p className="login-foot">
+                  {view === 'register' ? 'Đã có tài khoản? ' : 'Nhớ ra mật khẩu? '}
+                  <button type="button" className="link-btn" onClick={() => setView('sign-in')}>Đăng nhập</button>
+                </p>
+              </>
+            )}
+          </section>
+        )}
       </main>
     </div>
   )

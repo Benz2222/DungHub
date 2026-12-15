@@ -65,9 +65,11 @@ Làm giống [wireframes/00-dang-nhap-demo.html](wireframes/00-dang-nhap-demo.ht
 - Sóng ở bờ đánh lên cát rồi rút ra, 2 lớp sóng có bọt trắng lệch nhau, cát chỗ sóng rút sẫm lại.
 - Con vật ngồi phao bơi: rùa và cá nóc nổi trên biển, cua ngồi phao trên cát, bạch tuộc dưới ô cầm ly nước, cá voi ở xa. Dùng con vật trong `Creatures.tsx`, không dùng Pokemon.
 - Thanh trên: logo bên trái, 2 nút Đăng nhập / Đăng ký góc phải.
+- **Mở trang chỉ thấy bãi biển**, không có thẻ. Bấm Đăng nhập hoặc Đăng ký ở thanh trên thì thẻ mới hiện, nảy nhẹ lên, con trỏ vào ô đầu tiên. Bấm nút đang sáng lần nữa, nút ×, phím Esc hoặc bấm ra bãi biển thì thẻ đóng. Link `#dang-nhap` mở thẳng thẻ đăng nhập (dùng cho link xác nhận email, đặt lại mật khẩu).
+- Mở trang chỉ thấy bãi biển, chưa có thẻ. Bấm "Đăng nhập" hoặc "Đăng ký" ở thanh trên thì thẻ nảy lên và con trỏ vào ô đầu tiên. Đóng bằng nút ×, phím Esc, bấm ra ngoài thẻ, hoặc bấm lại nút đang sáng; đóng xong focus về nút vừa bấm. Link có `#dang-nhap` mở thẳng thẻ đăng nhập.
 - Thẻ trắng ở giữa, nằm đè lên đường bờ. Máy tính: nhãn "Tài khoản" và "Mật khẩu" nằm bên trái ô nhập. Điện thoại: nhãn nằm trên ô.
 - "Tài khoản" là ô email. Giữ đủ chức năng đang có: hiện mật khẩu, ghi nhớ, quên mật khẩu, đăng ký, xác nhận email.
-- Điện thoại chỉ giữ cua, bạch tuộc và ô. Bật giảm chuyển động thì cảnh đứng yên.
+- Điện thoại chỉ giữ cua, bạch tuộc và ô (ẩn cả vỏ sò, sao biển, bóng). Cảnh biển chỉ để trang trí: `aria-hidden`, không bắt chuột. Bật giảm chuyển động thì cảnh và hiệu ứng nảy đứng yên.
 
 ## Nhạc nền
 

@@ -69,8 +69,9 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         player.current = new api.Player(element, {
           host: 'https://www.youtube-nocookie.com',
           videoId: track.videoId,
-          width: 1,
-          height: 1,
+          // YouTube asks embedded players to be at least 200 by 200 pixels, or it may refuse to play.
+          width: 200,
+          height: 200,
           playerVars: { start: track.start, end: track.end, autoplay: 0, controls: 0, disablekb: 1, playsinline: 1, rel: 0, origin: window.location.origin },
           events: {
             onReady: () => {

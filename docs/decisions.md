@@ -93,4 +93,6 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
     - Không thêm `unsafe-inline` hay domain khác. Có test kiểm tra header này.
 40. Lặp và nhỏ dần do app tự làm: cứ 0,2 giây xem tới đâu, nhỏ dần trong 5 giây cuối trước 8:50, tua về 5:48 rồi to dần trong 3 giây. Tab chạy nền làm đồng hồ chậm lại thì `end=530` của YouTube vẫn dừng đúng 8:50, app nghe sự kiện hết bài rồi phát lại từ 5:48.
 41. Video bị xóa, bị chặn nhúng hoặc YouTube không tải được trong 15 giây thì nút ghi "Không phát được nhạc", bấm lại để thử. App vẫn chạy bình thường.
+42. Player nhạc để cỡ 200×200 (trong suốt, nằm dưới mọi thứ ở góc trái dưới) chứ không phải 1×1, vì YouTube yêu cầu khung nhúng tối thiểu 200×200 và có thể không phát khi nhỏ hơn.
+43. Thẻ đăng nhập không dùng hộp thoại modal: thanh trên vẫn bấm được để đổi form hoặc đóng thẻ, nên thẻ là `role="dialog"` thường, Esc và bấm ra ngoài do app tự xử lý.
 
