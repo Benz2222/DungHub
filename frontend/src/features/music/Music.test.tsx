@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { fadeAt, MusicControls, MusicProvider, musicKey, track, volumeKey } from './Music'
+import { fadeAt, MusicControls, playerVolume, MusicProvider, musicKey, track, volumeKey } from './Music'
 import { loadYouTubeApi, PlayerState, type YouTubePlayerOptions } from './youtube'
 
 vi.mock('./youtube', async importOriginal => ({ ...await importOriginal<typeof import('./youtube')>(), loadYouTubeApi: vi.fn() }))
@@ -13,6 +13,9 @@ class FakePlayer {
   playVideo = vi.fn()
   pauseVideo = vi.fn()
   setVolume = vi.fn()
+  muted = false
+  isMuted = () => this.muted
+  unMute = vi.fn(() => { this.muted = false })
   loadVideoById = vi.fn()
   seekTo = vi.fn()
   destroy = vi.fn()
@@ -141,11 +144,11 @@ test('the music fades out before 8:50, jumps back, then fades in', async () => {
 
   player.time = 400
   act(() => { vi.advanceTimersByTime(200) })
-  expect(player.setVolume).toHaveBeenLastCalledWith(30)
+  expect(player.setVolume).toHaveBeenLastCalledWith(playerVolume(30))
 
   player.time = 527.5
   act(() => { vi.advanceTimersByTime(200) })
-  expect(player.setVolume).toHaveBeenLastCalledWith(15)
+  expect(player.setVolume).toHaveBeenLastCalledWith(playerVolume(30, 0.5))
 
   player.time = 529.8
   act(() => { vi.advanceTimersByTime(200) })
@@ -159,4 +162,24 @@ test('fade: silent at both ends, full volume in between', () => {
   expect(fadeAt(450)).toBe(1)
   expect(fadeAt(527.5)).toBe(0.5)
   expect(fadeAt(530)).toBe(0)
+})
+
+test('the slider is silent only at 0, and low positions are still heard', () => {
+  expect(playerVolume(0)).toBe(0)
+  expect(playerVolume(1)).toBe(10)
+  expect(playerVolume(10)).toBe(32)
+  expect(playerVolume(30)).toBe(55)
+  expect(playerVolume(100)).toBe(100)
+  expect(playerVolume(50, 0)).toBe(0)
+  for (let slider = 1; slider < 100; slider++) expect(playerVolume(slider + 1)).toBeGreaterThanOrEqual(playerVolume(slider))
+})
+
+test('raising the volume from 0 lifts the mute YouTube puts on at 0', async () => {
+  setup()
+  const player = await readyPlayer()
+  player.time = 400
+  player.muted = true
+  fireEvent.change(screen.getByRole('slider', { name: 'Âm lượng nhạc' }), { target: { value: '20' } })
+  expect(player.unMute).toHaveBeenCalled()
+  expect(player.setVolume).toHaveBeenLastCalledWith(playerVolume(20))
 })

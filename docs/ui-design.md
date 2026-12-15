@@ -71,10 +71,14 @@ Làm giống [wireframes/00-dang-nhap-demo.html](wireframes/00-dang-nhap-demo.ht
 - "Tài khoản" là ô email. Giữ đủ chức năng đang có: hiện mật khẩu, ghi nhớ, quên mật khẩu, đăng ký, xác nhận email.
 - Điện thoại chỉ giữ cua, bạch tuộc và ô (ẩn cả vỏ sò, sao biển, bóng). Cảnh biển chỉ để trang trí: `aria-hidden`, không bắt chuột. Bật giảm chuyển động thì cảnh và hiệu ứng nảy đứng yên.
 
+## Ngày và đêm
+
+- Nút "Biển ban ngày" / "Biển ban đêm" ở thanh trên trang đăng nhập và trong cụm nút của menu. Điện thoại chỉ hiện biểu tượng mặt trời hoặc mặt trăng.
+
 ## Nhạc nền
 
 - Nút 🎵 "Tắt nhạc" / "Bật nhạc" và thanh âm lượng nhỏ, trên thanh trên của trang đăng nhập và ở cụm nút của menu. Điện thoại chỉ hiện 🎵 và thanh âm lượng, chữ vẫn đọc được bằng trình đọc màn hình.
-- Mở web là nhạc bật; tắt rồi thì lần sau vẫn tắt. Âm lượng mặc định 30%, nhớ trong `localStorage` (`music`, `music-volume`).
+- Mở web là nhạc bật; tắt rồi thì lần sau vẫn tắt. Âm lượng mặc định 30%, thanh kéo đi theo độ to tai nghe (chỉ đúng 0 mới im), nhớ trong `localStorage` (`music`, `music-volume`).
 - Player nằm ở layout chung (`MusicProvider` trong `App.tsx`), nên đổi trang hay đăng nhập không ngắt nhạc. Player ẩn, phím Tab và trình đọc màn hình bỏ qua nó.
 - Lỗi thì nút ghi "Không phát được nhạc". Quyết định và lý do xem [decisions.md](decisions.md) mục 37 đến 41.
 

@@ -113,3 +113,15 @@ test('a link ending in #dang-nhap opens the sign-in card at once', async () => {
   openBeach()
   expect(await screen.findByRole('dialog', { name: 'Đăng nhập' })).toBeTruthy()
 })
+
+test('the sea switches between day and night and remembers it', async () => {
+  document.documentElement.dataset.theme = 'dark'
+  const user = openBeach()
+  await user.click(await screen.findByRole('button', { name: 'Đổi sang biển ban ngày' }))
+  expect(document.documentElement.dataset.theme).toBe('light')
+  expect(localStorage.getItem('theme')).toBe('light')
+  await user.click(screen.getByRole('button', { name: 'Đổi sang biển ban đêm' }))
+  expect(document.documentElement.dataset.theme).toBe('dark')
+  expect(localStorage.getItem('theme')).toBe('dark')
+})
+

@@ -61,6 +61,8 @@ Cần có trước: chọn nơi deploy và có tài khoản ở đó.
 ## Thêm theo yêu cầu của Dũng
 
 - [x] Nhạc nền YouTube có nút bật/tắt và âm lượng (15/12/2026)
+- [x] Tài khoản mới bắt đầu trống, tự tạo giai đoạn lộ trình; ô Luyện code chỉ hiện khi dùng GitHub hoặc LeetCode (15/12/2026)
+- [x] Nút đổi biển ban ngày / ban đêm ở cả trang đăng nhập (15/12/2026)
 
 ## Không làm
 

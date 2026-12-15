@@ -27,7 +27,7 @@ export function TodayPage() {
               <Tasks phases={data.phases} />
               <div className="stack">
                 <Upcoming items={data.upcoming} today={data.date} />
-                <CodingCard coding={data.coding} />
+                {usesCoding(data.coding) && <CodingCard coding={data.coding} />}
               </div>
             </div>
             <WeekRuler phases={data.phases} today={data.date} />
@@ -105,7 +105,11 @@ function Tasks({ phases }: { phases: RoadmapPhase[] }) {
   return (
     <section className="card">
       <h2>Nên làm hôm nay</h2>
-      {open.length === 0 ? (
+      {!current ? (
+        <Empty title="Chưa có lộ trình"><Link to="/lo-trinh">Tạo giai đoạn đầu tiên</Link></Empty>
+      ) : current.tasks.length === 0 ? (
+        <Empty title="Giai đoạn này chưa có việc nào"><Link to="/lo-trinh">Thêm việc cần làm</Link></Empty>
+      ) : open.length === 0 ? (
         <Empty title="Giai đoạn này đã xong hết việc"><Link to="/lo-trinh">Xem giai đoạn tiếp theo</Link></Empty>
       ) : (
         <ul className="list">{open.map((t) => <li key={t.id}><TaskCheck task={t} /></li>)}</ul>
@@ -145,6 +149,13 @@ function Upcoming({ items, today }: { items: ScheduleItem[]; today: string }) {
     </section>
   )
 }
+
+/**
+ * Not everybody practises on GitHub or LeetCode, so the card shows only for someone who gave a GitHub name
+ * in Tài khoản, or who already ticked LeetCode.
+ */
+export const usesCoding = (coding: Coding) =>
+  coding.gitHubConfigured || coding.commitsThisWeek > 0 || coding.leetcodeDoneToday || coding.leetcodeStreak > 0
 
 function CodingCard({ coding }: { coding: Coding }) {
   const leetcode = useWrite((done: boolean) => api.put('/api/coding/leetcode/today', { done }))

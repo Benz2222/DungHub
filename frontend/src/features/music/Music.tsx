@@ -9,6 +9,22 @@ const defaultVolume = 30
 const fadeOutSeconds = 5
 const fadeInSeconds = 3
 
+/**
+ * The volume to give YouTube for a slider position from 0 to 100, during a fade from 0 to 1.
+ * Ears hear loudness on a curve, so the slider follows a square root: 10% is still clearly heard,
+ * and only 0 is silent.
+ */
+export function playerVolume(slider: number, fade = 1) {
+  if (slider <= 0 || fade <= 0) return 0
+  return Math.max(1, Math.round(100 * Math.sqrt(Math.min(slider, 100) / 100) * Math.min(fade, 1)))
+}
+
+/** Sets the volume, and lifts YouTube's own mute, which it turns on by itself at volume 0. */
+function setSound(player: YouTubePlayer, volume: number) {
+  if (volume > 0 && player.isMuted()) player.unMute()
+  player.setVolume(volume)
+}
+
 /** How loud the music is at second `time`, from 0 to 1: it fades in after 5:48 and out before 8:50. */
 export function fadeAt(time: number) {
   const fadeIn = (time - track.start) / fadeInSeconds
@@ -111,7 +127,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
         current.seekTo(track.start, true)
         return
       }
-      current.setVolume(Math.round(level.current * fadeAt(time)))
+      setSound(current, playerVolume(level.current, fadeAt(time)))
     }, 200)
     return () => window.clearInterval(timer)
   }, [status])
@@ -157,7 +173,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
     level.current = value
     setVolume(value)
     localStorage.setItem(volumeKey, String(value))
-    if (ready.current && player.current) player.current.setVolume(Math.round(value * fadeAt(player.current.getCurrentTime())))
+    if (ready.current && player.current) setSound(player.current, playerVolume(value, fadeAt(player.current.getCurrentTime())))
   }, [])
 
   const value = useMemo(() => ({ on, status, volume, toggle, changeVolume }), [on, status, volume, toggle, changeVolume])
@@ -195,7 +211,7 @@ export function MusicControls() {
         type="range"
         min={0}
         max={100}
-        step={5}
+        step={1}
         value={volume}
         onChange={event => changeVolume(Number(event.target.value))}
         aria-label="Âm lượng nhạc"

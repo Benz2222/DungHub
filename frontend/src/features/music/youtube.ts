@@ -3,6 +3,8 @@ export interface YouTubePlayer {
   playVideo(): void
   pauseVideo(): void
   setVolume(volume: number): void
+  isMuted(): boolean
+  unMute(): void
   loadVideoById(options: { videoId: string; startSeconds: number; endSeconds: number }): void
   getPlayerState(): number
   getCurrentTime(): number

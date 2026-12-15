@@ -1,10 +1,11 @@
-import { IconBriefcase, IconCalendar, IconHome, IconLogout, IconMap, IconMoon, IconSun, IconUser, IconWallet } from '@tabler/icons-react'
+import { IconBriefcase, IconCalendar, IconHome, IconLogout, IconMap, IconUser, IconWallet } from '@tabler/icons-react'
 import { useState } from 'react'
 import { Link, NavLink, Navigate, Route, Routes } from 'react-router'
 import { useSession, useSignOut } from './api/hooks'
 import type { SessionUser } from './api/types'
 import { Creature } from './components/Creatures'
 import { Beach, Sparkles } from './components/Sea'
+import { ThemeButton } from './components/ThemeButton'
 import { QueryView } from './components/ui'
 import { AccountDialog } from './features/auth/AccountDialog'
 import { LoginPage } from './features/auth/LoginPage'
@@ -75,21 +76,5 @@ function Shell({ user }: { user: SessionUser }) {
       </main>
       {account && <AccountDialog user={user} onClose={() => setAccount(false)} />}
     </div>
-  )
-}
-
-function ThemeButton() {
-  const [dark, setDark] = useState(document.documentElement.dataset.theme === 'dark')
-  function toggle() {
-    const theme = dark ? 'light' : 'dark'
-    document.documentElement.dataset.theme = theme
-    localStorage.setItem('theme', theme)
-    setDark(!dark)
-  }
-  return (
-    <button onClick={toggle}>
-      {dark ? <IconSun size={20} aria-hidden /> : <IconMoon size={20} aria-hidden />}
-      <span>{dark ? 'Nền sáng' : 'Nền tối'}</span>
-    </button>
   )
 }

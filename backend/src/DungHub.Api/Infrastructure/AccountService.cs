@@ -9,26 +9,27 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DungHub.Api.Infrastructure;
 
-/// <summary>Creates, changes and deletes accounts. A new account starts with the roadmap and the default expense categories.</summary>
+/// <summary>
+/// Creates, changes and deletes accounts. Someone who signs up starts with an empty roadmap and only the default
+/// expense categories; the 12-week roadmap in docs/roadmap-seed.md belongs to the owner alone.
+/// </summary>
 public sealed class AccountService(
     UserManager<AppUser> users,
     AppDbContext db,
     CurrentUser currentUser,
     RoadmapService roadmap,
     WalletService wallet,
-    CodingStatsService coding,
-    TimeProvider time)
+    CodingStatsService coding)
 {
-    /// <summary>The roadmap of someone who signs up starts today.</summary>
     public Task<AppUser> SignUpAsync(string email, string displayName, string password, CancellationToken ct) =>
-        CreateAsync(email, displayName, password, time.VietnamToday(), ct);
+        CreateAsync(email, displayName, password, withOwnersRoadmap: false, ct);
 
     /// <summary>Configuration is the source of truth for the owner's password: changing it there and restarting changes the account.</summary>
     public async Task EnsureOwnerAsync(OwnerOptions owner, CancellationToken ct)
     {
         if (await users.FindByEmailAsync(owner.Email) is not { } user)
         {
-            user = await CreateAsync(owner.Email, owner.DisplayName, owner.Password, roadmapStart: null, ct);
+            user = await CreateAsync(owner.Email, owner.DisplayName, owner.Password, withOwnersRoadmap: true, ct);
         }
 
         if (!user.EmailConfirmed)
@@ -80,13 +81,17 @@ public sealed class AccountService(
         await transaction.CommitAsync(ct);
     }
 
-    private async Task<AppUser> CreateAsync(string email, string displayName, string password, DateOnly? roadmapStart, CancellationToken ct)
+    private async Task<AppUser> CreateAsync(string email, string displayName, string password, bool withOwnersRoadmap, CancellationToken ct)
     {
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
         var user = new AppUser { Id = Guid.CreateVersion7(), UserName = email, Email = email, DisplayName = displayName };
         Check(await users.CreateAsync(user, password));
         currentUser.ActFor(user.Id);
-        await roadmap.ImportSeedAsync(RoadmapSeedParser.ParseEmbedded(), roadmapStart, ct);
+        if (withOwnersRoadmap)
+        {
+            await roadmap.ImportSeedAsync(RoadmapSeedParser.ParseEmbedded(), startOn: null, ct);
+        }
+
         await wallet.EnsureDefaultCategoriesAsync(ct);
         await transaction.CommitAsync(ct);
         return user;

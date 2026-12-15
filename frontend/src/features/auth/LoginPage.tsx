@@ -3,6 +3,7 @@ import { IconX } from '@tabler/icons-react'
 import { useAuthOptions, useRegister, useSignIn } from '../../api/hooks'
 import { Creature } from '../../components/Creatures'
 import { BeachScene } from '../../components/Sea'
+import { ThemeButton } from '../../components/ThemeButton'
 import { MusicControls } from '../music/Music'
 import { Field, Note, SubmitButton, text } from '../../components/ui'
 import { ForgotPassword } from './ForgotPassword'
@@ -101,6 +102,7 @@ export function LoginPage() {
       <header className="login-top" ref={top}>
         <h1 className="brand"><Creature name="whale" />DungHub</h1>
         <div className="login-bar">
+          <ThemeButton />
           <MusicControls />
           <div className="login-tabs">
             {openerButton('sign-in', 'Đăng nhập')}

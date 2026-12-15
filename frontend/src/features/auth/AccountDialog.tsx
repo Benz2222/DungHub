@@ -48,7 +48,7 @@ export function AccountDialog({ user, onClose }: { user: SessionUser; onClose: (
     >
       <p className="muted">{user.email}</p>
       <Field label="Tên của bạn"><input name="displayName" defaultValue={user.displayName} maxLength={100} required /></Field>
-      <Field label="Tên GitHub" hint="Để đếm commit ở trang Hôm nay. Chỉ tính repo công khai. Để trống nếu không dùng.">
+      <Field label="Tên GitHub" hint="Có tên GitHub thì trang Hôm nay hiện ô Luyện code: đếm commit và tick LeetCode mỗi ngày. Chỉ tính repo công khai. Để trống nếu không dùng.">
         <input name="github" defaultValue={user.gitHubUsername ?? ''} maxLength={39} autoCapitalize="none" autoCorrect="off" spellCheck={false} />
       </Field>
       <div className="row wrap">

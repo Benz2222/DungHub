@@ -25,6 +25,21 @@ public class ServiceTests(AppFixture app)
     // Roadmap
 
     [Fact]
+    public async Task Deleting_a_phase_keeps_the_certificate_of_its_task()
+    {
+        var user = await app.NewUserAsync();
+        var phase = await user.Run<RoadmapService, RoadmapPhaseDto>(s => s.CreatePhaseAsync(new SavePhaseRequest("Chứng chỉ", new DateOnly(2026, 12, 15), new DateOnly(2026, 12, 21), false), Ct));
+        var task = await user.Run<RoadmapService, RoadmapTaskDto>(s => s.CreateTaskAsync(new SaveTaskRequest(phase.Id, "Thi C#", null), Ct));
+        await user.Run<RoadmapService, CertificateDto>(s => s.SaveCertificateAsync(null, new SaveCertificateRequest(task.Id, "C# (Basic)", "HackerRank", new DateOnly(2026, 12, 14), null), Ct));
+
+        await user.Run<RoadmapService>(s => s.DeletePhaseAsync(phase.Id, Ct));
+
+        var roadmap = await user.Run<RoadmapService, RoadmapDto>(s => s.GetAsync(Ct));
+        Assert.Empty(roadmap.Phases);
+        Assert.Null(Assert.Single(roadmap.Certificates).TaskId);
+    }
+
+    [Fact]
     public async Task Importing_the_roadmap_twice_adds_nothing_and_keeps_deleted_tasks_deleted()
     {
         var user = await app.NewUserAsync();

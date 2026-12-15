@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -57,7 +56,7 @@ public sealed class AccountTests(AppFixture app) : IAsyncDisposable
     }
 
     [Fact]
-    public async Task A_new_account_starts_with_its_own_roadmap_from_today_and_sees_nobody_elses_data()
+    public async Task A_new_account_starts_empty_with_only_the_default_categories_and_sees_nobody_elses_data()
     {
         var (first, _) = await SignedUp();
         (await first.PostAsJsonAsync("/api/applications", new { company = "Riêng tư", position = "Dev", status = "Saved" }, Ct)).EnsureSuccessStatusCode();
@@ -66,11 +65,66 @@ public sealed class AccountTests(AppFixture app) : IAsyncDisposable
         Assert.Equal(email, (await Get(second, "/api/auth/me")).GetProperty("email").GetString());
         Assert.Equal(0, (await Get(second, "/api/applications")).GetArrayLength());
 
-        var phases = (await Get(second, "/api/roadmap")).GetProperty("phases");
-        Assert.Equal(8, phases.GetArrayLength());
-        Assert.Equal(app.Time.VietnamToday().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), phases[0].GetProperty("startDate").GetString());
-        Assert.True(phases[0].GetProperty("isCurrent").GetBoolean());
-        Assert.Equal(6, (await Get(second, "/api/wallet")).GetProperty("categories").GetArrayLength());
+        var roadmap = await Get(second, "/api/roadmap");
+        Assert.Equal(0, roadmap.GetProperty("phases").GetArrayLength());
+        Assert.Equal(0, roadmap.GetProperty("certificates").GetArrayLength());
+        Assert.Equal(0, (await Get(second, "/api/schedule?from=2026-12-01&to=2026-12-31")).GetArrayLength());
+        Assert.Equal(0, (await Get(second, "/api/cvs")).GetArrayLength());
+        Assert.Equal(0, (await Get(second, "/api/interview/questions")).GetArrayLength());
+        var wallet = await Get(second, "/api/wallet");
+        Assert.Equal(0, wallet.GetProperty("expenses").GetArrayLength());
+        Assert.Equal(6, wallet.GetProperty("categories").GetArrayLength());
+        Assert.Equal(0, (await Get(second, "/api/today")).GetProperty("phases").GetArrayLength());
+    }
+
+    [Fact]
+    public async Task A_new_account_builds_its_own_roadmap_phase_by_phase()
+    {
+        var (client, _) = await SignedUp();
+        var created = await client.PostAsJsonAsync("/api/roadmap/phases", new { title = "Tuần 1: SQL", startDate = "2026-12-15", endDate = "2026-12-21", isParallel = false }, Ct);
+        created.EnsureSuccessStatusCode();
+        var id = (await created.Content.ReadFromJsonAsync<JsonElement>(Ct)).GetProperty("id").GetGuid();
+        (await client.PostAsJsonAsync("/api/roadmap/tasks", new { phaseId = id, title = "Học JOIN", link = (string?)null }, Ct)).EnsureSuccessStatusCode();
+        (await client.PostAsJsonAsync("/api/roadmap/phases", new { title = "Sớm hơn", startDate = "2026-12-01", endDate = "2026-12-07", isParallel = false }, Ct)).EnsureSuccessStatusCode();
+
+        var phases = (await Get(client, "/api/roadmap")).GetProperty("phases");
+        Assert.Equal(["Sớm hơn", "Tuần 1: SQL"], phases.EnumerateArray().Select(p => p.GetProperty("title").GetString()));
+        Assert.Equal(1, phases[1].GetProperty("totalCount").GetInt32());
+
+        (await client.PutAsJsonAsync($"/api/roadmap/phases/{id}", new { title = "Tuần 1: SQL nâng cao", startDate = "2026-12-15", endDate = "2026-12-28", isParallel = false }, Ct)).EnsureSuccessStatusCode();
+        phases = (await Get(client, "/api/roadmap")).GetProperty("phases");
+        Assert.Equal("2026-12-28", phases[1].GetProperty("endDate").GetString());
+        Assert.Equal(1, phases[1].GetProperty("totalCount").GetInt32());
+
+        Assert.Equal(HttpStatusCode.NoContent, (await client.DeleteAsync($"/api/roadmap/phases/{id}", Ct)).StatusCode);
+        Assert.Equal(1, (await Get(client, "/api/roadmap")).GetProperty("phases").GetArrayLength());
+    }
+
+    [Fact]
+    public async Task A_phase_must_end_on_or_after_its_start_and_needs_a_name()
+    {
+        var (client, _) = await SignedUp();
+        var backwards = await client.PostAsJsonAsync("/api/roadmap/phases", new { title = "Ngược", startDate = "2026-12-15", endDate = "2026-12-14", isParallel = false }, Ct);
+        Assert.Equal(HttpStatusCode.BadRequest, backwards.StatusCode);
+        Assert.Equal("Ngày kết thúc phải từ ngày bắt đầu trở đi.", await Detail(backwards));
+
+        var blank = await client.PostAsJsonAsync("/api/roadmap/phases", new { title = "   ", startDate = "2026-12-15", endDate = "2026-12-15", isParallel = false }, Ct);
+        Assert.Equal(HttpStatusCode.BadRequest, blank.StatusCode);
+        Assert.Equal(0, (await Get(client, "/api/roadmap")).GetProperty("phases").GetArrayLength());
+    }
+
+    [Fact]
+    public async Task Nobody_can_change_or_delete_another_users_phase()
+    {
+        var (owner, _) = await SignedUp();
+        var created = await owner.PostAsJsonAsync("/api/roadmap/phases", new { title = "Của tôi", startDate = "2026-12-15", endDate = "2026-12-21", isParallel = false }, Ct);
+        var id = (await created.Content.ReadFromJsonAsync<JsonElement>(Ct)).GetProperty("id").GetGuid();
+
+        var (other, _) = await SignedUp();
+        Assert.Equal(HttpStatusCode.NotFound, (await other.PutAsJsonAsync($"/api/roadmap/phases/{id}", new { title = "Lấy", startDate = "2026-12-15", endDate = "2026-12-21", isParallel = false }, Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await other.DeleteAsync($"/api/roadmap/phases/{id}", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await other.PostAsJsonAsync("/api/roadmap/tasks", new { phaseId = id, title = "Chen", link = (string?)null }, Ct)).StatusCode);
+        Assert.Equal("Của tôi", (await Get(owner, "/api/roadmap")).GetProperty("phases")[0].GetProperty("title").GetString());
     }
 
     [Fact]

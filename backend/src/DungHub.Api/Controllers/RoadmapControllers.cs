@@ -19,6 +19,19 @@ public sealed class RoadmapController(RoadmapService roadmap) : ControllerBase
     [HttpGet]
     public Task<RoadmapDto> Get(CancellationToken ct) => roadmap.GetAsync(ct);
 
+    [HttpPost("phases")]
+    public Task<RoadmapPhaseDto> CreatePhase(SavePhaseRequest request, CancellationToken ct) => roadmap.CreatePhaseAsync(request, ct);
+
+    [HttpPut("phases/{id:guid}")]
+    public Task<RoadmapPhaseDto> UpdatePhase(Guid id, SavePhaseRequest request, CancellationToken ct) => roadmap.UpdatePhaseAsync(id, request, ct);
+
+    [HttpDelete("phases/{id:guid}")]
+    public async Task<IActionResult> DeletePhase(Guid id, CancellationToken ct)
+    {
+        await roadmap.DeletePhaseAsync(id, ct);
+        return NoContent();
+    }
+
     [HttpPost("tasks")]
     public Task<RoadmapTaskDto> CreateTask(SaveTaskRequest request, CancellationToken ct) => roadmap.CreateTaskAsync(request, ct);
 

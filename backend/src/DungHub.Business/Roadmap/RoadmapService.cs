@@ -47,7 +47,8 @@ public sealed class RoadmapService(IAppDbContext db, TimeProvider time)
 
     public async Task<RoadmapDto> GetAsync(CancellationToken ct)
     {
-        var phases = await db.RoadmapPhases.AsNoTracking().Include(p => p.Tasks).OrderBy(p => p.SortOrder).ToListAsync(ct);
+        var phases = await db.RoadmapPhases.AsNoTracking().Include(p => p.Tasks)
+            .OrderBy(p => p.IsParallel).ThenBy(p => p.StartDate).ThenBy(p => p.SortOrder).ToListAsync(ct);
         var certificates = await db.Certificates.AsNoTracking()
             .OrderByDescending(c => c.IssuedOn).ThenBy(c => c.Name).ToListAsync(ct);
         var current = FindCurrent(phases, time.VietnamToday());
@@ -62,6 +63,68 @@ public sealed class RoadmapService(IAppDbContext db, TimeProvider time)
     {
         var sequential = phases.Where(p => !p.IsParallel).OrderBy(p => p.StartDate).ToList();
         return sequential.LastOrDefault(p => p.StartDate <= today) ?? sequential.FirstOrDefault();
+    }
+
+    public async Task<RoadmapPhaseDto> CreatePhaseAsync(SavePhaseRequest request, CancellationToken ct)
+    {
+        Check(request);
+        var last = await db.RoadmapPhases.MaxAsync(p => (int?)p.SortOrder, ct) ?? -1;
+        var phase = new RoadmapPhase { Title = request.Title.Trim(), SortOrder = last + 1 };
+        Apply(phase, request);
+        db.RoadmapPhases.Add(phase);
+        await db.SaveChangesAsync(ct);
+        return ToDto(phase, isCurrent: false);
+    }
+
+    public async Task<RoadmapPhaseDto> UpdatePhaseAsync(Guid id, SavePhaseRequest request, CancellationToken ct)
+    {
+        Check(request);
+        var phase = await db.RoadmapPhases.Include(p => p.Tasks).FirstOrDefaultAsync(p => p.Id == id, ct)
+            ?? throw new NotFoundException("Không tìm thấy giai đoạn này.");
+        Apply(phase, request);
+        await db.SaveChangesAsync(ct);
+        return ToDto(phase, isCurrent: false);
+    }
+
+    /// <summary>Deletes the phase with its tasks. Certificates stay, without their task.</summary>
+    public async Task DeletePhaseAsync(Guid id, CancellationToken ct)
+    {
+        var phase = await db.RoadmapPhases.Include(p => p.Tasks).FirstOrDefaultAsync(p => p.Id == id, ct)
+            ?? throw new NotFoundException("Không tìm thấy giai đoạn này.");
+        var taskIds = phase.Tasks.Select(t => t.Id).ToList();
+        foreach (var certificate in await db.Certificates.Where(c => c.TaskId != null && taskIds.Contains(c.TaskId.Value)).ToListAsync(ct))
+        {
+            certificate.TaskId = null;
+        }
+
+        db.RoadmapPhases.Remove(phase);
+        await db.SaveChangesAsync(ct);
+    }
+
+    private static void Check(SavePhaseRequest request)
+    {
+        if (string.IsNullOrWhiteSpace(request.Title))
+        {
+            throw new InvalidInputException("Giai đoạn cần có tên.");
+        }
+
+        if (request.EndDate < request.StartDate)
+        {
+            throw new InvalidInputException("Ngày kết thúc phải từ ngày bắt đầu trở đi.");
+        }
+
+        if (request.EndDate.DayNumber - request.StartDate.DayNumber > 3 * 366)
+        {
+            throw new InvalidInputException("Một giai đoạn dài tối đa 3 năm.");
+        }
+    }
+
+    private static void Apply(RoadmapPhase phase, SavePhaseRequest request)
+    {
+        phase.Title = request.Title.Trim();
+        phase.StartDate = request.StartDate;
+        phase.EndDate = request.EndDate;
+        phase.IsParallel = request.IsParallel;
     }
 
     public async Task<RoadmapTaskDto> CreateTaskAsync(SaveTaskRequest request, CancellationToken ct)

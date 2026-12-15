@@ -17,6 +17,12 @@ public sealed record SaveTaskRequest(
     [Required, StringLength(300)] string Title,
     [Url, StringLength(500)] string? Link);
 
+public sealed record SavePhaseRequest(
+    [Required, StringLength(200)] string Title,
+    DateOnly StartDate,
+    DateOnly EndDate,
+    bool IsParallel);
+
 public sealed record SetCompletionRequest(bool Completed);
 
 public sealed record SaveCertificateRequest(

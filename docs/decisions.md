@@ -97,3 +97,11 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 43. Thẻ đăng nhập không dùng hộp thoại modal: thanh trên vẫn bấm được để đổi form hoặc đóng thẻ, nên thẻ là `role="dialog"` thường, Esc và bấm ra ngoài do app tự xử lý.
 44. Trang web (`index.html` và các đường dẫn của app) trả `Cache-Control: no-cache`, file trong `/assets` trả `max-age` 1 năm. Lý do: trước đây không có header này, trình duyệt giữ `index.html` cũ nên deploy xong Dũng vẫn thấy bản cũ (15/12/2026). File trong `/assets` có mã hash trong tên, bản mới là tên mới, nên giữ lâu không sao.
 
+## Tài khoản mới và tùy chỉnh (15/12/2026, Dũng chọn)
+
+45. Người tự đăng ký bắt đầu trống: không lộ trình, không chứng chỉ, không đơn, không lịch, không khoản chi. Lộ trình 12 tuần trong `roadmap-seed.md` là của Dũng, chỉ tài khoản Owner nhận. Giữ 6 nhóm chi tiêu mặc định vì đó giống cài đặt hơn là dữ liệu, và ghi nhanh cần có nhóm.
+46. Vì lộ trình có thể trống nên thêm tạo, sửa, xóa giai đoạn (`POST/PUT/DELETE /api/roadmap/phases`). Không đổi schema. Giai đoạn xếp theo ngày bắt đầu, giai đoạn song song xếp cuối. Xóa giai đoạn thì xóa việc trong đó; chứng chỉ gắn với việc đó vẫn giữ, chỉ bỏ liên kết.
+47. Ô "Luyện code" ở trang Hôm nay chỉ hiện khi người dùng đã nhập tên GitHub, đã có commit hoặc đã từng tick LeetCode. Không phải ai cũng luyện LeetCode.
+48. Nút "Biển ban ngày / Biển ban đêm" có cả ở trang đăng nhập (trước chỉ có trong menu). Lựa chọn lưu trên máy; chưa chọn thì theo chế độ sáng/tối của máy.
+49. Thanh âm lượng đi theo căn bậc hai (vị trí 10% cho YouTube 32%), vì tai nghe độ to theo đường cong: trước đây kéo tới khoảng 10–20% đã gần như im. Chỉ đúng 0 mới im; kéo lên lại thì tự bỏ tắt tiếng của YouTube.
+
