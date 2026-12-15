@@ -54,7 +54,7 @@ export function Sky({ sky }: { sky: SkyTime }) {
   )
 }
 
-/** Clouds and gulls go over the horizon and the ship, so they are drawn after the sea. */
+/** Clouds and gulls go over the horizon, so they are drawn after the sea. */
 export function SkyFliers() {
   return (
     <>

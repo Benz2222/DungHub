@@ -175,8 +175,8 @@ test('the painted beach has the Pokemon on it, and the Poke Ball rolls in place 
   await topButton('Đăng nhập')
   const scene = document.querySelector('.bs-scene') as HTMLElement
   expect(scene.getAttribute('aria-hidden')).toBe('true')
-  for (const piece of ['bs-sky', 'bs-sun', 'bs-island', 'bs-sea', 'bs-wash', 'bs-sand', 'bs-palm', 'bs-umbrella', 'bs-ship']) expect(scene.querySelector(`.${piece}`)).not.toBeNull()
-  expect(scene.querySelectorAll('.bs-sailboat')).toHaveLength(2)
+  for (const piece of ['bs-sky', 'bs-sun', 'bs-island', 'bs-sea', 'bs-wash', 'bs-sand', 'bs-palm', 'bs-umbrella']) expect(scene.querySelector(`.${piece}`)).not.toBeNull()
+  expect(scene.querySelector('.bs-ship, .bs-sailboat')).toBeNull()
   expect(scene.querySelectorAll('.bs-cloud').length).toBeGreaterThanOrEqual(3)
   expect([...scene.querySelectorAll<HTMLImageElement>('.bs-skin img')].map((img) => img.title)).toEqual(['Squirtle', 'Mudkip', 'Eevee', 'Pikachu'])
   expect(scene.classList.contains('bs-skinned')).toBe(true)

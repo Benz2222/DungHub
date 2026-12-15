@@ -7,7 +7,7 @@
 .bs-scene { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
 .bs-scene > * { position: absolute; }
 .bs-defs { width: 0; height: 0; }
-/* A hidden tab rests; the ship is rebuilt from the clock when it comes back. */
+/* A hidden tab rests. */
 .bs-resting, .bs-resting * { animation-play-state: paused !important; }
 
 /* Sky */
@@ -32,12 +32,7 @@
 .bs-island-land { fill: url(#bs-island); }
 .bs-island-ridge { fill: none; stroke: var(--beach-island-ridge); stroke-width: 3; stroke-linecap: round; }
 .bs-haze { left: 0; right: 0; top: calc(var(--horizon) - 7vh); height: 8vh; background: var(--beach-haze); }
-.bs-sailboat { top: calc(var(--horizon) - 34px); width: 34px; animation: bs-bob-boat 4s ease-in-out infinite; }
-.bs-sail-mast { stroke: var(--beach-sail-mast); stroke-width: 1.5; }
-.bs-sail-front { fill: var(--beach-sail); }
-.bs-sail-back { fill: var(--beach-sail-back); }
-.bs-sail-hull { fill: var(--beach-sail-hull); }
-.beach-night :is(.bs-gull, .bs-sailboat) { opacity: 0.5; }
+.beach-night .bs-gull { opacity: 0.5; }
 
 /* Sea */
 .bs-sea { left: 0; right: 0; top: var(--horizon); height: calc(var(--shore) - var(--horizon) + 5vh); overflow: hidden; background: var(--beach-sea); }
@@ -104,25 +99,7 @@
 /* Sunset and night lay a light colour over the whole scene; the animals stay above it */
 .bs-tint { inset: 0; background: var(--beach-tint); mix-blend-mode: multiply; }
 
-/* The white ship on the horizon, one crossing every 180 seconds from the real clock */
-.bs-ship { left: 0; top: calc(var(--horizon) - 40px); width: 130px; animation: bs-sail 180s linear infinite; }
-.bs-ship svg { display: block; width: 100%; transform-origin: 50% 90%; animation: bs-bob-boat 3.2s ease-in-out infinite; }
-.bs-smoke { fill: var(--beach-smoke); transform-box: fill-box; transform-origin: center; animation: bs-smoke 4s ease-out infinite; }
-.bs-smoke-2 { animation-delay: -1.3s; }
-.bs-smoke-3 { animation-delay: -2.6s; }
-.bs-funnel { fill: var(--beach-ship-funnel); }
-.bs-funnel-band { fill: var(--beach-ship-band); }
-.bs-ship-white { fill: var(--beach-ship-white); }
-.bs-ship-deck { fill: var(--beach-ship-deck); }
-.bs-ship-window { fill: var(--beach-ship-window); }
-.bs-lamp { fill: var(--beach-ship-lamp); opacity: 0; transition: opacity 1s; }
-.beach-night .bs-lamp { opacity: 1; }
-.bs-hull { fill: var(--beach-ship-hull); }
-.bs-hull-white { fill: none; stroke: var(--beach-ship-white); stroke-width: 2.5; }
-.bs-hull-red { fill: none; stroke: var(--beach-ship-stripe); stroke-width: 3; }
-.bs-wake { fill: none; stroke: var(--beach-foam); stroke-width: 2; opacity: 0.7; }
-
-/* The pictures of the dev skin (see PokemonSkins.tsx): the only things that take the mouse */
+/* The Pokemon (see PokemonSkins.tsx): the only things that take the mouse */
 .bs-critter { position: absolute; z-index: 1; pointer-events: auto; cursor: pointer; }
 .bs-critter > img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
 .bs-on-water > img { animation: bs-bob 4s ease-in-out infinite; }
@@ -157,9 +134,6 @@
 @keyframes bs-wash { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(6vh); } 60% { transform: translateY(5vh); } }
 @keyframes bs-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2.5deg); } }
 @keyframes bs-roll { to { transform: translateX(70px) rotate(250deg); } }
-@keyframes bs-sail { from { transform: translateX(-160px); } to { transform: translateX(calc(100vw + 30px)); } }
-@keyframes bs-bob-boat { 50% { transform: translateY(2px) rotate(1deg); } }
-@keyframes bs-smoke { 0% { transform: translate(0, 0) scale(0.5); opacity: 0.85; } 100% { transform: translate(-26px, -28px) scale(1.6); opacity: 0; } }
 @keyframes bs-firefly { 0%, 100% { transform: translate(0, 0); opacity: 0.2; } 50% { transform: translate(var(--dx), var(--dy)); opacity: 1; } }
 @keyframes bs-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
 @keyframes bs-ripple { 0% { transform: scale(0.8); opacity: 0.9; } 100% { transform: scale(1.25); opacity: 0; } }
@@ -169,9 +143,9 @@
 @keyframes bs-no { 25% { transform: rotate(-7deg); } 75% { transform: rotate(7deg); } }
 @keyframes bs-fx { to { transform: translate(var(--dx), -80px) scale(1.4); opacity: 0; } }
 
-/* Phone: the ship, the palm, the umbrella and the animals kept for the phone */
+/* Phone: the palm, the umbrella and the animals kept for the phone */
 @media (max-width: 640px) {
-  .bs-scene :is(.bs-island, .bs-sailboat, .bs-flare, .bs-ball) { display: none; }
+  .bs-scene :is(.bs-island, .bs-flare, .bs-ball) { display: none; }
   .bs-skin:not(.bs-on-phone) { display: none; }
   .bs-skin.bs-on-phone { width: var(--phone-width) !important; }
   .bs-skin.bs-on-phone.bs-from-left { left: var(--phone-x) !important; }
@@ -182,14 +156,12 @@
   .bs-umbrella { width: 140px; right: 6%; bottom: 34vh; }
   .bs-umbrella-shadow { right: 1%; bottom: 31vh; width: 180px; height: 40px; }
   .bs-starfish { left: 42%; bottom: 24vh; width: 42px; }
-  .bs-ship { width: 84px; top: calc(var(--horizon) - 26px); }
   .bs-sun, .beach-dusk .bs-sun, .bs-sun.bs-moon { width: 150px; height: 150px; margin: -75px -75px 0 0; right: 20%; top: 9vh; }
   .beach-dusk .bs-sun { top: calc(var(--horizon) - 20px); }
 }
 
-/* Reduced motion: everything stands still, the ship waits in the middle of the sea */
+/* Reduced motion: everything stands still */
 @media (prefers-reduced-motion: reduce) {
   .bs-scene *, .bs-scene *::before, .bs-scene *::after { animation: none !important; transition: none !important; }
-  .bs-ship { transform: translateX(40vw); }
   .bs-puff { display: none; }
 }

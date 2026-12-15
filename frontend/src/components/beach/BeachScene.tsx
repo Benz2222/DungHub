@@ -4,7 +4,6 @@ import { Horizon } from './Horizon'
 import { PokemonSkins, skins } from './PokemonSkins'
 import { Sand, SandFloor } from './Sand'
 import { Sea } from './Sea'
-import { Ship } from './Ship'
 import { Shore } from './Shore'
 import { Sky, SkyFliers } from './Sky'
 import { SvgFilters } from './SvgFilters'
@@ -47,8 +46,6 @@ export function BeachScene() {
       <Sand sky={sky} ownBall={ownBall} />
       <div className="bs-tint" />
       <SkyFliers />
-      {/* A fresh ship when the tab comes back, so it picks up the clock again. */}
-      {visible && <Ship />}
       <PokemonSkins />
     </div>
   )

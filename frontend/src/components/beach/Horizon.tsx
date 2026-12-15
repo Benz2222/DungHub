@@ -1,16 +1,4 @@
-/** A small sailboat far away, bobbing on the horizon. */
-function Sailboat({ left, delay }: { left: string; delay: number }) {
-  return (
-    <svg className="bs-sailboat" style={{ left, animationDelay: `${delay}s` }} viewBox="0 0 34 40" focusable="false">
-      <path className="bs-sail-mast" d="M17 2v28" />
-      <path className="bs-sail-front" d="M18 4l13 24H18Z" />
-      <path className="bs-sail-back" d="M16 8 6 28h10Z" />
-      <path className="bs-sail-hull" d="M4 31h28l-4 6H8Z" />
-    </svg>
-  )
-}
-
-/** Where the sky meets the sea: a faint island, a light haze and two sailboats. */
+/** Where the sky meets the sea: a faint island and a light haze. */
 export function Horizon() {
   return (
     <>
@@ -19,8 +7,6 @@ export function Horizon() {
         <path className="bs-island-ridge" d="M90 20c4-8 10-12 16-10M300 14c5-7 12-9 18-6" />
       </svg>
       <div className="bs-haze" />
-      <Sailboat left="22%" delay={-1} />
-      <Sailboat left="58%" delay={-2.5} />
     </>
   )
 }

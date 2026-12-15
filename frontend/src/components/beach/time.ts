@@ -15,11 +15,3 @@ export function previewHour(search: string): number | null {
   const hour = Number(value)
   return Number.isInteger(hour) && hour >= 0 && hour < 24 ? hour : null
 }
-
-/** Seconds the ship takes to cross the sea once. */
-export const shipLap = 180
-
-/** How far along its crossing the ship is, from 0 to 1. Taken from the clock, so every reload agrees. */
-export function shipProgress(nowMs: number): number {
-  return ((nowMs / 1000) % shipLap) / shipLap
-}

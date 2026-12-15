@@ -64,18 +64,17 @@ Làm theo bản Dũng chốt: `private/00-dang-nhap-pokemon-v2.html` (file mẫu
 - **Kiểu tranh anime mềm, không viền đen.** Màu chuyển dần, bóng mờ, bọt sóng như ren.
 - **Mở trang chỉ thấy bãi biển**, chưa có thẻ. Bấm "Đăng nhập" hoặc "Đăng ký" ở thanh trên thì thẻ nảy lên và con trỏ vào ô đầu tiên. Đóng bằng nút ×, phím Esc, bấm ra bãi biển, hoặc bấm lại nút đang sáng; đóng xong focus về nút vừa bấm. Link có `#dang-nhap` mở thẳng thẻ đăng nhập (dùng cho link xác nhận email, đặt lại mật khẩu).
 - Trời: dải xanh, mây bông nhiều lớp trôi chậm, mặt trời có quầng sáng và 2 đốm lóa, hải âu trắng vỗ cánh bay ngang.
-- Chân trời: đảo xa mờ, lớp sương nhẹ, 2 thuyền buồm nhấp nhô.
+- Chân trời: đảo xa mờ, lớp sương nhẹ. Không có tàu hay thuyền (Dũng bỏ ngày 15/12/2026).
 - Biển: xanh đậm ở chân trời sang ngọc lam gần bờ, vệt nắng lấp lánh dưới mặt trời, đốm sáng rải rác, 3 đường sóng ngang trôi, ánh sáng lăn tăn dưới nước (caustics).
 - Bờ: 2 lớp sóng có mép bọt trắng như ren (SVG `feTurbulence` + `feDisplacementMap`), trượt lên rồi rút trong 8 giây, cát ướt sẫm lại khi nước lên.
 - Cát: hạt cát (`feTurbulence`), cây dừa đung đưa, ô đỏ trắng, 2 vỏ sò, sao biển, bóng đổ mềm. Bóng lăn qua lại là quả Poké Ball (không có ảnh đó thì là bóng biển nhiều màu).
-- Tàu khách trắng có khói chạy ngang chân trời, 1 lượt 180 giây, vị trí theo đồng hồ thật nên tải lại vẫn đúng chỗ.
 - Thanh trên: logo bên trái; nút biển, nhạc và Đăng nhập / Đăng ký bên phải. Mỗi cụm là một **viên trắng mờ** (`backdrop-filter: blur`) để mây và nắng không che chữ.
 - Thẻ trắng ở giữa, đè lên đường bờ. Máy tính: nhãn nằm bên trái ô nhập. Điện thoại: nhãn nằm trên ô, nút rộng hết thẻ, chữ trên nút không xuống dòng.
 - "Tài khoản" là ô email. Giữ đủ chức năng: hiện mật khẩu, ghi nhớ, quên mật khẩu, đăng ký, xác nhận email.
-- Điện thoại (375px): ẩn đảo xa, thuyền buồm, đốm lóa và bóng lăn; ảnh trên biển cũng ẩn. Giữ tàu, cây dừa, ô, Eevee và Pikachu. Ô dời lên phía trên bên phải, sao biển ra giữa bãi để không đè lên vỏ sò.
-- Cảnh biển chỉ để trang trí: `aria-hidden`, phím Tab không vào được. Chỉ Pokemon nhận chuột. Bật giảm chuyển động thì mọi thứ đứng yên, tàu đậu giữa biển. Tab bị ẩn thì cảnh dừng.
+- Điện thoại (375px): ẩn đảo xa, đốm lóa và bóng lăn; ảnh trên biển cũng ẩn. Giữ cây dừa, ô, Eevee và Pikachu. Ô dời lên phía trên bên phải, sao biển ra giữa bãi để không đè lên vỏ sò.
+- Cảnh biển chỉ để trang trí: `aria-hidden`, phím Tab không vào được. Chỉ Pokemon nhận chuột. Bật giảm chuyển động thì mọi thứ đứng yên. Tab bị ẩn thì cảnh dừng.
 - Cả cảnh là một lớp phủ toàn màn hình (`inset: 0`), từng thứ đặt riêng bằng `position: absolute`. Tên class đều bắt đầu bằng `bs-` để không đụng class khác.
-- Code chia nhỏ trong `src/components/beach/`: `BeachScene` (ghép cảnh), `Sky`, `Horizon`, `Sea`, `Shore`, `Sand`, `Ship`, `SvgFilters` (bộ lọc và dải màu SVG dùng chung), `TimeOfDay` (chọn buổi), `Critter` (khung cho Pokemon: nhảy, bay tia), `PokemonSkins` (đặt ảnh theo `skins.json`). Form nằm trong `features/auth/`: `AuthCard`, `SignInForm`, `RegisterForm`, `PasswordInput`.
+- Code chia nhỏ trong `src/components/beach/`: `BeachScene` (ghép cảnh), `Sky`, `Horizon`, `Sea`, `Shore`, `Sand`, `SvgFilters` (bộ lọc và dải màu SVG dùng chung), `TimeOfDay` (chọn buổi), `Critter` (khung cho Pokemon: nhảy, bay tia), `PokemonSkins` (đặt ảnh theo `skins.json`). Form nằm trong `features/auth/`: `AuthCard`, `SignInForm`, `RegisterForm`, `PasswordInput`.
 
 ### Pokemon trên bãi biển
 
@@ -92,7 +91,7 @@ Làm theo bản Dũng chốt: `private/00-dang-nhap-pokemon-v2.html` (file mẫu
 
 - Trời theo giờ thật: 5:00 đến 16:59 là ngày, 17:00 đến 18:59 là chiều tà, còn lại là đêm. Thêm `?gio=10`, `?gio=18` hoặc `?gio=21` vào link để xem thử.
   - **Chiều tà:** trời tím, hồng, cam, vàng; mặt trời to sát chân trời; vệt nắng vàng trên biển; mây hồng cam; đảo tím; cát cam ấm; bóng đổ dài ra.
-  - **Đêm:** trời xanh đêm, sao nhấp nháy, trăng tròn có quầng, vệt trăng bạc trên biển, cửa sổ tàu sáng đèn, đom đóm quanh cây dừa và cái ô. Cảnh tối đi, nhưng Pokemon chỉ tối nhẹ.
+  - **Đêm:** trời xanh đêm, sao nhấp nháy, trăng tròn có quầng, vệt trăng bạc trên biển, đom đóm quanh cây dừa và cái ô. Cảnh tối đi, nhưng Pokemon chỉ tối nhẹ.
 - Buổi được gắn lên `<body>` thành class `beach-day`, `beach-dusk` hoặc `beach-night`. Màu cảnh biển là nhóm `--beach-*` trong `tokens.css`; chiều tà và đêm chỉ đổi giá trị các biến đó.
 - Nút 3 trạng thái ở thanh trên trang đăng nhập và trong cụm nút của menu: "Biển theo giờ" → "Biển ban ngày" → "Biển ban đêm". Chọn ngày hoặc đêm thì máy nhớ; về "theo giờ" thì đi theo đồng hồ. Chiều tà chỉ có ở chế độ "Biển theo giờ". Đêm dùng giao diện tối cho cả app. Điện thoại chỉ hiện biểu tượng.
 
