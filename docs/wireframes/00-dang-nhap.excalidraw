@@ -1,7 +1,7 @@
 {
   "type": "excalidraw",
   "version": 2,
-  "source": "https://excalidraw.com",
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
   "elements": [
     {
       "id": "el1",
@@ -17,11 +17,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 15838,
-      "version": 1,
-      "versionNonce": 209458,
+      "version": 2,
+      "versionNonce": 1325204576,
       "isDeleted": false,
-      "boundElements": null,
-      "updated": 1,
+      "boundElements": [],
+      "updated": 1797319140783,
       "link": null,
       "locked": false,
       "type": "text",
@@ -37,7 +37,8 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "a0"
     },
     {
       "id": "el2",
@@ -53,11 +54,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 23757,
-      "version": 1,
-      "versionNonce": 314187,
+      "version": 2,
+      "versionNonce": 1854665120,
       "isDeleted": false,
-      "boundElements": null,
-      "updated": 1,
+      "boundElements": [],
+      "updated": 1797319140783,
       "link": null,
       "locked": false,
       "type": "text",
@@ -73,7 +74,896 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "a1"
+    },
+    {
+      "id": "ffjdasl-s3du8yS4t6Od6",
+      "type": "freedraw",
+      "x": -69.33333333333348,
+      "y": 129,
+      "width": 942.5,
+      "height": 7.5,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": "el3",
+      "index": "a1V",
+      "roundness": null,
+      "seed": 987692448,
+      "version": 71,
+      "versionNonce": 1684965472,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797319184129,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2.5,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          15,
+          0
+        ],
+        [
+          27.5,
+          0
+        ],
+        [
+          37.5,
+          0
+        ],
+        [
+          52.5,
+          2.5
+        ],
+        [
+          67.5,
+          7.5
+        ],
+        [
+          80,
+          7.5
+        ],
+        [
+          95,
+          7.5
+        ],
+        [
+          107.5,
+          7.5
+        ],
+        [
+          117.5,
+          7.5
+        ],
+        [
+          127.5,
+          7.5
+        ],
+        [
+          137.5,
+          7.5
+        ],
+        [
+          145,
+          7.5
+        ],
+        [
+          150,
+          7.5
+        ],
+        [
+          155,
+          7.5
+        ],
+        [
+          157.5,
+          7.5
+        ],
+        [
+          160,
+          7.5
+        ],
+        [
+          162.5,
+          7.5
+        ],
+        [
+          165,
+          7.5
+        ],
+        [
+          167.5,
+          7.5
+        ],
+        [
+          172.5,
+          7.5
+        ],
+        [
+          177.5,
+          7.5
+        ],
+        [
+          182.5,
+          7.5
+        ],
+        [
+          192.5,
+          7.5
+        ],
+        [
+          202.5,
+          7.5
+        ],
+        [
+          212.5,
+          7.5
+        ],
+        [
+          225,
+          7.5
+        ],
+        [
+          240,
+          7.5
+        ],
+        [
+          250,
+          7.5
+        ],
+        [
+          260,
+          7.5
+        ],
+        [
+          275,
+          7.5
+        ],
+        [
+          285,
+          7.5
+        ],
+        [
+          295,
+          7.5
+        ],
+        [
+          307.5,
+          7.5
+        ],
+        [
+          320,
+          7.5
+        ],
+        [
+          332.5,
+          7.5
+        ],
+        [
+          347.5,
+          7.5
+        ],
+        [
+          362.5,
+          7.5
+        ],
+        [
+          377.5,
+          7.5
+        ],
+        [
+          395,
+          7.5
+        ],
+        [
+          412.5,
+          7.5
+        ],
+        [
+          427.5,
+          7.5
+        ],
+        [
+          442.5,
+          7.5
+        ],
+        [
+          465,
+          7.5
+        ],
+        [
+          482.5,
+          7.5
+        ],
+        [
+          507.5,
+          7.5
+        ],
+        [
+          532.5,
+          5
+        ],
+        [
+          557.5,
+          5
+        ],
+        [
+          595,
+          5
+        ],
+        [
+          627.5,
+          5
+        ],
+        [
+          660,
+          5
+        ],
+        [
+          687.5,
+          5
+        ],
+        [
+          715,
+          5
+        ],
+        [
+          742.5,
+          5
+        ],
+        [
+          770,
+          5
+        ],
+        [
+          792.5,
+          5
+        ],
+        [
+          817.5,
+          5
+        ],
+        [
+          840,
+          5
+        ],
+        [
+          860,
+          5
+        ],
+        [
+          875,
+          5
+        ],
+        [
+          892.5,
+          5
+        ],
+        [
+          910,
+          5
+        ],
+        [
+          920,
+          5
+        ],
+        [
+          930,
+          5
+        ],
+        [
+          932.5,
+          5
+        ],
+        [
+          937.5,
+          5
+        ],
+        [
+          942.5,
+          5
+        ],
+        [
+          942.5,
+          5
+        ]
+      ],
+      "pressures": [],
+      "simulatePressure": true,
+      "lastCommittedPoint": [
+        942.5,
+        5
+      ]
+    },
+    {
+      "id": "CnXLI8e7leDYeuRo26Huo",
+      "type": "freedraw",
+      "x": 1003.1666666666665,
+      "y": 116.5,
+      "width": 375,
+      "height": 20,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": "el3",
+      "index": "a1l",
+      "roundness": null,
+      "seed": 742259104,
+      "version": 57,
+      "versionNonce": 1371119712,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797319185008,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          12.5,
+          0
+        ],
+        [
+          17.5,
+          0
+        ],
+        [
+          22.5,
+          0
+        ],
+        [
+          35,
+          -2.5
+        ],
+        [
+          42.5,
+          -2.5
+        ],
+        [
+          52.5,
+          -5
+        ],
+        [
+          62.5,
+          -5
+        ],
+        [
+          70,
+          -5
+        ],
+        [
+          80,
+          -5
+        ],
+        [
+          92.5,
+          -5
+        ],
+        [
+          100,
+          -5
+        ],
+        [
+          107.5,
+          -5
+        ],
+        [
+          112.5,
+          -5
+        ],
+        [
+          117.5,
+          -5
+        ],
+        [
+          122.5,
+          -5
+        ],
+        [
+          127.5,
+          -5
+        ],
+        [
+          135,
+          -5
+        ],
+        [
+          137.5,
+          -5
+        ],
+        [
+          142.5,
+          -5
+        ],
+        [
+          147.5,
+          -5
+        ],
+        [
+          150,
+          -7.5
+        ],
+        [
+          152.5,
+          -7.5
+        ],
+        [
+          155,
+          -7.5
+        ],
+        [
+          157.5,
+          -7.5
+        ],
+        [
+          162.5,
+          -7.5
+        ],
+        [
+          167.5,
+          -7.5
+        ],
+        [
+          175,
+          -7.5
+        ],
+        [
+          180,
+          -7.5
+        ],
+        [
+          187.5,
+          -7.5
+        ],
+        [
+          192.5,
+          -7.5
+        ],
+        [
+          197.5,
+          -7.5
+        ],
+        [
+          207.5,
+          -7.5
+        ],
+        [
+          207.5,
+          -5
+        ],
+        [
+          210,
+          -5
+        ],
+        [
+          212.5,
+          -5
+        ],
+        [
+          212.5,
+          -2.5
+        ],
+        [
+          215,
+          -2.5
+        ],
+        [
+          225,
+          2.5
+        ],
+        [
+          237.5,
+          2.5
+        ],
+        [
+          250,
+          2.5
+        ],
+        [
+          270,
+          5
+        ],
+        [
+          292.5,
+          7.5
+        ],
+        [
+          310,
+          7.5
+        ],
+        [
+          327.5,
+          12.5
+        ],
+        [
+          340,
+          12.5
+        ],
+        [
+          350,
+          12.5
+        ],
+        [
+          360,
+          12.5
+        ],
+        [
+          362.5,
+          12.5
+        ],
+        [
+          365,
+          12.5
+        ],
+        [
+          367.5,
+          12.5
+        ],
+        [
+          370,
+          12.5
+        ],
+        [
+          372.5,
+          12.5
+        ],
+        [
+          375,
+          12.5
+        ],
+        [
+          375,
+          12.5
+        ]
+      ],
+      "pressures": [],
+      "simulatePressure": true,
+      "lastCommittedPoint": [
+        375,
+        12.5
+      ]
+    },
+    {
+      "id": "Ux5V1uHlPNoSttePL4Tsp",
+      "type": "text",
+      "x": 840,
+      "y": 0,
+      "width": 160,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": "el3",
+      "index": "a1t",
+      "roundness": null,
+      "seed": 1752872032,
+      "version": 16,
+      "versionNonce": 1784688736,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797319192130,
+      "link": null,
+      "locked": false,
+      "text": "Login",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Login",
+      "autoResize": false,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "7qU4VjeYhfEH17hpo0Czg",
+      "type": "text",
+      "x": 1100,
+      "y": 0,
+      "width": 120,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": "el3",
+      "index": "a1x",
+      "roundness": null,
+      "seed": 1570216032,
+      "version": 21,
+      "versionNonce": 955305056,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797319199698,
+      "link": null,
+      "locked": false,
+      "text": "Sign",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Sign",
+      "autoResize": false,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "JMFGe19EYSfoQzHPm8sym",
+      "type": "text",
+      "x": 60,
+      "y": 540,
+      "width": 520,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": "el3",
+      "index": "a1zV",
+      "roundness": null,
+      "seed": 881878112,
+      "version": 107,
+      "versionNonce": 91847776,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797319302531,
+      "link": null,
+      "locked": false,
+      "text": "Chỗ Này là biển",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Chỗ Này là biển",
+      "autoResize": false,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "ETGEcbXQmFygpv1qZq5xM",
+      "type": "rectangle",
+      "x": 280,
+      "y": 240,
+      "width": 760,
+      "height": 420,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": "el3",
+      "index": "a1zl",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1051864480,
+      "version": 43,
+      "versionNonce": 289570912,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797319259722,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "9GzVHzf3ksnSwmq-0BqnD",
+      "type": "rectangle",
+      "x": 460,
+      "y": 320,
+      "width": 460,
+      "height": 60,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": "el3",
+      "index": "a1zt",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1507030112,
+      "version": 24,
+      "versionNonce": 770958432,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797319264553,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "FxJacQiI-Lr7HEDM6S0pW",
+      "type": "rectangle",
+      "x": 480,
+      "y": 440,
+      "width": 440,
+      "height": 60,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": "el3",
+      "index": "a1zx",
+      "roundness": {
+        "type": 3
+      },
+      "seed": 582506592,
+      "version": 24,
+      "versionNonce": 1327679584,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797319267470,
+      "link": null,
+      "locked": false
+    },
+    {
+      "id": "cUQYWYI5aw3QNi5bolnYS",
+      "type": "text",
+      "x": 340,
+      "y": 320,
+      "width": 93.85691833496094,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": "el3",
+      "index": "a1zzl",
+      "roundness": null,
+      "seed": 1471308192,
+      "version": 39,
+      "versionNonce": 65199520,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797319294426,
+      "link": null,
+      "locked": false,
+      "text": "Tài Khoản",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Tài Khoản",
+      "autoResize": true,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "cCqBQPFmkSoeeFNbFq7Rb",
+      "type": "text",
+      "x": 360,
+      "y": 440,
+      "width": 80,
+      "height": 50,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": "el3",
+      "index": "a1zzx",
+      "roundness": null,
+      "seed": 618841504,
+      "version": 23,
+      "versionNonce": 1708362848,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797319311417,
+      "link": null,
+      "locked": false,
+      "text": "Mật\nKhẩu",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Mật Khẩu",
+      "autoResize": false,
+      "lineHeight": 1.25
+    },
+    {
+      "id": "K0DQai-XMS4RD4FJeEUrV",
+      "type": "text",
+      "x": 1120,
+      "y": 460,
+      "width": 180,
+      "height": 75,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": "el3",
+      "index": "a1zzz",
+      "roundness": null,
+      "seed": 551810144,
+      "version": 60,
+      "versionNonce": 1626455136,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797319326731,
+      "link": null,
+      "locked": false,
+      "text": "Thêm hiệu ứng\nsống pokemon các\nkiểu ",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "Thêm hiệu ứng sống pokemon các kiểu ",
+      "autoResize": false,
+      "lineHeight": 1.25
     },
     {
       "id": "el3",
@@ -89,19 +979,20 @@
       "frameId": null,
       "roundness": null,
       "seed": 31676,
-      "version": 1,
-      "versionNonce": 418916,
+      "version": 9,
+      "versionNonce": 1851287968,
       "isDeleted": false,
-      "boundElements": null,
-      "updated": 1,
+      "boundElements": [],
+      "updated": 1797319146433,
       "link": null,
       "locked": false,
       "type": "frame",
-      "x": 0,
-      "y": 0,
+      "x": -80,
+      "y": -40,
       "width": 1440,
       "height": 900,
-      "name": "Máy tính 1440x900"
+      "name": "Máy tính 1440x900",
+      "index": "a2"
     },
     {
       "id": "el4",
@@ -117,11 +1008,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 39595,
-      "version": 1,
-      "versionNonce": 523645,
+      "version": 2,
+      "versionNonce": 1197260192,
       "isDeleted": false,
-      "boundElements": null,
-      "updated": 1,
+      "boundElements": [],
+      "updated": 1797319140783,
       "link": null,
       "locked": false,
       "type": "frame",
@@ -129,14 +1020,1131 @@
       "y": 0,
       "width": 390,
       "height": 844,
-      "name": "Điện thoại 390x844"
+      "name": "Điện thoại 390x844",
+      "index": "a3"
+    },
+    {
+      "id": "FL9MNc736vZbUT_OSSRhV",
+      "type": "freedraw",
+      "x": 1375.6666666666665,
+      "y": 126.5,
+      "width": 585,
+      "height": 17.5,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a4",
+      "roundness": null,
+      "seed": 809722272,
+      "version": 76,
+      "versionNonce": 1590110624,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797319185657,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -2.5,
+          0
+        ],
+        [
+          -5,
+          0
+        ],
+        [
+          -7.5,
+          0
+        ],
+        [
+          -15,
+          0
+        ],
+        [
+          -20,
+          0
+        ],
+        [
+          -27.5,
+          0
+        ],
+        [
+          -45,
+          0
+        ],
+        [
+          -55,
+          0
+        ],
+        [
+          -67.5,
+          0
+        ],
+        [
+          -85,
+          0
+        ],
+        [
+          -97.5,
+          0
+        ],
+        [
+          -112.5,
+          0
+        ],
+        [
+          -122.5,
+          2.5
+        ],
+        [
+          -135,
+          2.5
+        ],
+        [
+          -145,
+          2.5
+        ],
+        [
+          -155,
+          2.5
+        ],
+        [
+          -165,
+          2.5
+        ],
+        [
+          -172.5,
+          2.5
+        ],
+        [
+          -180,
+          2.5
+        ],
+        [
+          -192.5,
+          2.5
+        ],
+        [
+          -202.5,
+          5
+        ],
+        [
+          -210,
+          5
+        ],
+        [
+          -225,
+          5
+        ],
+        [
+          -240,
+          5
+        ],
+        [
+          -252.5,
+          5
+        ],
+        [
+          -265,
+          7.5
+        ],
+        [
+          -277.5,
+          10
+        ],
+        [
+          -282.5,
+          10
+        ],
+        [
+          -290,
+          10
+        ],
+        [
+          -297.5,
+          10
+        ],
+        [
+          -302.5,
+          12.5
+        ],
+        [
+          -305,
+          12.5
+        ],
+        [
+          -310,
+          15
+        ],
+        [
+          -315,
+          15
+        ],
+        [
+          -320,
+          15
+        ],
+        [
+          -327.5,
+          17.5
+        ],
+        [
+          -332.5,
+          17.5
+        ],
+        [
+          -340,
+          17.5
+        ],
+        [
+          -352.5,
+          17.5
+        ],
+        [
+          -365,
+          17.5
+        ],
+        [
+          -375,
+          17.5
+        ],
+        [
+          -390,
+          17.5
+        ],
+        [
+          -402.5,
+          17.5
+        ],
+        [
+          -412.5,
+          17.5
+        ],
+        [
+          -417.5,
+          17.5
+        ],
+        [
+          -425,
+          17.5
+        ],
+        [
+          -435,
+          15
+        ],
+        [
+          -442.5,
+          15
+        ],
+        [
+          -447.5,
+          15
+        ],
+        [
+          -455,
+          15
+        ],
+        [
+          -460,
+          15
+        ],
+        [
+          -465,
+          15
+        ],
+        [
+          -472.5,
+          15
+        ],
+        [
+          -477.5,
+          15
+        ],
+        [
+          -480,
+          15
+        ],
+        [
+          -487.5,
+          12.5
+        ],
+        [
+          -492.5,
+          12.5
+        ],
+        [
+          -497.5,
+          12.5
+        ],
+        [
+          -502.5,
+          10
+        ],
+        [
+          -507.5,
+          10
+        ],
+        [
+          -515,
+          7.5
+        ],
+        [
+          -522.5,
+          7.5
+        ],
+        [
+          -525,
+          7.5
+        ],
+        [
+          -530,
+          5
+        ],
+        [
+          -537.5,
+          2.5
+        ],
+        [
+          -542.5,
+          2.5
+        ],
+        [
+          -550,
+          2.5
+        ],
+        [
+          -557.5,
+          2.5
+        ],
+        [
+          -565,
+          2.5
+        ],
+        [
+          -572.5,
+          2.5
+        ],
+        [
+          -580,
+          2.5
+        ],
+        [
+          -582.5,
+          2.5
+        ],
+        [
+          -585,
+          2.5
+        ],
+        [
+          -585,
+          2.5
+        ]
+      ],
+      "pressures": [],
+      "simulatePressure": true,
+      "lastCommittedPoint": [
+        -585,
+        2.5
+      ]
+    },
+    {
+      "id": "Tch11N9LFYy0n2b3vA_wg",
+      "type": "freedraw",
+      "x": -89.33333333333348,
+      "y": 331.5,
+      "width": 1422.5,
+      "height": 75,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a5",
+      "roundness": null,
+      "seed": 1035023456,
+      "version": 187,
+      "versionNonce": 31055264,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1797319211648,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          2.5,
+          0
+        ],
+        [
+          5,
+          -2.5
+        ],
+        [
+          15,
+          -2.5
+        ],
+        [
+          22.5,
+          -7.5
+        ],
+        [
+          35,
+          -10
+        ],
+        [
+          47.5,
+          -10
+        ],
+        [
+          62.5,
+          -12.5
+        ],
+        [
+          75,
+          -12.5
+        ],
+        [
+          82.5,
+          -12.5
+        ],
+        [
+          90,
+          -12.5
+        ],
+        [
+          95,
+          -12.5
+        ],
+        [
+          95,
+          -10
+        ],
+        [
+          97.5,
+          -10
+        ],
+        [
+          97.5,
+          -7.5
+        ],
+        [
+          97.5,
+          -2.5
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          100,
+          5
+        ],
+        [
+          102.5,
+          7.5
+        ],
+        [
+          102.5,
+          10
+        ],
+        [
+          105,
+          15
+        ],
+        [
+          105,
+          17.5
+        ],
+        [
+          107.5,
+          17.5
+        ],
+        [
+          110,
+          17.5
+        ],
+        [
+          112.5,
+          17.5
+        ],
+        [
+          117.5,
+          15
+        ],
+        [
+          122.5,
+          15
+        ],
+        [
+          132.5,
+          12.5
+        ],
+        [
+          145,
+          10
+        ],
+        [
+          157.5,
+          7.5
+        ],
+        [
+          177.5,
+          2.5
+        ],
+        [
+          192.5,
+          -2.5
+        ],
+        [
+          207.5,
+          -5
+        ],
+        [
+          230,
+          -5
+        ],
+        [
+          245,
+          -5
+        ],
+        [
+          255,
+          -5
+        ],
+        [
+          262.5,
+          -5
+        ],
+        [
+          270,
+          -5
+        ],
+        [
+          272.5,
+          -2.5
+        ],
+        [
+          277.5,
+          2.5
+        ],
+        [
+          280,
+          7.5
+        ],
+        [
+          282.5,
+          12.5
+        ],
+        [
+          287.5,
+          15
+        ],
+        [
+          290,
+          17.5
+        ],
+        [
+          295,
+          20
+        ],
+        [
+          297.5,
+          20
+        ],
+        [
+          300,
+          20
+        ],
+        [
+          310,
+          20
+        ],
+        [
+          320,
+          20
+        ],
+        [
+          330,
+          17.5
+        ],
+        [
+          342.5,
+          15
+        ],
+        [
+          357.5,
+          10
+        ],
+        [
+          372.5,
+          7.5
+        ],
+        [
+          392.5,
+          2.5
+        ],
+        [
+          415,
+          -2.5
+        ],
+        [
+          435,
+          -7.5
+        ],
+        [
+          457.5,
+          -10
+        ],
+        [
+          480,
+          -15
+        ],
+        [
+          500,
+          -15
+        ],
+        [
+          517.5,
+          -15
+        ],
+        [
+          532.5,
+          -12.5
+        ],
+        [
+          540,
+          -12.5
+        ],
+        [
+          545,
+          -7.5
+        ],
+        [
+          552.5,
+          -2.5
+        ],
+        [
+          555,
+          0
+        ],
+        [
+          560,
+          7.5
+        ],
+        [
+          565,
+          17.5
+        ],
+        [
+          570,
+          25
+        ],
+        [
+          572.5,
+          25
+        ],
+        [
+          575,
+          30
+        ],
+        [
+          577.5,
+          30
+        ],
+        [
+          580,
+          32.5
+        ],
+        [
+          585,
+          32.5
+        ],
+        [
+          587.5,
+          32.5
+        ],
+        [
+          597.5,
+          32.5
+        ],
+        [
+          602.5,
+          32.5
+        ],
+        [
+          612.5,
+          30
+        ],
+        [
+          620,
+          20
+        ],
+        [
+          632.5,
+          12.5
+        ],
+        [
+          645,
+          5
+        ],
+        [
+          657.5,
+          0
+        ],
+        [
+          675,
+          -10
+        ],
+        [
+          682.5,
+          -15
+        ],
+        [
+          692.5,
+          -17.5
+        ],
+        [
+          702.5,
+          -20
+        ],
+        [
+          717.5,
+          -22.5
+        ],
+        [
+          735,
+          -22.5
+        ],
+        [
+          752.5,
+          -22.5
+        ],
+        [
+          767.5,
+          -20
+        ],
+        [
+          780,
+          -15
+        ],
+        [
+          792.5,
+          -10
+        ],
+        [
+          802.5,
+          -2.5
+        ],
+        [
+          810,
+          0
+        ],
+        [
+          820,
+          7.5
+        ],
+        [
+          827.5,
+          12.5
+        ],
+        [
+          835,
+          17.5
+        ],
+        [
+          842.5,
+          17.5
+        ],
+        [
+          850,
+          17.5
+        ],
+        [
+          857.5,
+          17.5
+        ],
+        [
+          860,
+          17.5
+        ],
+        [
+          870,
+          17.5
+        ],
+        [
+          875,
+          17.5
+        ],
+        [
+          892.5,
+          12.5
+        ],
+        [
+          907.5,
+          10
+        ],
+        [
+          925,
+          5
+        ],
+        [
+          947.5,
+          0
+        ],
+        [
+          970,
+          -7.5
+        ],
+        [
+          992.5,
+          -15
+        ],
+        [
+          1015,
+          -20
+        ],
+        [
+          1040,
+          -25
+        ],
+        [
+          1057.5,
+          -30
+        ],
+        [
+          1075,
+          -30
+        ],
+        [
+          1090,
+          -30
+        ],
+        [
+          1105,
+          -30
+        ],
+        [
+          1112.5,
+          -27.5
+        ],
+        [
+          1117.5,
+          -22.5
+        ],
+        [
+          1125,
+          -17.5
+        ],
+        [
+          1127.5,
+          -15
+        ],
+        [
+          1132.5,
+          -10
+        ],
+        [
+          1135,
+          -7.5
+        ],
+        [
+          1140,
+          -5
+        ],
+        [
+          1142.5,
+          -2.5
+        ],
+        [
+          1147.5,
+          0
+        ],
+        [
+          1155,
+          0
+        ],
+        [
+          1160,
+          2.5
+        ],
+        [
+          1167.5,
+          2.5
+        ],
+        [
+          1177.5,
+          2.5
+        ],
+        [
+          1182.5,
+          2.5
+        ],
+        [
+          1192.5,
+          0
+        ],
+        [
+          1202.5,
+          -5
+        ],
+        [
+          1212.5,
+          -12.5
+        ],
+        [
+          1222.5,
+          -15
+        ],
+        [
+          1232.5,
+          -22.5
+        ],
+        [
+          1242.5,
+          -30
+        ],
+        [
+          1257.5,
+          -30
+        ],
+        [
+          1270,
+          -35
+        ],
+        [
+          1282.5,
+          -40
+        ],
+        [
+          1290,
+          -40
+        ],
+        [
+          1297.5,
+          -40
+        ],
+        [
+          1302.5,
+          -40
+        ],
+        [
+          1305,
+          -40
+        ],
+        [
+          1307.5,
+          -40
+        ],
+        [
+          1310,
+          -40
+        ],
+        [
+          1312.5,
+          -35
+        ],
+        [
+          1315,
+          -32.5
+        ],
+        [
+          1317.5,
+          -30
+        ],
+        [
+          1317.5,
+          -27.5
+        ],
+        [
+          1320,
+          -27.5
+        ],
+        [
+          1322.5,
+          -27.5
+        ],
+        [
+          1322.5,
+          -25
+        ],
+        [
+          1325,
+          -25
+        ],
+        [
+          1330,
+          -25
+        ],
+        [
+          1332.5,
+          -25
+        ],
+        [
+          1335,
+          -25
+        ],
+        [
+          1340,
+          -27.5
+        ],
+        [
+          1347.5,
+          -30
+        ],
+        [
+          1352.5,
+          -35
+        ],
+        [
+          1355,
+          -35
+        ],
+        [
+          1357.5,
+          -37.5
+        ],
+        [
+          1362.5,
+          -40
+        ],
+        [
+          1365,
+          -42.5
+        ],
+        [
+          1367.5,
+          -42.5
+        ],
+        [
+          1370,
+          -42.5
+        ],
+        [
+          1372.5,
+          -42.5
+        ],
+        [
+          1375,
+          -42.5
+        ],
+        [
+          1377.5,
+          -40
+        ],
+        [
+          1380,
+          -37.5
+        ],
+        [
+          1382.5,
+          -35
+        ],
+        [
+          1385,
+          -35
+        ],
+        [
+          1387.5,
+          -35
+        ],
+        [
+          1390,
+          -35
+        ],
+        [
+          1392.5,
+          -35
+        ],
+        [
+          1397.5,
+          -35
+        ],
+        [
+          1400,
+          -37.5
+        ],
+        [
+          1405,
+          -37.5
+        ],
+        [
+          1407.5,
+          -42.5
+        ],
+        [
+          1410,
+          -42.5
+        ],
+        [
+          1412.5,
+          -42.5
+        ],
+        [
+          1415,
+          -42.5
+        ],
+        [
+          1415,
+          -40
+        ],
+        [
+          1417.5,
+          -37.5
+        ],
+        [
+          1417.5,
+          -35
+        ],
+        [
+          1420,
+          -35
+        ],
+        [
+          1420,
+          -32.5
+        ],
+        [
+          1422.5,
+          -32.5
+        ],
+        [
+          1422.5,
+          -32.5
+        ]
+      ],
+      "pressures": [],
+      "simulatePressure": true,
+      "lastCommittedPoint": [
+        1422.5,
+        -32.5
+      ]
     }
   ],
   "appState": {
-    "viewBackgroundColor": "#ffffff",
     "gridSize": 20,
     "gridStep": 5,
-    "gridModeEnabled": true
+    "gridModeEnabled": true,
+    "viewBackgroundColor": "#ffffff"
   },
   "files": {}
 }

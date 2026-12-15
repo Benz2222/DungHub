@@ -12,7 +12,7 @@ Dũng tự vẽ giao diện ở đây. Claude code frontend theo bản vẽ này
 
 | File | Trang |
 |---|---|
-| `00-dang-nhap` | Đăng nhập, đăng ký, quên mật khẩu |
+| `00-dang-nhap` | Đăng nhập, đăng ký, quên mật khẩu. **Đã chốt**, xem `00-dang-nhap-demo.html` |
 | `01-hom-nay` | Hôm nay |
 | `02-lo-trinh` | Lộ trình |
 | `03-xin-viec` | Xin việc: danh sách đơn |

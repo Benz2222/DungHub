@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DungHub - demo trang đăng nhập</title>
+<!-- Demo tĩnh vẽ theo 00-dang-nhap.excalidraw. Không gọi API. Màu theo docs/ui-design.md. -->
+<style>
+:root{
+  --sky-1:#BFE0FA; --sky-2:#F1F9FF; --ink:#042C53; --muted:#5F5E5A;
+  --sea-far:#185FA5; --sea:#2A78C2; --sea-near:#4FA3E3; --sand:#F6E3B4; --sand-wet:#DCC08A; --sand-deep:#EBCF92;
+  --menu:#042C53; --active:#378ADD; --btn:#FAC775; --btn-ink:#412402; --card:#FFFFFF;
+  --line:#D7E6F5; --focus:#378ADD; --danger:#A32D2D;
+  --cr-line:#042c53; --cr-white:#fff; --cr-blush:#f2a3a0; --cr-blue:#6db1f2; --cr-blue-deep:#378add; --cr-pale:#e6f1fb;
+  --cr-mint:#7fd6b8; --cr-purple:#9a93ea; --cr-purple-pale:#d9d6fb; --cr-orange:#f08a64; --cr-orange-deep:#c2552e;
+  --cr-pink:#f29cb0; --cr-pink-pale:#fbd3dc; --cr-yellow:#fac775; --cr-yellow-deep:#e9a13f; --cr-cream:#fff4dd;
+  --horizon:30vh;   /* trời gặp biển */
+  --shore:60vh;     /* biển gặp cát */
+  font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{min-height:100vh;color:var(--ink);overflow-x:hidden;background:var(--sand)}
+h1,h2,.brand,.tab{font-family:"Baloo 2","Segoe UI Rounded","Segoe UI",system-ui,sans-serif}
+
+/* ---------- Thanh trên ---------- */
+.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(16px,4vw,56px)}
+.brand{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:800;letter-spacing:.2px}
+.brand svg{width:48px}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.75);padding:5px;border-radius:999px;box-shadow:0 2px 10px rgba(4,44,83,.12)}
+.tab{border:0;background:transparent;color:var(--ink);font-size:17px;font-weight:700;padding:8px 20px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--menu);color:#fff}
+.tab:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* ---------- Bãi biển: trời / biển / bờ có sóng vào ra / cát ---------- */
+.beach{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sky{position:absolute;inset:0 0 auto 0;height:var(--horizon);background:linear-gradient(180deg,var(--sky-1),var(--sky-2))}
+.sun{position:absolute;right:10%;top:9vh;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#FFE6A3 0 52%,rgba(255,230,163,0) 72%);animation:glow 6s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.08)}}
+.cloud{position:absolute;height:26px;border-radius:999px;background:#fff;opacity:.95;animation:cloud 70s linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:34px;height:34px;left:16px;top:-16px}.cloud::after{width:26px;height:26px;left:42px;top:-10px}
+.c1{width:96px;top:12vh;left:-140px}.c2{width:72px;top:19vh;left:-140px;animation-duration:95s;animation-delay:-50s;opacity:.75}
+@keyframes cloud{to{transform:translateX(calc(100vw + 280px))}}
+.gull{position:absolute;top:15vh;left:-60px;width:34px;animation:fly 30s linear infinite}
+.gull.g2{top:20vh;width:24px;animation-duration:38s;animation-delay:-14s}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(55vw,-3vh)}100%{transform:translate(calc(100vw + 120px),1vh)}}
+
+.sea{position:absolute;left:0;right:0;top:var(--horizon);height:calc(var(--shore) - var(--horizon) + 6vh);
+  background:linear-gradient(180deg,var(--sea-far),var(--sea) 45%,var(--sea-near))}
+.sparkle{position:absolute;height:3px;border-radius:3px;background:rgba(255,255,255,.7);animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.15;transform:scaleX(.5)}}
+.swell{position:absolute;left:0;width:200%;height:14px;animation:drift 12s linear infinite}
+@keyframes drift{to{transform:translateX(-50%)}}
+
+.sand{position:absolute;left:0;right:0;top:var(--shore);bottom:0;background:linear-gradient(180deg,var(--sand-deep),var(--sand) 25%)}
+.wet{position:absolute;left:0;right:0;top:var(--shore);height:9vh;background:var(--sand-wet);opacity:.0;animation:wet 7s ease-in-out infinite}
+@keyframes wet{0%,100%{opacity:.25}40%{opacity:.85}}
+/* Sóng đánh vào bờ rồi rút ra: mép nước trượt xuống cát rồi lùi lại */
+.wash{position:absolute;left:-5%;width:110%;top:calc(var(--shore) - 5vh);height:9vh;animation:wash 7s ease-in-out infinite}
+.wash svg{width:100%;height:100%;display:block}
+.wash.w2{animation-delay:-3.5s;opacity:.75}
+@keyframes wash{0%,100%{transform:translateY(0) scaleY(1)}40%{transform:translateY(5.5vh) scaleY(1.05)}60%{transform:translateY(4.5vh)}}
+.shell{position:absolute}
+.umbrella{position:absolute;right:4%;bottom:6vh;width:200px}
+.towel{position:absolute;right:6%;bottom:3vh;width:170px}
+.ball{position:absolute;left:30%;bottom:5vh;width:46px;animation:roll 9s ease-in-out infinite alternate}
+@keyframes roll{to{transform:translateX(60px) rotate(240deg)}}
+
+.creature{display:block;height:auto;overflow:visible;stroke:var(--cr-line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cr-plain,.cr-plain>*{stroke:none}.cr-none{fill:none}.cr-thin{stroke-width:2}.cr-spray{stroke:var(--cr-blue-deep);stroke-width:4}
+.cr-leg{stroke:var(--cr-orange-deep);stroke-width:6}.cr-line-fill{fill:var(--cr-line)}.cr-white{fill:var(--cr-white)}.cr-blush{fill:var(--cr-blush)}
+.cr-blue{fill:var(--cr-blue)}.cr-blue-deep{fill:var(--cr-blue-deep)}.cr-pale{fill:var(--cr-pale)}.cr-mint{fill:var(--cr-mint)}.cr-purple{fill:var(--cr-purple)}
+.cr-purple-pale{fill:var(--cr-purple-pale)}.cr-orange{fill:var(--cr-orange)}.cr-pink{fill:var(--cr-pink)}.cr-pink-pale{fill:var(--cr-pink-pale)}
+.cr-yellow{fill:var(--cr-yellow)}.cr-yellow-deep{fill:var(--cr-yellow-deep)}.cr-cream{fill:var(--cr-cream)}
+
+/* Con vật ngồi phao */
+.float{position:absolute}
+.float svg{width:100%;display:block;overflow:visible}
+.f-turtle{left:7%;top:calc(var(--horizon) + 8vh);width:150px;animation:bobble 4s ease-in-out infinite,drift-x 18s ease-in-out infinite alternate}
+.f-puffer{right:6%;top:calc(var(--horizon) + 12vh);width:130px;animation:bobble 3.4s ease-in-out infinite -1s,drift-x 22s ease-in-out infinite alternate-reverse}
+.f-whale{left:16%;top:calc(var(--horizon) - 22px);width:78px;animation:bobble 5s ease-in-out infinite -2s}
+.f-crab{left:5%;bottom:4vh;width:150px}
+.f-crab svg .crab-body{animation:wave-claw 1.6s ease-in-out infinite;transform-origin:84px 90px}
+.f-octo{right:9%;bottom:7vh;width:120px;z-index:1;animation:sway 3s ease-in-out infinite}
+@keyframes bobble{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes drift-x{to{translate:40px 0}}
+@keyframes wave-claw{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.ripple{animation:ripple 2s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes ripple{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+/* ---------- Thẻ đăng nhập ---------- */
+main{position:relative;z-index:3;display:grid;place-items:center;padding:clamp(28px,9vh,96px) 16px 260px}
+.card{width:min(760px,100%);background:var(--card);border-radius:28px;padding:36px clamp(20px,5vw,56px) 30px;
+  box-shadow:0 24px 60px rgba(4,44,83,.28),0 0 0 6px rgba(255,255,255,.35)}
+.card h1{margin:0;font-size:34px;line-height:1.1}
+.card .sub{margin:6px 0 26px;color:var(--muted)}
+.row{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:8px 20px;margin-bottom:18px}
+.row label{font-weight:700}
+.row .hint{grid-column:2;color:var(--muted);font-size:13px;margin-top:-4px}
+.row input{width:100%;height:52px;border:2px solid var(--line);border-radius:14px;padding:0 16px;font:inherit;font-size:16px;color:var(--ink);background:#F7FBFF;transition:border-color .15s,background .15s}
+.row input:hover{border-color:#A9CBEC}
+.row input:focus{border-color:var(--focus);background:#fff;outline:none;box-shadow:0 0 0 4px rgba(55,138,221,.18)}
+.pass{position:relative}
+.pass input{padding-right:64px}
+.pass button{position:absolute;right:8px;top:8px;height:36px;border:0;border-radius:10px;background:#E6F1FB;color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:0 10px;cursor:pointer}
+.between{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 22px 150px;flex-wrap:wrap}
+.check{display:flex;gap:8px;align-items:center;color:var(--muted)}
+.check input{width:18px;height:18px;accent-color:var(--active)}
+.link{border:0;background:none;color:#185FA5;font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.primary{display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 150px);margin-left:150px;height:54px;border:0;border-radius:16px;
+  background:var(--btn);color:var(--btn-ink);font:inherit;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #E2A84A;transition:transform .1s,box-shadow .1s}
+.primary:hover{transform:translateY(-1px);box-shadow:0 5px 0 #E2A84A}
+.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #E2A84A}
+.foot{margin:20px 0 0;text-align:center;color:var(--muted)}
+.msg{display:none;margin:0 0 18px 150px;padding:10px 14px;border-radius:12px;background:#FCEBEB;color:var(--danger);font-size:14px}
+.msg.ok{background:#E1F5EE;color:#085041}
+.msg.show{display:block}
+[hidden]{display:none!important}
+
+/* ---------- Điện thoại ---------- */
+@media (max-width:640px){
+  :root{--horizon:20vh;--shore:42vh}
+  .brand{font-size:22px}.brand svg{width:36px}
+  .top{padding:14px 12px}
+  .tab{font-size:14px;padding:7px 11px}
+  main{padding:20px 12px 200px}
+  .card{border-radius:22px;padding:26px 18px 22px}
+  .card h1{font-size:28px}
+  .row{grid-template-columns:1fr;gap:6px}
+  .row .hint{grid-column:1}
+  .between,.msg{margin-left:0}
+  .primary{width:100%;margin-left:0}
+  .f-turtle,.f-puffer,.f-whale,.towel,.ball,.gull{display:none}
+  .f-crab{width:110px;left:3%;bottom:2vh}
+  .umbrella{width:130px;right:2%;bottom:4vh}
+  .f-octo{width:80px;right:8%;bottom:4vh}
+  .sun{width:56px;height:56px;top:7vh}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Bãi biển chỉ để trang trí -->
+<div class="beach" aria-hidden="true">
+  <div class="sky"></div><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+  <svg class="gull" viewBox="0 0 40 14"><path d="M2 10Q10 0 20 9Q30 0 38 10" fill="none" stroke="#042C53" stroke-width="3" stroke-linecap="round"/></svg>
+  <svg class="gull g2" viewBox="0 0 40 14"><path d="M2 10Q10 0 20 9Q30 0 38 10" fill="none" stroke="#042C53" stroke-width="3" stroke-linecap="round"/></svg>
+  <div class="sea" id="sea"></div>
+  <div class="sand"></div>
+  <div class="wet"></div>
+  <div class="wash w2"><svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path fill="#7EC0EE" d="M0 0H1200V52C1140 70 1080 40 1010 60S880 78 810 56 680 40 600 62 460 82 390 58 260 44 190 64 60 76 0 54Z"/><path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8" d="M0 54C60 76 120 50 190 64S320 40 390 58 530 82 600 62 740 40 810 56 940 80 1010 60 1140 70 1200 52"/></svg></div>
+  <div class="wash"><svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path fill="#4FA3E3" d="M0 0H1200V46C1130 62 1060 34 990 52S850 70 780 48 650 30 570 54 440 72 360 50 230 36 160 56 50 64 0 44Z"/><path fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" d="M0 44C50 64 100 40 160 56S290 32 360 50 490 76 570 54 710 30 780 48 920 72 990 52 1130 62 1200 46"/><g fill="#fff" opacity=".9"><circle cx="120" cy="58" r="4"/><circle cx="420" cy="60" r="3"/><circle cx="700" cy="44" r="4"/><circle cx="1050" cy="58" r="3"/></g></svg></div>
+  <div id="decor"></div>
+</div>
+
+<header class="top">
+  <div class="brand"><svg class="creature" viewBox="0 0 168 124" id="logo"></svg>DungHub</div>
+  <nav class="tabs" role="tablist" aria-label="Chọn">
+    <button class="tab" role="tab" aria-selected="true" data-view="sign-in">Đăng nhập</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="register">Đăng ký</button>
+  </nav>
+</header>
+
+<main>
+  <section class="card">
+    <!-- Đăng nhập -->
+    <form data-form="sign-in" novalidate>
+      <h1>Chào Dũng, xuống biển thôi</h1>
+      <p class="sub">Đăng nhập để xem hôm nay cần làm gì.</p>
+      <p class="msg" role="alert"></p>
+      <div class="row"><label for="u">Tài khoản</label><input id="u" type="email" placeholder="ten@gmail.com" autocomplete="username" required></div>
+      <div class="row"><label for="p">Mật khẩu</label><div class="pass"><input id="p" type="password" placeholder="••••••••••" autocomplete="current-password" required><button type="button" data-toggle>Hiện</button></div></div>
+      <div class="between"><label class="check"><input type="checkbox">Ghi nhớ trên máy này</label><button type="button" class="link" data-go="forgot">Quên mật khẩu?</button></div>
+      <button class="primary" type="submit">Đăng nhập</button>
+      <p class="foot">Chưa có tài khoản? <button type="button" class="link" data-go="register">Tạo tài khoản</button></p>
+    </form>
+
+    <!-- Đăng ký -->
+    <form data-form="register" novalidate hidden>
+      <h1>Tạo tài khoản</h1>
+      <p class="sub">Mất chưa tới một phút.</p>
+      <p class="msg" role="alert"></p>
+      <div class="row"><label for="n">Tên của bạn</label><input id="n" placeholder="Dũng" autocomplete="name" required></div>
+      <div class="row"><label for="e">Email</label><input id="e" type="email" placeholder="ten@gmail.com" autocomplete="username" required></div>
+      <div class="row"><label for="p2">Mật khẩu</label><div class="pass"><input id="p2" type="password" autocomplete="new-password" required><button type="button" data-toggle>Hiện</button></div>
+        <span class="hint">Ít nhất 10 ký tự, có cả chữ thường và chữ số.</span></div>
+      <button class="primary" type="submit">Tạo tài khoản</button>
+      <p class="foot">Đã có tài khoản? <button type="button" class="link" data-go="sign-in">Đăng nhập</button></p>
+    </form>
+
+    <!-- Quên mật khẩu -->
+    <form data-form="forgot" novalidate hidden>
+      <h1>Quên mật khẩu</h1>
+      <p class="sub">Nhập email, mình gửi mã đặt lại mật khẩu.</p>
+      <p class="msg" role="alert"></p>
+      <div class="row"><label for="f">Email</label><input id="f" type="email" placeholder="ten@gmail.com" required></div>
+      <button class="primary" type="submit">Gửi mã</button>
+      <p class="foot"><button type="button" class="link" data-go="sign-in">Quay lại đăng nhập</button></p>
+    </form>
+  </section>
+</main>
+
+<script>
+// Con vật copy từ frontend/src/components/Creatures.tsx (tự vẽ, không dùng nhân vật có bản quyền).
+const face=(l,r,y,m=5)=>{const c=(l+r)/2;return [l,r].map(x=>`<g class="cr-plain"><circle class="cr-line-fill" cx="${x}" cy="${y}" r="5.5"/><circle class="cr-white" cx="${x+1.8}" cy="${y-2}" r="2"/></g>`).join('')+
+ `<ellipse class="cr-plain cr-blush" cx="${l-7}" cy="${y+9}" rx="5" ry="3"/><ellipse class="cr-plain cr-blush" cx="${r+7}" cy="${y+9}" rx="5" ry="3"/><path class="cr-none" d="M${c-m} ${y+6}q${m} ${m+1} ${m*2} 0"/>`};
+const art={
+whale:`<path class="cr-none cr-spray" d="M66 22c0-9-5-13-13-13M72 22c0-9 5-13 13-13"/><path class="cr-blue" d="M14 72C14 43 40 28 72 28c30 0 46 17 53 33 7-2 10-9 9-18-9-1-15-7-15-17 9-2 17 2 20 9 4-7 12-10 20-7-1 11-7 16-15 17 1 27-11 55-49 60-46 5-81-5-81-33Z"/><path class="cr-pale" d="M14.5 76c18 8 52 4 74 29-40 4-72-5-74-29Z"/><path class="cr-none cr-thin" d="M36 83c3 5 5 10 6 16M54 85c5 5 8 11 10 18"/><path class="cr-blue-deep" d="M78 79c1 14 11 22 24 21 0-13-9-22-24-21Z"/><path class="cr-yellow" d="m96 33 3.5 6 7 1-5 5 1 7-6.5-3-6.5 3 1-7-5-5 7-1Z"/>`+face(30,56,62),
+turtle:`<path class="cr-mint" d="M66 82c-4 14-16 24-30 23 0-13 9-24 22-29ZM112 84c2 12 11 20 23 20 2-12-5-21-16-26ZM134 74c8-1 14 1 18 6-6 4-13 4-19 1Z"/><path class="cr-purple" d="M46 80c0-32 18-50 46-50s46 18 46 50Z"/><path class="cr-purple-pale" d="m92 40 13 9v14l-13 8-13-8V49Z"/><path class="cr-none cr-thin" d="M92 40V30M105 49l13-9M105 63l17 10M79 63 62 73M79 49 66 40M92 71v9"/><rect class="cr-purple-pale" x="40" y="77" width="104" height="13" rx="6.5"/><path class="cr-mint" d="M52 82C34 88 10 80 10 58c0-15 11-24 25-24 15 0 24 11 24 25 0 10-2 18-7 23Z"/><path class="cr-yellow" d="M33 35c-2-8 2-14 9-16 2 7-1 13-9 16Z"/>`+face(24,46,57,4),
+crab:`<path class="cr-none cr-leg" d="M46 84 30 94M52 92l-10 13M114 84l16 10M108 92l10 13"/><path class="cr-none cr-leg" d="M46 70C32 68 26 60 26 50M114 70c14-2 20-10 20-20"/><path class="cr-orange" d="M26 53C10 50 7 30 20 20c1 7 3 10 7 12 2-5 6-9 12-10 7 14 0 29-13 31ZM134 53c16-3 19-23 6-33-1 7-3 10-7 12-2-5-6-9-12-10-7 14 0 29 13 31Z"/><path class="cr-none cr-leg" d="M67 50V34M93 50V34"/><path class="cr-orange" d="M38 74c0-18 18-28 42-28s42 10 42 28c0 17-17 28-42 28S38 91 38 74Z"/><circle class="cr-white" cx="67" cy="31" r="9"/><circle class="cr-white" cx="93" cy="31" r="9"/><g class="cr-plain"><circle class="cr-line-fill" cx="66" cy="32" r="5"/><circle class="cr-white" cx="67.5" cy="30" r="1.8"/><circle class="cr-line-fill" cx="92" cy="32" r="5"/><circle class="cr-white" cx="93.5" cy="30" r="1.8"/><ellipse class="cr-blush" cx="53" cy="69" rx="6" ry="3.5"/><ellipse class="cr-blush" cx="107" cy="69" rx="6" ry="3.5"/></g><path class="cr-none" d="M74 64q6 7 12 0"/>`,
+octopus:`<path class="cr-pink" d="M48 74c-4 16-14 18-24 14-9-3-15 6-8 12 12 9 32 6 42-8-1 12-8 13-7 19 2 7 15 5 20-12 4 14 14 15 18 0 5 17 18 19 20 12 1-6-6-7-7-19 10 14 30 17 42 8 7-6 1-15-8-12-10 4-20 2-24-14Z"/><path class="cr-pink" d="M40 56c0-25 17-42 40-42s40 17 40 42c0 22-14 36-40 36S40 78 40 56Z"/><path class="cr-plain cr-pink-pale" d="M56 34c4-7 10-11 17-12 2 4-9 8-13 15-2 3-6 1-4-3Z"/>`+face(65,95,58),
+puffer:`<path class="cr-yellow-deep" d="M122 62c10-12 20-15 30-12-5 8-5 18 0 27-11 2-21-2-30-15Z"/><path class="cr-yellow-deep" d="m46 31-5-13 15 5ZM72 18l5-13 8 12ZM100 25l13-9-1 16ZM32 92l-13 8 5-16ZM56 108l-4 13 15-7ZM106 104l12 8-2-16ZM24 48l-14-2 9 13Z"/><path class="cr-yellow" d="M22 64c0-28 22-48 51-48s52 20 52 48-23 49-52 49-51-21-51-49Z"/><path class="cr-plain cr-cream" d="M27 78c22 9 70 9 92 0-7 20-25 33-46 33S34 98 27 78Z"/><path class="cr-yellow-deep" d="M108 62c-1 10-8 15-17 13 0-9 7-15 17-13Z"/>`+face(46,74,56,4)};
+// Phao bơi: nửa sau vẽ trước con vật, nửa trước vẽ sau, nên con vật như ngồi lọt trong phao.
+const ring=(c1,c2,cy=104)=>{const a=`M14 ${cy}A70 20 0 0 1 154 ${cy}`,b=`M14 ${cy}A70 20 0 0 0 154 ${cy}`;
+  const part=d=>`<path d="${d}" fill="none" stroke="#042c53" stroke-width="27"/><path d="${d}" fill="none" stroke="${c1}" stroke-width="21"/><path d="${d}" fill="none" stroke="${c2}" stroke-width="21" stroke-dasharray="20 22"/>`;
+  return {back:part(a),front:part(b)+`<path d="M30 ${cy+8}q20 9 44 10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>`}};
+const floatie=(n,cls,c1,c2,water)=>{const r=ring(c1,c2);
+  const rip=water?`<ellipse class="ripple" cx="84" cy="116" rx="86" ry="14" fill="none" stroke="#fff" stroke-width="3"/>`:`<ellipse cx="84" cy="128" rx="80" ry="10" fill="#042c53" opacity=".15"/>`;
+  return `<div class="float ${cls}"><svg viewBox="0 0 168 136">${rip}${r.back}<g class="creature crab-body" transform="translate(0 -6)">${art[n]}</g>${r.front}</svg></div>`};
+document.getElementById('logo').innerHTML=art.whale;
+let sea='';
+for(let i=0;i<16;i++)sea+=`<span class="sparkle" style="left:${Math.random()*95}%;top:${8+Math.random()*80}%;width:${14+Math.random()*30}px;animation-delay:${-Math.random()*3}s"></span>`;
+sea+=`<svg class="swell" style="top:30%" viewBox="0 0 2400 14" preserveAspectRatio="none"><path d="M0 7Q50 0 100 7T200 7T300 7T400 7T500 7T600 7T700 7T800 7T900 7T1000 7T1100 7T1200 7T1300 7T1400 7T1500 7T1600 7T1700 7T1800 7T1900 7T2000 7T2100 7T2200 7T2300 7T2400 7" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/></svg>`;
+sea+=`<svg class="swell" style="top:62%;animation-duration:9s" viewBox="0 0 2400 14" preserveAspectRatio="none"><path d="M0 7Q60 0 120 7T240 7T360 7T480 7T600 7T720 7T840 7T960 7T1080 7T1200 7T1320 7T1440 7T1560 7T1680 7T1800 7T1920 7T2040 7T2160 7T2280 7T2400 7" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2"/></svg>`;
+document.getElementById('sea').innerHTML=sea;
+let d='';
+d+=floatie('turtle','f-turtle','#F08A64','#fff',true);
+d+=floatie('puffer','f-puffer','#7FD6B8','#fff',true);
+d+=`<div class="float f-whale"><svg class="creature" viewBox="0 0 168 124">${art.whale}</svg></div>`;
+d+=floatie('crab','f-crab','#6DB1F2','#FFF4DD',false);
+d+=`<svg class="towel" viewBox="0 0 170 40"><path d="M10 8h150l-8 28H18Z" fill="#F29CB0" stroke="#042c53" stroke-width="3" stroke-linejoin="round"/><path d="M40 8l-6 28M70 8l-3 28M100 8v28M130 8l3 28" stroke="#fff" stroke-width="6"/></svg>`;
+d+=`<svg class="umbrella" viewBox="0 0 200 200"><path d="M104 60 92 196" stroke="#042c53" stroke-width="6" stroke-linecap="round"/><path d="M8 78C20 30 70 6 120 14s80 44 76 84C170 80 150 80 130 90 112 72 92 70 72 78 56 64 32 64 8 78Z" fill="#FAC775" stroke="#042c53" stroke-width="4" stroke-linejoin="round"/><path d="M72 78C76 50 92 26 120 14M130 90c6-30 4-56-10-76" fill="none" stroke="#042c53" stroke-width="3"/><path d="M72 78C56 64 32 64 8 78 20 30 70 6 120 14 92 26 76 50 72 78Z" fill="#F08A64" stroke="#042c53" stroke-width="4" stroke-linejoin="round"/></svg>`;
+d+=`<div class="float f-octo"><svg class="creature" viewBox="0 0 168 124">${art.octopus}<path d="M118 70l14-34" stroke="#042c53" stroke-width="3"/><path d="M122 70h22l-4 30h-14Z" fill="#fff4dd" stroke="#042c53" stroke-width="3" stroke-linejoin="round"/><circle cx="140" cy="68" r="8" fill="#7FD6B8" stroke="#042c53" stroke-width="3"/></svg></div>`;
+d+=`<svg class="ball" viewBox="0 0 46 46"><circle cx="23" cy="23" r="20" fill="#fff" stroke="#042c53" stroke-width="3"/><path d="M23 3a20 20 0 0 1 0 40c-8-10-8-30 0-40Z" fill="#F08A64"/><path d="M3 23h40" stroke="#6DB1F2" stroke-width="6"/><circle cx="23" cy="23" r="20" fill="none" stroke="#042c53" stroke-width="3"/></svg>`;
+const shell=(l,b,c)=>`<svg class="shell" style="left:${l};bottom:${b};width:26px" viewBox="0 0 26 22"><path d="M13 2 2 18h22Z" fill="${c}" stroke="#042c53" stroke-width="2" stroke-linejoin="round"/><path d="M13 2v16M13 2 7 18M13 2l6 16" stroke="#042c53" stroke-width="1.5"/></svg>`;
+d+=shell('22%','14vh','#FBD3DC')+shell('48%','3vh','#FFF4DD')+shell('64%','11vh','#FBD3DC');
+d+=`<svg class="shell" style="left:58%;bottom:18vh;width:34px" viewBox="0 0 34 34"><path d="M17 2l4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1Z" fill="#F08A64" stroke="#042c53" stroke-width="2" stroke-linejoin="round"/></svg>`;
+document.getElementById('decor').innerHTML=d;
+
+// Chuyển giữa đăng nhập / đăng ký / quên mật khẩu (demo, không gửi đi đâu)
+const show=v=>{document.querySelectorAll('[data-form]').forEach(f=>f.hidden=f.dataset.form!==v);
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.view===(v==='forgot'?'sign-in':v)));};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling;i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'Hiện':'Ẩn'});
+document.querySelectorAll('form').forEach(f=>f.onsubmit=e=>{e.preventDefault();const m=f.querySelector('.msg');
+  const empty=[...f.querySelectorAll('input[required]')].some(i=>!i.value.trim());
+  m.className='msg show'+(empty?'':' ok');m.textContent=empty?'Bạn điền đủ các ô nhé.':'Đây là bản demo, chưa gửi đi đâu cả.'});
+</script>
+</body>
+</html>
