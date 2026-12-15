@@ -178,8 +178,10 @@
   .bs-skin.bs-on-phone.bs-from-right { right: var(--phone-x) !important; }
   .bs-palm { height: 60vh; left: -14vw; }
   .bs-palm-shadow { width: 220px; }
-  .bs-umbrella { width: 140px; right: 34%; bottom: 7vh; }
-  .bs-umbrella-shadow { right: 28%; width: 180px; }
+  /* The umbrella stands up the beach on the right and the starfish in the middle, clear of the shells and the animals. */
+  .bs-umbrella { width: 140px; right: 6%; bottom: 34vh; }
+  .bs-umbrella-shadow { right: 1%; bottom: 31vh; width: 180px; height: 40px; }
+  .bs-starfish { left: 42%; bottom: 24vh; width: 42px; }
   .bs-ship { width: 84px; top: calc(var(--horizon) - 26px); }
   .bs-sun, .beach-dusk .bs-sun, .bs-sun.bs-moon { width: 150px; height: 150px; margin: -75px -75px 0 0; right: 20%; top: 9vh; }
   .beach-dusk .bs-sun { top: calc(var(--horizon) - 20px); }
