@@ -62,7 +62,7 @@ export function LoginPage() {
       const target = event.target
       if (!(target instanceof Element) || card.current?.contains(target) || top.current?.contains(target)) return
       // The animals answer clicks with hearts; that is not a click "on the beach".
-      if (target.closest('.critter')) return
+      if (target.closest('.bs-critter')) return
       // Keeps the mouse from moving the focus away from the button that close() focuses.
       event.preventDefault()
       close()

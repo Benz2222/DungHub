@@ -1,4 +1,4 @@
-/** The three looks of the sky. Their colours live in tokens.css under [data-sky]. */
+/** The three looks of the sky. Their colours live in tokens.css under body.beach-dusk and body.beach-night. */
 export type SkyTime = 'day' | 'dusk' | 'night'
 
 /** 5:00 to 16:59 is day, 17:00 to 18:59 is sunset, the rest is night. */

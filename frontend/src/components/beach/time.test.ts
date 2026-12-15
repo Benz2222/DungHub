@@ -1,7 +1,6 @@
 import { expect, test } from 'vitest'
 import { skyFor } from '../theme'
 import { previewHour, shipLap, shipProgress, skyAt } from './time'
-import { placeSkins } from './skins'
 
 test('the sky follows the hour: day from 5, sunset from 17, night from 19', () => {
   expect([4, 5, 12, 16, 17, 18, 19, 23, 0].map(skyAt)).toEqual(['night', 'day', 'day', 'day', 'dusk', 'dusk', 'night', 'night', 'night'])
@@ -28,18 +27,4 @@ test('the ship position comes from the clock: one lap every 180 seconds', () => 
   const now = Date.UTC(2026, 11, 15, 7, 10, 45)
   expect(shipProgress(now)).toBe(shipProgress(now))
   expect(shipProgress(now + 45_000) - shipProgress(now)).toBeCloseTo(0.25)
-})
-
-test('a picture in the folder shows up even without a line in skins.json', () => {
-  const skins = placeSkins({
-    skins: [{ file: 'a.png', name: 'A', where: 'water', side: 'right', x: 4, y: 6, width: 150, surf: true }, { file: 'missing.png' }, 'junk'],
-    files: ['a.png', 'new-friend.png'],
-  })
-  expect(skins.map((s) => s.file)).toEqual(['a.png', 'new-friend.png'])
-  expect(skins[0]).toMatchObject({ where: 'water', side: 'right', surf: true, width: 150 })
-  expect(skins[1]).toMatchObject({ name: 'New friend', where: 'water', width: 140, phone: false })
-})
-
-test('a broken skins.json still shows every picture', () => {
-  expect(placeSkins({ skins: { not: 'a list' }, files: ['x.png', 'y.png'] }).map((s) => s.where)).toEqual(['water', 'sand'])
 })

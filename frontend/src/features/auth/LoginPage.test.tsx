@@ -131,12 +131,34 @@ test('the sea button goes from the hour to day, to night, and back, and remember
   expect(screen.getByRole('button', { name: /^Biển theo giờ\./ })).toBeTruthy()
 })
 
-test('"?gio=18" shows the sunset sky', async () => {
-  window.history.replaceState(null, '', '/?gio=18')
+test.each([
+  ['10', 'day', 'light'],
+  ['18', 'dusk', 'light'],
+  ['21', 'night', 'dark'],
+])('"?gio=%s" paints the beach for that hour', async (hour, sky, theme) => {
+  window.history.replaceState(null, '', `/?gio=${hour}`)
   openBeach()
   await topButton('Đăng nhập')
-  expect(document.documentElement.dataset.sky).toBe('dusk')
-  expect(document.documentElement.dataset.theme).toBe('light')
+  expect(document.documentElement.dataset.sky).toBe(sky)
+  expect(document.documentElement.dataset.theme).toBe(theme)
+  expect(document.body.classList.contains(`beach-${sky}`)).toBe(true)
+  // Only one time of day at once.
+  expect(['day', 'dusk', 'night'].filter((t) => document.body.classList.contains(`beach-${t}`))).toEqual([sky])
+  // Stars, fireflies and the moon only at night.
+  const night = sky === 'night'
+  expect(document.querySelectorAll('.bs-star').length > 0).toBe(night)
+  expect(document.querySelectorAll('.bs-firefly').length > 0).toBe(night)
+  expect(document.querySelector('.bs-moon') !== null).toBe(night)
+})
+
+test('the sea button repaints the beach at once', async () => {
+  window.history.replaceState(null, '', '/?gio=18')
+  const user = openBeach()
+  await user.click(await screen.findByRole('button', { name: /^Biển theo giờ\./ }))
+  expect(document.body.classList.contains('beach-day')).toBe(true)
+  expect(document.body.classList.contains('beach-dusk')).toBe(false)
+  await user.click(screen.getByRole('button', { name: /^Biển ban ngày\./ }))
+  expect(document.body.classList.contains('beach-night')).toBe(true)
 })
 
 test('a wrong password shows the error and the animals shake their heads', async () => {
@@ -146,26 +168,40 @@ test('a wrong password shows the error and the animals shake their heads', async
   await user.type(screen.getByLabelText('Mật khẩu'), 'sai-mat-khau-1')
   await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Đăng nhập' }))
   expect(await screen.findByText('Email hoặc mật khẩu chưa đúng.')).toBeTruthy()
-  await waitFor(() => expect(document.querySelector('.beach-scene.mood-shake')).not.toBeNull())
+  await waitFor(() => expect(document.querySelector('.bs-scene.bs-mood-shake')).not.toBeNull())
 })
 
-test('without skins.json the drawn animals are on the beach', async () => {
+test('without skins.json: the painted beach only, no pictures, and a plain beach ball', async () => {
   openBeach()
   await topButton('Đăng nhập')
-  const scene = document.querySelector('.beach-scene') as HTMLElement
+  const scene = document.querySelector('.bs-scene') as HTMLElement
   expect(scene.getAttribute('aria-hidden')).toBe('true')
-  for (const animal of ['f-turtle', 'f-puffer', 'f-whale', 'f-crab', 'f-octo']) expect(scene.querySelector(`.${animal}`)).not.toBeNull()
+  for (const piece of ['bs-sky', 'bs-sun', 'bs-island', 'bs-sea', 'bs-wash', 'bs-sand', 'bs-palm', 'bs-umbrella', 'bs-ship', 'bs-beachball']) expect(scene.querySelector(`.${piece}`)).not.toBeNull()
+  expect(scene.querySelectorAll('.bs-sailboat')).toHaveLength(2)
+  expect(scene.querySelectorAll('.bs-cloud').length).toBeGreaterThanOrEqual(3)
   await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledWith('/__skins/list', expect.anything()))
-  expect(scene.querySelector('.skin')).toBeNull()
-  expect(scene.classList.contains('skinned')).toBe(false)
+  expect(scene.querySelector('.bs-skin, .bs-skin-ball, img')).toBeNull()
+  expect(scene.classList.contains('bs-skinned')).toBe(false)
   // Decoration never takes the keyboard.
   expect(scene.querySelectorAll('button, a, input, [tabindex]')).toHaveLength(0)
 })
 
-test('with a skin list, the pictures replace the drawn animals', async () => {
-  openBeach({ skins: [{ file: 'one.png', where: 'water', side: 'left', x: 3, y: 4, width: 200 }], files: ['one.png', 'two.png'] })
+test('with a skin list, the pictures go on the beach and a ball picture replaces the beach ball', async () => {
+  openBeach({
+    skins: [
+      { file: 'one.png', where: 'water', side: 'left', x: 9, y: 5, min: 150, vw: 15, width: 230 },
+      { file: 'ball.svg', where: 'ball' },
+    ],
+    files: ['one.png', 'two.png', 'ball.svg'],
+  })
   await topButton('Đăng nhập')
-  await waitFor(() => expect(document.querySelectorAll('.beach-scene .skin img')).toHaveLength(2))
-  expect(document.querySelector('.beach-scene')?.classList.contains('skinned')).toBe(true)
-  expect(document.querySelector<HTMLImageElement>('.skin img')?.getAttribute('src')).toBe('/__skins/one.png')
+  await waitFor(() => expect(document.querySelectorAll('.bs-scene .bs-skin img')).toHaveLength(2))
+  const scene = document.querySelector('.bs-scene') as HTMLElement
+  expect(scene.classList.contains('bs-skinned')).toBe(true)
+  const first = scene.querySelector<HTMLElement>('.bs-skin')
+  expect(first?.querySelector('img')?.getAttribute('src')).toBe('/__skins/one.png')
+  expect(first?.style.width).toBe('clamp(150px, 15vw, 230px)')
+  expect(first?.classList.contains('bs-on-water')).toBe(true)
+  expect(scene.querySelector('.bs-skin-ball img')?.getAttribute('src')).toBe('/__skins/ball.svg')
+  expect(scene.querySelector('.bs-beachball')).toBeNull()
 })

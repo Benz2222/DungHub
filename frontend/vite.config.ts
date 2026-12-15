@@ -15,8 +15,8 @@ const api = 'http://localhost:5080'
 function localSkins(): Plugin {
   const folder = fileURLToPath(new URL('../private/pokemon/', import.meta.url))
   const manifest = join(folder, 'skins.json')
-  const picture = /^[\w-]+\.(png|webp|gif|jpe?g)$/i
-  const types: Record<string, string> = { png: 'image/png', webp: 'image/webp', gif: 'image/gif', jpg: 'image/jpeg', jpeg: 'image/jpeg' }
+  const picture = /^[\w-]+\.(png|webp|gif|jpe?g|svg)$/i
+  const types: Record<string, string> = { png: 'image/png', webp: 'image/webp', gif: 'image/gif', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml' }
   return {
     name: 'local-skins',
     apply: 'serve',

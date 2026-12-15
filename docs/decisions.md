@@ -115,3 +115,11 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
     - Code vẽ skin chỉ được nạp sau `import.meta.env.DEV`, nên `vite build` bỏ hẳn nó. Đã kiểm tra: `dist` không có ảnh, không có chữ "pokemon"; image Docker cũng không có.
     - Không có `skins.json` thì hiện con vật tự vẽ. Có thì ảnh thay rùa, cá nóc, cua, bạch tuộc; cá voi và sao biển vẫn giữ.
 53. Để `vite.config.ts` dùng được `node:fs`, thêm `@types/node` (chỉ cho dev) và tách tsconfig theo mẫu của Vite: `tsconfig.app.json` cho code app (không có kiểu Node), `tsconfig.node.json` cho `vite.config.ts`. Lệnh build đổi thành `tsc -b && vite build`.
+
+## Trang đăng nhập bản 2, kiểu tranh (15/12/2026, Dũng duyệt)
+
+54. Cảnh biển làm lại theo `private/00-dang-nhap-pokemon-v2.html` cho hợp với ảnh Pokemon: kiểu tranh mềm, không viền. Bỏ hết con vật tự vẽ (rùa, cá nóc, cá voi, cua, bạch tuộc, sao biển vẫy tay), lâu đài cát, khăn, diều, dấu chân. Bản build chỉ còn cảnh, không có con vật nào.
+    - Buổi trong ngày gắn lên `<body>` (`beach-day`, `beach-dusk`, `beach-night`) theo yêu cầu; màu nằm trong nhóm `--beach-*` của `tokens.css`. Nhóm `--scene-*` và `[data-sky]` cũ đã xóa. `data-sky` trên `<html>` vẫn được đặt (theme.js và test dùng).
+    - Vị trí mây, sao, đốm sáng, đom đóm lấy từ một dãy số cố định (`spread.ts`) thay vì `Math.random`, nên lần nào vẽ cũng giống nhau, dễ test và chụp màn hình.
+    - Quả Poké Ball cũng là đồ có bản quyền nên nằm trong `private/pokemon/pokeball.svg` (`"where": "ball"` trong `skins.json`), không có trong code. Bản build dùng bóng biển nhiều màu.
+    - Thanh âm lượng nhạc ở thanh trên bị kéo cao theo kiểu ô nhập chung; đã đặt riêng cao 24px và giữ viền focus.

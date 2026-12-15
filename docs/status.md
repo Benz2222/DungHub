@@ -23,7 +23,7 @@ Ghi ngày 15/12/2026. Muốn làm tiếp thì nói số mục, ví dụ "làm m�
 
 **Chưa đưa lên web** (đã thử trên máy ngày 15/12/2026): giao diện biển, sửa ghi nhanh (A3), xác minh email (B3), quên mật khẩu (B1).
 
-**Chưa commit** (15/12/2026): trang đăng nhập sống động theo `wireframes/00-dang-nhap-song-dong.html` (trời theo giờ, tàu theo đồng hồ, con vật có phản ứng, nút biển 3 trạng thái). Skin ảnh Pokemon chỉ chạy trên máy khi `npm run dev`, không lên GitHub hay web. 9 trang còn lại vẫn chưa có bản vẽ riêng.
+**Chưa commit** (15/12/2026): trang đăng nhập bản 2, kiểu tranh anime (3 buổi ngày, chiều tà, đêm; tàu theo đồng hồ). Pokemon và Poké Ball chỉ chạy trên máy khi `npm run dev`, không lên GitHub hay web. 9 trang còn lại vẫn chưa có bản vẽ riêng.
 
 ## A. Đang lỗi hoặc chưa ổn
 

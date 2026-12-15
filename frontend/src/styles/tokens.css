@@ -86,34 +86,98 @@
   --cr-yellow-deep: #e9a13f;
   --cr-cream: #fff4dd;
 
-  /* The sign-in beach. Day here; sunset and night under [data-sky] below. */
-  --scene-sky-top: #bfe0fa;
-  --scene-sky-low: #f1f9ff;
-  --scene-sun: #ffe6a3;
-  --scene-sea-far: #185fa5;
-  --scene-sea: #2a78c2;
-  --scene-sea-near: #4fa3e3;
-  --scene-sand: #f6e3b4;
-  --scene-sand-deep: #ebcf92;
-  --scene-sand-wet: #dcc08a;
-  --scene-wash-far: #7ec0ee;
-  --scene-wash-near: #4fa3e3;
-  --scene-foam: #ffffff;
-  --scene-cloud: #ffffff;
-  --scene-gull: #042c53;
-  --scene-glint: rgb(255 255 255 / 70%);
-  --moon: #fff6d8;
-  --moon-glow: rgb(255 246 216 / 18%);
-  --star: #ffffff;
-  --lamp: #ffe08a;
-  --palm-leaf: #3fb98d;
-  --palm-leaf-dark: #2fa37c;
-  --palm-trunk: #c98a4b;
-  --coconut: #8a5a2b;
-  --castle-door: #c9a066;
-  --footprint: rgb(160 120 60 / 25%);
-  --critter-shade: rgb(4 44 83 / 18%);
-  --critter-edge: rgb(4 44 83 / 25%);
+  /*
+   * The sign-in beach, painted soft like an anime background (docs/ui-design.md, "Trang đăng nhập").
+   * Day here; sunset and night under body.beach-dusk and body.beach-night below.
+   */
+  --beach-sky: linear-gradient(#1e7fd6 0%, #3e9fe6 30%, #7fc6f2 65%, #cbebfb 92%, #eaf7ff 100%);
+  --beach-sun: radial-gradient(circle, #ffffff 0 9%, rgb(255 252 226 / 95%) 13%, rgb(255 244 196 / 50%) 24%, rgb(255 255 255 / 12%) 45%, transparent 68%);
+  --beach-flare: radial-gradient(circle, rgb(255 255 255 / 45%), rgb(255 255 255 / 0%) 70%);
+  --beach-cloud: radial-gradient(circle at 50% 35%, #ffffff 55%, #e3f1fb 80%, #c9e2f4);
+  --beach-haze: linear-gradient(transparent, rgb(240 250 255 / 75%));
+  --beach-island-top: #5fa7a0;
+  --beach-island-low: #8cc3c4;
+  --beach-island-ridge: #4f8f88;
+  --beach-gull: #ffffff;
+  --beach-gull-tip: #5f6f80;
+  --beach-sea: linear-gradient(#0b63b4 0%, #1283cf 18%, #1aa2dc 42%, #2ec3dd 70%, #55dcd8 100%);
+  --beach-shine: radial-gradient(ellipse 22vw 26vh at 86% 0%, rgb(255 255 255 / 45%), transparent 70%);
+  --beach-glint: #ffffff;
+  --beach-glint-glow: #ffffff;
+  --beach-swell-1: rgb(255 255 255 / 25%);
+  --beach-swell-2: rgb(255 255 255 / 30%);
+  --beach-swell-3: rgb(255 255 255 / 38%);
+  --beach-caustic: #ffffff;
+  --beach-sand: linear-gradient(#e9c98c 0%, #f4dca6 14%, #f7e3b2 45%, #f0d398 100%);
+  --beach-grain: #8c6b38;
+  --beach-wet: linear-gradient(rgb(160 130 80 / 55%), rgb(190 160 105 / 15%));
+  --beach-wash-far: #7ee0dc;
+  --beach-wash: #4fd0d6;
+  --beach-wash-deep: #2fb8d8;
+  --beach-foam: #ffffff;
+  --beach-shade: rgb(110 80 30 / 28%);
+  --beach-prop-shade: rgb(80 60 20 / 25%);
+  --beach-tint: none;
+  --beach-trunk-1: #8a5a2e;
+  --beach-trunk-2: #c08a52;
+  --beach-trunk-3: #7a4e26;
+  --beach-bark: #6e4520;
+  --beach-leaf-1: #6fd08c;
+  --beach-leaf-2: #2e9e62;
+  --beach-leaf-3: #1c7449;
+  --beach-leaf-4: #57bd79;
+  --beach-leaf-5: #16603c;
+  --beach-leaf-vein: #b8f0c8;
+  --beach-coco-1: #9c6b3c;
+  --beach-coco-2: #4e3016;
+  --beach-umbrella-red-1: #ff8a7a;
+  --beach-umbrella-red-2: #e0503f;
+  --beach-umbrella-white-1: #ffffff;
+  --beach-umbrella-white-2: #e6ecf2;
+  --beach-umbrella-pole: #e8e2d6;
+  --beach-umbrella-pole-edge: #b9ae9c;
+  --beach-umbrella-cap: #f4f0e8;
+  --beach-shell-pink-1: #ffd7de;
+  --beach-shell-pink-2: #f49ab0;
+  --beach-shell-pink-line: #e07c95;
+  --beach-shell-cream-1: #fff6e4;
+  --beach-shell-cream-2: #e8c9a0;
+  --beach-shell-cream-line: #c9a57a;
+  --beach-starfish-1: #ffb27a;
+  --beach-starfish-2: #f07a3e;
+  --beach-starfish-dot: #ffe3c4;
+  --beach-ball-red: #ef5a4c;
+  --beach-ball-yellow: #ffd34d;
+  --beach-ball-blue: #3b8edb;
+  --beach-ball-green: #4cc38a;
+  --beach-ball-white: #ffffff;
+  --beach-ship-white: #ffffff;
+  --beach-ship-deck: #f4f7fa;
+  --beach-ship-window: #4a7fb0;
+  --beach-ship-lamp: #ffe08a;
+  --beach-ship-hull: #1f3e66;
+  --beach-ship-stripe: #c8463a;
+  --beach-ship-funnel: #e8563f;
+  --beach-ship-band: #2b2b2b;
+  --beach-smoke: #ffffff;
+  --beach-sail-mast: #c9d6e0;
+  --beach-sail: #ffffff;
+  --beach-sail-back: #f2f6f9;
+  --beach-sail-hull: #e86a5a;
+  --beach-star: #ffffff;
+  --beach-firefly: #fff3a0;
+  --beach-firefly-glow: rgb(255 236 130 / 70%);
+  --beach-water-shade: rgb(10 70 120 / 35%);
+  --beach-ripple: rgb(255 255 255 / 75%);
+  --beach-land-shade: rgb(100 70 25 / 38%);
+  --beach-moonlight: rgb(180 205 255 / 35%);
+  --beach-pill: rgb(255 255 255 / 80%);
+  --beach-pill-ink: #042c53;
+  --beach-pill-shadow: 0 4px 18px rgb(4 44 83 / 18%);
+  --beach-fx-bolt: #fac775;
+  --beach-fx-heart: #4a9be8;
+  --beach-fx-spark: #ffe08a;
+  --beach-fx-edge: #042c53;
 
   --radius-s: 8px;
   --radius-m: 14px;
@@ -177,33 +241,42 @@
   --blue-mark: #6db1f2;
 }
 
-:root[data-sky='dusk'] {
-  --scene-sky-top: #f7b27a;
-  --scene-sky-low: #fde3c3;
-  --scene-sun: #ff9f6b;
-  --scene-sea-far: #3e4e8c;
-  --scene-sea: #4e6bb0;
-  --scene-sea-near: #6e92d0;
-  --scene-wash-far: #8fa6d8;
-  --scene-wash-near: #6e92d0;
+/* Sunset on the sign-in beach: purple to orange sky, a big sun on the horizon, a golden path on the sea. */
+body.beach-dusk {
+  --beach-sky: linear-gradient(#3b4f9a 0%, #7a5fa8 22%, #d9789a 48%, #f7a26b 72%, #ffd08a 92%, #ffe6b0 100%);
+  --beach-sun: radial-gradient(circle, #fff4d6 0 9%, #ffc46b 14%, rgb(255 140 70 / 55%) 26%, rgb(255 120 80 / 18%) 46%, transparent 68%);
+  --beach-flare: radial-gradient(circle, rgb(255 210 150 / 50%), rgb(255 210 150 / 0%) 70%);
+  --beach-cloud: radial-gradient(circle at 50% 70%, #ffc39a 40%, #f4949a 75%, #b57aae);
+  --beach-haze: linear-gradient(transparent, rgb(255 200 140 / 70%));
+  --beach-island-top: #6b4e7a;
+  --beach-island-low: #a77c95;
+  --beach-island-ridge: #5a3f68;
+  --beach-sea: linear-gradient(#5a4c8e 0%, #6f5e9c 14%, #3e7bb4 40%, #2fa6be 72%, #5ccfc4 100%);
+  --beach-shine: radial-gradient(ellipse 9vw 40vh at 70% 0%, rgb(255 190 110 / 75%), rgb(255 150 90 / 25%) 55%, transparent 75%);
+  --beach-glint: #ffd58a;
+  --beach-glint-glow: #ffb45e;
+  --beach-sand: linear-gradient(#d9a877 0%, #efc791 18%, #f2cf98 50%, #e6b886 100%);
+  --beach-tint: linear-gradient(transparent 30%, rgb(255 150 80 / 16%) 60%, rgb(140 70 110 / 18%));
 }
 
-:root[data-sky='night'] {
-  --scene-sky-top: #0b1e3a;
-  --scene-sky-low: #25406b;
-  --scene-sea-far: #06152b;
-  --scene-sea: #0c2b52;
-  --scene-sea-near: #1d4a7e;
-  --scene-sand: #c9b48a;
-  --scene-sand-deep: #b39d72;
-  --scene-sand-wet: #9c875f;
-  --scene-wash-far: #24507f;
-  --scene-wash-near: #1d4a7e;
-  --scene-foam: #9fc6ea;
-  --scene-cloud: #5a6e91;
-  --scene-gull: #f1f9ff;
-  --scene-glint: rgb(181 212 244 / 35%);
-  --footprint: rgb(90 70 40 / 30%);
+/* Night on the sign-in beach: stars, a full moon and a silver path. The animals stay easy to see. */
+body.beach-night {
+  --beach-sky: linear-gradient(#050b24 0%, #0d1b45 35%, #1b3268 70%, #33508a 100%);
+  --beach-sun: radial-gradient(circle, #fffdf2 0 13%, #f3efd8 15%, rgb(220 230 255 / 35%) 22%, rgb(160 190 255 / 12%) 40%, transparent 66%);
+  --beach-cloud: radial-gradient(circle at 50% 30%, #8a9cc8 40%, #4a5c8e 80%, #2c3a66);
+  --beach-haze: linear-gradient(transparent, rgb(80 110 170 / 45%));
+  --beach-island-top: #1a2c52;
+  --beach-island-low: #2a4068;
+  --beach-island-ridge: #13223f;
+  --beach-sea: linear-gradient(#071a3e 0%, #0b2a5a 30%, #0f3e73 62%, #17588a 100%);
+  --beach-shine: radial-gradient(ellipse 6vw 45vh at 82% 0%, rgb(220 235 255 / 50%), rgb(180 205 255 / 15%) 55%, transparent 75%);
+  --beach-glint: #eaf2ff;
+  --beach-glint-glow: #bfd4ff;
+  --beach-sand: linear-gradient(#5e6a86 0%, #7d839a 20%, #8a8a9a 60%, #77788c 100%);
+  --beach-wet: linear-gradient(rgb(40 50 80 / 50%), transparent);
+  --beach-prop-shade: rgb(0 0 0 / 30%);
+  --beach-tint: linear-gradient(transparent 40%, rgb(10 20 60 / 15%));
+  --beach-pill-shadow: 0 4px 18px rgb(0 0 0 / 40%);
 }
 
 /* A component sets data-tone and reads these three, so one rule covers all six colours. */
