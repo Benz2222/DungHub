@@ -23,6 +23,9 @@ builder.Services.AddScoped<ICurrentUser>(provider => provider.GetRequiredService
 builder.Services.AddData(configuration);
 builder.Services.AddBusiness();
 builder.Services.AddScoped<AccountService>();
+builder.Services.AddScoped<EmailCodeService>();
+builder.Services.AddSingleton<MailQueue>();
+builder.Services.AddHostedService(provider => provider.GetRequiredService<MailQueue>());
 
 // Sign-in: one cookie, kept valid across restarts by storing the keys in PostgreSQL.
 builder.Services.AddDataProtection().SetApplicationName("DungHub").PersistKeysToDbContext<AppDbContext>();
@@ -34,9 +37,14 @@ builder.Services.AddIdentityCore<AppUser>(options =>
         options.Password.RequireUppercase = false;
         options.Lockout.MaxFailedAccessAttempts = 5;
         options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+
+        // Short codes to type in, instead of links that need to know the public address of the site.
+        options.Tokens.EmailConfirmationTokenProvider = TokenOptions.DefaultEmailProvider;
+        options.Tokens.PasswordResetTokenProvider = TokenOptions.DefaultEmailProvider;
     })
     .AddEntityFrameworkStores<AppDbContext>()
-    .AddSignInManager();
+    .AddSignInManager()
+    .AddTokenProvider<EmailTokenProvider<AppUser>>(TokenOptions.DefaultEmailProvider);
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.Cookie.Name = "dunghub.auth";
@@ -78,6 +86,9 @@ builder.Services.AddRateLimiter(options =>
     options.AddPolicy(AuthController.SignUpLimit, context => RateLimitPartition.GetFixedWindowLimiter(
         context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 20, Window = TimeSpan.FromMinutes(10) }));
+    options.AddPolicy(AuthController.EmailLimit, context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(10) }));
 });
 
 builder.Services

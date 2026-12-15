@@ -75,7 +75,7 @@ public sealed class AppFixture : WebApplicationFactory<Program>, IAsyncLifetime
         var user = new AppUser { Id = Guid.CreateVersion7(), UserName = email, Email = email, DisplayName = "Test", GitHubUsername = "test-user" };
         var result = await scope.ServiceProvider.GetRequiredService<UserManager<AppUser>>().CreateAsync(user, OwnerPassword);
         Assert.True(result.Succeeded);
-        return new TestUser(this, new AppUserInfo(user.Id, email, "Test"));
+        return new TestUser(this, new AppUserInfo(user.Id, email, "Test", EmailConfirmed: true));
     }
 }
 
@@ -124,12 +124,13 @@ public sealed class FakeAi : IAiService
 
 public sealed class FakeEmail : IEmailSender
 {
-    public bool IsConfigured => true;
+    public bool IsConfigured { get; set; } = true;
     public bool Fails { get; set; }
     public List<(string To, string Subject, string Body)> Sent { get; } = [];
 
     public void Reset()
     {
+        IsConfigured = true;
         Fails = false;
         Sent.Clear();
     }

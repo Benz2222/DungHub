@@ -1,4 +1,5 @@
 import type { RoadmapPhase } from '../../api/types'
+import { Creature } from '../../components/Creatures'
 import { daysBetween, shortDate } from '../../lib/format'
 
 /** Where today falls in the whole roadmap. Each block is one phase, as wide as it is long, filled by its progress. */
@@ -15,21 +16,23 @@ export function WeekRuler({ phases, today }: { phases: RoadmapPhase[]; today: st
   const marker = elapsed < 0 ? `Bắt đầu ${shortDate(first.startDate)}` : elapsed >= total ? 'Đã hết lộ trình' : `Hôm nay, tuần ${week}`
 
   return (
-    <div className="ruler">
+    <section className="card ruler" aria-label="Vị trí trong lộ trình">
+      <div className="ruler-track">
+        <div className={position > 60 ? 'ruler-today late' : 'ruler-today'} style={{ left: `${position}%` }}><Creature name="turtle" /><b>{marker}</b></div>
+      </div>
       <ol aria-label="Các giai đoạn của lộ trình">
-        {blocks.map((p) => (
-          <li
-            key={p.id}
-            style={{ flex: `${daysBetween(p.startDate, p.endDate) + 1} 1 0` }}
-            aria-current={p.isCurrent ? 'step' : undefined}
-            title={`${p.title}: ${p.completedCount}/${p.totalCount} việc`}
-          >
-            <i style={{ width: `${p.percent}%` }} />
-            <span>{p.title.replace(/^Tuần /, 'T').replace(/^(T[\d–]+): (.)/, (_, weeks: string, letter: string) => `${weeks} ${letter}`)}<span className="sr-only">, xong {p.completedCount} trên {p.totalCount} việc</span></span>
-          </li>
-        ))}
+        {blocks.map((p) => {
+          const [weeks, topic] = p.title.split(/: (.*)/)
+          return (
+            <li key={p.id} data-tone="purple" style={{ flex: `${daysBetween(p.startDate, p.endDate) + 1} 1 0` }} aria-current={p.isCurrent ? 'step' : undefined}>
+              <span className="bar" aria-hidden><i style={{ width: `${p.percent}%` }} /></span>
+              <span className="ruler-weeks num">{weeks?.replace(/^Tuần /, 'T')}</span>
+              {topic && <span className="ruler-topic">{topic}</span>}
+              <span className="sr-only">, xong {p.completedCount} trên {p.totalCount} việc</span>
+            </li>
+          )
+        })}
       </ol>
-      <div className={position > 75 ? 'ruler-today late' : 'ruler-today'} style={{ left: `${position}%` }}><b>{marker}</b></div>
-    </div>
+    </section>
   )
 }

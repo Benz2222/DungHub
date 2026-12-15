@@ -1,6 +1,15 @@
 # Thiết kế giao diện DungHub
 
-Bản vẽ: mở [ui-mockup.html](ui-mockup.html) bằng trình duyệt. Đây là hướng thiết kế, không phải code để chép vào React.
+Chủ đề từ 15/12/2026: **biển**. [ui-mockup.html](ui-mockup.html) là bản vẽ đầu tiên, chỉ còn đúng về nội dung từng trang.
+
+## Chủ đề biển
+
+- Mỗi trang là một cột nước: trời và sóng ở đầu trang, nước sâu dần, đáy có cát và san hô. Chế độ tối là biển sâu ban đêm.
+- Mỗi trang một con vật, dùng ở đầu trang và lúc trang trống: cá voi (Hôm nay), rùa (Lộ trình), cua (Xin việc), bạch tuộc (Lịch học), cá nóc (Ví).
+- Con vật là hình tự vẽ bằng SVG trong `frontend/src/components/Creatures.tsx`. Không dùng hình, tên hay logo của Pokemon hoặc thương hiệu khác.
+- Ba ô số liệu ở Hôm nay là bể nước, mực nước bằng phần trăm. Thanh 12 tuần có con rùa đứng ở hôm nay.
+- Cảnh biển chỉ để trang trí: nằm sau nội dung, không bắt chuột, trình đọc màn hình bỏ qua, đứng yên khi máy bật giảm chuyển động.
+- Tiêu đề và số lớn dùng font Baloo 2, chữ thường dùng Be Vietnam Pro. Cả hai nằm trong app, không tải từ ngoài.
 
 ## Phải giữ
 
@@ -18,7 +27,8 @@ Font chữ, khoảng cách, bo góc, đổ bóng, hiệu ứng chuyển động,
 
 | Vai trò | Mã |
 |---|---|
-| Nền trang | `#185FA5` |
+| Nền trang | `#185FA5`, nhạt hơn một chút ở mặt nước, đậm hơn ở đáy |
+| Trời đầu trang | `#BFE0FA` tới `#F1F9FF`, chữ `#042C53` |
 | Menu | `#042C53` |
 | Mục menu đang chọn | nền `#378ADD`, chữ `#021A33` |
 | Thẻ nội dung | `#FFFFFF` |
@@ -41,7 +51,7 @@ Khai báo một chỗ dưới dạng biến CSS, không viết mã màu rải r�
 
 | Trang | Nội dung |
 |---|---|
-| Hôm nay | 3 số liệu nhanh, việc nên làm, sắp tới, commit và LeetCode |
+| Hôm nay | 3 số liệu nhanh, việc nên làm, sắp tới, commit và LeetCode, thanh 12 tuần |
 | Lộ trình | Thẻ từng giai đoạn, thanh tiến độ, danh sách tick |
 | Xin việc | Cột theo trạng thái; mở đơn xem chi tiết, lịch sử, kết quả chấm JD |
 | Lịch học | Danh sách theo ngày, nhãn màu theo loại |

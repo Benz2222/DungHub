@@ -29,22 +29,39 @@ public sealed record ChangePasswordRequest(
 
 public sealed record DeleteAccountRequest([Required, StringLength(200)] string Password);
 
+public sealed record ForgotPasswordRequest([Required, EmailAddress, StringLength(256)] string Email);
+
+public sealed record ResetPasswordRequest(
+    [Required, EmailAddress, StringLength(256)] string Email,
+    [Required, StringLength(20)] string Code,
+    [Required, StringLength(200, MinimumLength = 10)] string NewPassword);
+
+public sealed record ConfirmEmailRequest([Required, StringLength(20)] string Code);
+
+/// <param name="CanSendEmail">False when no mail account is configured: passwords cannot be reset then.</param>
+public sealed record AuthOptionsDto(bool CanSendEmail);
+
 public sealed record CsrfTokenDto(string Token);
 
-public sealed record SessionUserDto(string DisplayName, string Email, string? GitHubUsername, AiProvider AiProvider);
+public sealed record SessionUserDto(string DisplayName, string Email, string? GitHubUsername, AiProvider AiProvider, bool NeedsEmailConfirmation);
 
 [ApiController]
 [Route("api/auth")]
 public sealed class AuthController(
-    SignInManager<AppUser> signIn, UserManager<AppUser> users, AccountService accounts, IAntiforgery antiforgery, IAiService ai) : ControllerBase
+    SignInManager<AppUser> signIn, UserManager<AppUser> users, AccountService accounts, EmailCodeService codes, IAntiforgery antiforgery, IAiService ai) : ControllerBase
 {
     public const string SignInLimit = "sign-in";
     public const string SignUpLimit = "sign-up";
+    public const string EmailLimit = "email";
 
     /// <summary>The token is tied to the signed-in user, so the client asks again after signing in or out.</summary>
     [HttpGet("csrf")]
     [AllowAnonymous]
     public CsrfTokenDto Csrf() => new(antiforgery.GetAndStoreTokens(HttpContext).RequestToken!);
+
+    [HttpGet("options")]
+    [AllowAnonymous]
+    public AuthOptionsDto Options() => new(codes.CanSend);
 
     [HttpPost("register")]
     [AllowAnonymous]
@@ -52,6 +69,7 @@ public sealed class AuthController(
     public async Task<ActionResult<SessionUserDto>> Register(RegisterRequest request, CancellationToken ct)
     {
         var user = await accounts.SignUpAsync(request.Email.Trim(), request.DisplayName.Trim(), request.Password, ct);
+        await codes.SendConfirmationAsync(user);
         await signIn.SignInAsync(user, isPersistent: false);
         return ToDto(user);
     }
@@ -78,6 +96,35 @@ public sealed class AuthController(
         return Problem(statusCode: StatusCodes.Status401Unauthorized, title: "Chưa đăng nhập được", detail: "Email hoặc mật khẩu không đúng.");
     }
 
+    /// <summary>Always the same answer, so it cannot be used to find out who has an account.</summary>
+    [HttpPost("password/forgot")]
+    [AllowAnonymous]
+    [EnableRateLimiting(EmailLimit)]
+    public async Task<IActionResult> ForgotPassword(ForgotPasswordRequest request)
+    {
+        if (!codes.CanSend)
+        {
+            return EmailIsOff();
+        }
+
+        await codes.SendPasswordCodeAsync(request.Email.Trim());
+        return NoContent();
+    }
+
+    [HttpPost("password/reset")]
+    [AllowAnonymous]
+    [EnableRateLimiting(SignInLimit)]
+    public async Task<IActionResult> ResetPassword(ResetPasswordRequest request)
+    {
+        if (!codes.CanSend)
+        {
+            return EmailIsOff();
+        }
+
+        await codes.ResetPasswordAsync(request.Email.Trim(), request.Code.Trim(), request.NewPassword);
+        return NoContent();
+    }
+
     [HttpPost("logout")]
     public async Task<IActionResult> Logout()
     {
@@ -98,6 +145,37 @@ public sealed class AuthController(
         }
 
         await accounts.UpdateProfileAsync(user, request.DisplayName.Trim(), request.GitHubUsername.TrimToNull(), ct);
+        return ToDto(user);
+    }
+
+    [HttpPost("me/email/code")]
+    [EnableRateLimiting(EmailLimit)]
+    public async Task<IActionResult> SendEmailCode()
+    {
+        if (await users.GetUserAsync(User) is not { } user)
+        {
+            return Unauthorized();
+        }
+
+        if (!codes.CanSend)
+        {
+            return EmailIsOff();
+        }
+
+        await codes.SendConfirmationAsync(user);
+        return NoContent();
+    }
+
+    [HttpPost("me/email/confirm")]
+    [EnableRateLimiting(SignInLimit)]
+    public async Task<ActionResult<SessionUserDto>> ConfirmEmail(ConfirmEmailRequest request)
+    {
+        if (await users.GetUserAsync(User) is not { } user)
+        {
+            return Unauthorized();
+        }
+
+        await codes.ConfirmAsync(user, request.Code.Trim());
         return ToDto(user);
     }
 
@@ -131,5 +209,9 @@ public sealed class AuthController(
         return NoContent();
     }
 
-    private SessionUserDto ToDto(AppUser user) => new(user.DisplayName, user.Email ?? "", user.GitHubUsername, ai.Provider);
+    private ObjectResult EmailIsOff() =>
+        Problem(statusCode: StatusCodes.Status503ServiceUnavailable, title: "Chưa gửi được email", detail: "Web này chưa bật gửi email, nên chưa dùng được chức năng này.");
+
+    private SessionUserDto ToDto(AppUser user) =>
+        new(user.DisplayName, user.Email ?? "", user.GitHubUsername, ai.Provider, codes.NeedsConfirmation(user));
 }

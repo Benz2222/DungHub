@@ -39,7 +39,7 @@ export function JobsPage() {
               </div>
               {withdrawn.length > 0 && (
                 <div>
-                  <div className="page-head"><button className="btn" aria-expanded={showWithdrawn} onClick={() => setShowWithdrawn(!showWithdrawn)}>{showWithdrawn ? 'Ẩn' : 'Hiện'} đơn đã rút ({withdrawn.length})</button></div>
+                  <div className="on-water"><button className="btn" aria-expanded={showWithdrawn} onClick={() => setShowWithdrawn(!showWithdrawn)}>{showWithdrawn ? 'Ẩn' : 'Hiện'} đơn đã rút ({withdrawn.length})</button></div>
                   {showWithdrawn && <Lane status="Withdrawn" items={withdrawn} />}
                 </div>
               )}

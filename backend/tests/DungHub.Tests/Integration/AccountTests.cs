@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using DungHub.Business.Common;
 using Microsoft.AspNetCore.Mvc.Testing;
 
@@ -155,5 +156,178 @@ public sealed class AccountTests(AppFixture app) : IAsyncDisposable
         await UseFreshCsrfToken(client);
         Assert.Equal(HttpStatusCode.Unauthorized, (await Login(client, email, Password)).StatusCode);
         Assert.Equal(1, (await Get(other, "/api/wallet")).GetProperty("expenses").GetArrayLength());
+    }
+
+    // Codes by email
+
+    private static Task<HttpResponseMessage> Forgot(HttpClient client, string email) =>
+        client.PostAsJsonAsync("/api/auth/password/forgot", new { email }, Ct);
+
+    private static Task<HttpResponseMessage> Reset(HttpClient client, string email, string code, string newPassword = "matkhau-456") =>
+        client.PostAsJsonAsync("/api/auth/password/reset", new { email, code, newPassword }, Ct);
+
+    private static Task<HttpResponseMessage> Confirm(HttpClient client, string code) =>
+        client.PostAsJsonAsync("/api/auth/me/email/confirm", new { code }, Ct);
+
+    private static string Other(string code) => code == "123456" ? "654321" : "123456";
+
+    /// <summary>Account emails go out after the answer, so this waits for the one with the given subject.</summary>
+    private async Task<string> CodeSentTo(string email, string subject)
+    {
+        for (var i = 0; i < 100; i++)
+        {
+            lock (app.Email.Sent)
+            {
+                var mail = app.Email.Sent.LastOrDefault(m => m.To == email && m.Subject.Contains(subject, StringComparison.Ordinal));
+                if (mail.Body is not null)
+                {
+                    return Regex.Match(mail.Body, @"\b\d{6}\b").Value;
+                }
+            }
+
+            await Task.Delay(50, Ct);
+        }
+
+        throw new InvalidOperationException($"No email about {subject}");
+    }
+
+    private async Task<HttpClient> Visitor()
+    {
+        var client = _host.CreateClient();
+        await UseFreshCsrfToken(client);
+        return client;
+    }
+
+    [Fact]
+    public async Task A_new_account_works_before_its_email_is_confirmed_and_is_confirmed_with_the_code()
+    {
+        app.Email.Reset();
+        var (client, email) = await SignedUp();
+        Assert.True((await Get(client, "/api/auth/me")).GetProperty("needsEmailConfirmation").GetBoolean());
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/today", Ct)).StatusCode);
+
+        var code = await CodeSentTo(email, "xác minh");
+        Assert.Contains("Mã không đúng", await Detail(await Confirm(client, Other(code))), StringComparison.Ordinal);
+        (await Confirm(client, code)).EnsureSuccessStatusCode();
+        Assert.False((await Get(client, "/api/auth/me")).GetProperty("needsEmailConfirmation").GetBoolean());
+    }
+
+    [Fact]
+    public async Task A_code_for_confirming_the_email_does_not_reset_the_password()
+    {
+        app.Email.Reset();
+        var (_, email) = await SignedUp();
+        var code = await CodeSentTo(email, "xác minh");
+        Assert.Equal(HttpStatusCode.BadRequest, (await Reset(await Visitor(), email, code)).StatusCode);
+    }
+
+    [Fact]
+    public async Task A_forgotten_password_is_replaced_with_a_code_that_works_once()
+    {
+        app.Email.Reset();
+        var (_, email) = await SignedUp();
+        var client = await Visitor();
+        Assert.Equal(HttpStatusCode.NoContent, (await Forgot(client, email.ToUpperInvariant())).StatusCode);
+        var code = await CodeSentTo(email, "mật khẩu");
+
+        Assert.Contains("chữ số", await Detail(await Reset(client, email, code, "chicochuthuong")), StringComparison.Ordinal);
+        Assert.Equal(HttpStatusCode.NoContent, (await Reset(client, email, code)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await Reset(client, email, code, "matkhau-789")).StatusCode);
+
+        Assert.Equal(HttpStatusCode.Unauthorized, (await Login(client, email, Password)).StatusCode);
+        var login = await Login(client, email, "matkhau-456");
+        Assert.Equal(HttpStatusCode.OK, login.StatusCode);
+
+        // Reading the code in the inbox also proves whose address it is.
+        Assert.False((await login.Content.ReadFromJsonAsync<JsonElement>(Ct)).GetProperty("needsEmailConfirmation").GetBoolean());
+    }
+
+    [Fact]
+    public async Task Forgotten_password_does_not_tell_who_has_an_account()
+    {
+        app.Email.Reset();
+        var (_, known) = await SignedUp();
+        var unknown = NewEmail();
+        var client = await Visitor();
+
+        var forKnown = await Forgot(client, known);
+        var forUnknown = await Forgot(client, unknown);
+        Assert.Equal(HttpStatusCode.NoContent, forKnown.StatusCode);
+        Assert.Equal(forKnown.StatusCode, forUnknown.StatusCode);
+
+        var code = await CodeSentTo(known, "mật khẩu");
+        var wrongForKnown = await Reset(client, known, Other(code));
+        var wrongForUnknown = await Reset(client, unknown, Other(code));
+        Assert.Equal(HttpStatusCode.BadRequest, wrongForKnown.StatusCode);
+        Assert.Equal(wrongForKnown.StatusCode, wrongForUnknown.StatusCode);
+        Assert.Equal(await Detail(wrongForKnown), await Detail(wrongForUnknown));
+        Assert.DoesNotContain(app.Email.Sent, m => m.To == unknown);
+    }
+
+    [Fact]
+    public async Task Guessing_the_code_locks_the_account_even_for_the_right_code()
+    {
+        app.Email.Reset();
+        var (_, email) = await SignedUp();
+        var client = await Visitor();
+        await Forgot(client, email);
+        var code = await CodeSentTo(email, "mật khẩu");
+        for (var i = 0; i < 5; i++)
+        {
+            Assert.Equal(HttpStatusCode.BadRequest, (await Reset(client, email, Other(code))).StatusCode);
+        }
+
+        Assert.Contains("Mã không đúng", await Detail(await Reset(client, email, code)), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task One_address_gets_only_a_few_emails()
+    {
+        app.Email.Reset();
+        var (_, email) = await SignedUp();
+        var client = await Visitor();
+        for (var i = 0; i < 8; i++)
+        {
+            Assert.Equal(HttpStatusCode.NoContent, (await Forgot(client, email)).StatusCode);
+        }
+
+        // A last email to someone else shows that everything before it has been handled.
+        var (_, last) = await SignedUp();
+        await CodeSentTo(last, "xác minh");
+        Assert.Equal(5, app.Email.Sent.Count(m => m.To == email));
+    }
+
+    [Fact]
+    public async Task Without_a_mail_account_signing_up_works_as_before_and_resetting_says_it_is_off()
+    {
+        app.Email.Reset();
+        app.Email.IsConfigured = false;
+        try
+        {
+            var (client, email) = await SignedUp();
+            Assert.False((await Get(client, "/api/auth/me")).GetProperty("needsEmailConfirmation").GetBoolean());
+            Assert.False((await Get(client, "/api/auth/options")).GetProperty("canSendEmail").GetBoolean());
+
+            var visitor = await Visitor();
+            Assert.Equal(HttpStatusCode.OK, (await Login(visitor, email, Password)).StatusCode);
+            await UseFreshCsrfToken(visitor);
+            var forgot = await Forgot(visitor, email);
+            Assert.Equal(HttpStatusCode.ServiceUnavailable, forgot.StatusCode);
+            Assert.Contains("chưa bật gửi email", await Detail(forgot), StringComparison.Ordinal);
+            Assert.Equal(HttpStatusCode.ServiceUnavailable, (await Reset(visitor, email, "123456")).StatusCode);
+            Assert.Empty(app.Email.Sent);
+        }
+        finally
+        {
+            app.Email.Reset();
+        }
+    }
+
+    [Fact]
+    public async Task The_owner_from_the_configuration_needs_no_confirmation()
+    {
+        var client = await Visitor();
+        var login = await Login(client, AppFixture.OwnerEmail, AppFixture.OwnerPassword);
+        Assert.False((await login.Content.ReadFromJsonAsync<JsonElement>(Ct)).GetProperty("needsEmailConfirmation").GetBoolean());
     }
 }

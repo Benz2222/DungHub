@@ -1,5 +1,5 @@
 import { IconCertificate, IconChevronRight, IconPencil, IconPlus } from '@tabler/icons-react'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { api } from '../../api/client'
 import { useRoadmap, useWrite } from '../../api/hooks'
 import type { Certificate, Roadmap, RoadmapPhase, RoadmapTask } from '../../api/types'
@@ -16,7 +16,7 @@ export function RoadmapPage() {
   const close = () => setEditing(null)
   return (
     <>
-      <PageHead title="Lộ trình 12 tuần" />
+      <PageHead title="Lộ trình 12 tuần" note="Tick việc đã xong, mỗi tuần một chút." />
       <QueryView query={roadmap}>
         {(data) => (
           <div className="stack">
@@ -42,7 +42,7 @@ function Phase({ phase, onEdit }: { phase: RoadmapPhase; onEdit: (task?: Roadmap
   return (
     <details className="card phase" open={phase.isCurrent}>
       <summary>
-        <IconChevronRight size={18} aria-hidden />
+        <span className="ring" style={{ '--percent': phase.percent } as CSSProperties} aria-hidden><IconChevronRight size={18} /></span>
         <h2 className="grow">{phase.title}</h2>
         {finished ? <Chip tone="green">Đã xong</Chip> : phase.isCurrent && <Chip tone="purple">Đang học</Chip>}
         <span className="muted small num">{shortDate(phase.startDate)} đến {shortDate(phase.endDate)}</span>

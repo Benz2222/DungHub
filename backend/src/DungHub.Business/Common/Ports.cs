@@ -42,7 +42,7 @@ public interface ICurrentUser
     Guid? Id { get; }
 }
 
-public sealed record AppUserInfo(Guid Id, string Email, string DisplayName, string? GitHubUsername = null);
+public sealed record AppUserInfo(Guid Id, string Email, string DisplayName, bool EmailConfirmed, string? GitHubUsername = null);
 
 public interface IUserDirectory
 {

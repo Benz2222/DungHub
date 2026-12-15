@@ -3,8 +3,10 @@ import { Link } from 'react-router'
 import { api } from '../../api/client'
 import { useSession, useToday, useWrite } from '../../api/hooks'
 import type { Coding, DueReminder, RoadmapPhase, ScheduleItem, Today } from '../../api/types'
+import { Waves } from '../../components/Sea'
 import { Chip, Empty, Note, PageHead, QueryView } from '../../components/ui'
-import { daysBetween, relativeDay, shortMoney, toDate, toTime, weekdayDate } from '../../lib/format'
+import { daysBetween, relativeDay, shortMoney, toDate, today as todayDate, toTime, weekdayDate } from '../../lib/format'
+import { ConfirmEmail } from '../auth/ConfirmEmail'
 import { TaskCheck } from '../roadmap/TaskCheck'
 import { WeekRuler } from '../roadmap/WeekRuler'
 import { scheduleTypes } from '../schedule/scheduleTypes'
@@ -13,12 +15,12 @@ export function TodayPage() {
   const today = useToday()
   const session = useSession()
   return (
-    <QueryView query={today}>
-      {(data) => (
-        <>
-          <PageHead title={`Chào ${session.data?.displayName ?? ''}, hôm nay ${weekdayDate(data.date)}`} />
+    <>
+      <PageHead title={`Chào ${session.data?.displayName ?? ''}`} note={`Hôm nay ${weekdayDate(today.data?.date ?? todayDate())}`} />
+      <QueryView query={today}>
+        {(data) => (
           <div className="stack">
-            <WeekRuler phases={data.phases} today={data.date} />
+            {session.data?.needsEmailConfirmation && <ConfirmEmail email={session.data.email} />}
             {data.reminders.length > 0 && <Reminders items={data.reminders} />}
             <Stats data={data} />
             <div className="two-col">
@@ -28,10 +30,11 @@ export function TodayPage() {
                 <CodingCard coding={data.coding} />
               </div>
             </div>
+            <WeekRuler phases={data.phases} today={data.date} />
           </div>
-        </>
-      )}
-    </QueryView>
+        )}
+      </QueryView>
+    </>
   )
 }
 
@@ -66,17 +69,20 @@ function Stats({ data }: { data: Today }) {
   return (
     <div className="stats">
       <Link className="stat" data-tone="purple" to="/lo-trinh">
-        <IconMap size={20} aria-hidden />
+        <Level percent={current?.percent ?? 0} />
+        <IconMap size={24} aria-hidden />
         <span className="big num">{current ? `${current.completedCount}/${current.totalCount}` : '0'}</span>
         <span>{current?.title.split(':')[0] ?? 'Lộ trình'}, việc đã xong</span>
       </Link>
       <Link className="stat" data-tone="orange" to="/xin-viec">
-        <IconBriefcase size={20} aria-hidden />
+        <Level percent={0} />
+        <IconBriefcase size={24} aria-hidden />
         <span className="big num">{data.waitingApplications}</span>
         <span>Đơn đang chờ</span>
       </Link>
       <Link className="stat" data-tone={tone} to="/vi">
-        <IconWallet size={20} aria-hidden />
+        <Level percent={spending.percent ?? 0} />
+        <IconWallet size={24} aria-hidden />
         <span className="big num">{shortMoney(spending.spent)}</span>
         <span>
           {spending.alert === 'Over' ? 'Đã chi, vượt ngân sách' : spending.percent === null ? 'Đã chi tháng này' : `Đã chi, ${spending.percent}% ngân sách`}
@@ -84,6 +90,11 @@ function Stats({ data }: { data: Today }) {
       </Link>
     </div>
   )
+}
+
+/** The water in a tile stands as high as the percentage it shows. */
+function Level({ percent }: { percent: number }) {
+  return <i className="level" style={{ height: `${12 + Math.min(100, percent) * 0.88}%` }} aria-hidden><Waves layer="front" /></i>
 }
 
 function Tasks({ phases }: { phases: RoadmapPhase[] }) {

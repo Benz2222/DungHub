@@ -81,6 +81,18 @@ function useEnter<T extends object>(path: string) {
 export const useSignIn = () => useEnter<{ email: string; password: string }>('/api/auth/login')
 export const useRegister = () => useEnter<{ displayName: string; email: string; password: string }>('/api/auth/register')
 
+/** What the sign-in screen may offer. */
+export const useAuthOptions = () =>
+  useQuery({ queryKey: [...sessionKey, 'options'], staleTime: Infinity, queryFn: () => api.get<{ canSendEmail: boolean }>('/api/auth/options') })
+
+export function useConfirmEmail() {
+  const client = useQueryClient()
+  return useMutation({
+    mutationFn: (code: string) => api.post<SessionUser>('/api/auth/me/email/confirm', { code }),
+    onSuccess: (user) => client.setQueryData(sessionKey, user),
+  })
+}
+
 export function useSaveProfile() {
   const client = useQueryClient()
   return useMutation({

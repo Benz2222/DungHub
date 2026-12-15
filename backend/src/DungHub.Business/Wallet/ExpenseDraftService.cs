@@ -30,6 +30,8 @@ public sealed class ExpenseDraftService(IAppDbContext db, AiGateway ai, TimeProv
          "required":["merchant","total","date"]}
         """;
 
+    private sealed record CategoryName(Guid Id, string Name);
+
     private sealed record CategoryAnswer(string Category);
 
     private sealed record ReceiptAnswer(string Merchant, long Total, string? Date);
@@ -39,7 +41,7 @@ public sealed class ExpenseDraftService(IAppDbContext db, AiGateway ai, TimeProv
         var parsed = MoneyParser.Parse(text)
             ?? throw new InvalidInputException("Không đọc được số tiền. Ghi như \"cơm tấm 35k\" hoặc \"sách 120.000\".");
         return new ExpenseDraftDto(
-            parsed.Title, parsed.Amount, await GuessCategoryAsync(parsed.Title, ct), time.VietnamToday(), ExpenseSource.QuickEntry);
+            parsed.Title, parsed.Amount, await FindKnownCategoryAsync(parsed.Title, ct), time.VietnamToday(), ExpenseSource.QuickEntry);
     }
 
     public async Task<ExpenseDraftDto> FromReceiptAsync(byte[] image, CancellationToken ct)
@@ -63,11 +65,11 @@ public sealed class ExpenseDraftService(IAppDbContext db, AiGateway ai, TimeProv
         var today = time.VietnamToday();
         var date = DateOnly.TryParseExact(answer.Date, "yyyy-MM-dd", out var parsed) && parsed <= today && parsed > today.AddYears(-1) ? parsed : today;
         var title = answer.Merchant.TrimToNull() is { } merchant ? Text.Truncate(merchant, 200) : "Hóa đơn";
-        return new ExpenseDraftDto(title, answer.Total, await GuessCategoryAsync(title, ct), date, ExpenseSource.Receipt);
+        return new ExpenseDraftDto(title, answer.Total, await FindKnownCategoryAsync(title, ct), date, ExpenseSource.Receipt);
     }
 
-    /// <summary>Cheapest source first: what the user chose last time, then keywords, then AI. Null means the user picks.</summary>
-    private async Task<Guid?> GuessCategoryAsync(string title, CancellationToken ct)
+    /// <summary>What the user chose last time, then keywords. Never waits for AI, so the draft shows up at once.</summary>
+    private async Task<Guid?> FindKnownCategoryAsync(string title, CancellationToken ct)
     {
         var folded = Text.Fold(title);
         var recent = await db.Expenses.AsNoTracking().OrderByDescending(e => e.CreatedAt).Take(300)
@@ -77,7 +79,7 @@ public sealed class ExpenseDraftService(IAppDbContext db, AiGateway ai, TimeProv
             return same.CategoryId;
         }
 
-        var categories = await db.ExpenseCategories.AsNoTracking().Select(c => new { c.Id, c.Name }).ToListAsync(ct);
+        var categories = await ListCategoriesAsync(ct);
         var padded = $" {folded} ";
         foreach (var (name, words) in Keywords)
         {
@@ -90,9 +92,16 @@ public sealed class ExpenseDraftService(IAppDbContext db, AiGateway ai, TimeProv
             }
         }
 
+        return null;
+    }
+
+    /// <summary>Asked after the draft is on screen, when the code did not know the category. Null means the user picks.</summary>
+    public async Task<CategoryGuessDto> GuessCategoryAsync(string title, CancellationToken ct)
+    {
+        var categories = await ListCategoriesAsync(ct);
         if (!ai.IsEnabled || categories.Count == 0)
         {
-            return null;
+            return new CategoryGuessDto(null);
         }
 
         try
@@ -104,14 +113,17 @@ public sealed class ExpenseDraftService(IAppDbContext db, AiGateway ai, TimeProv
                 CategorySchema,
                 r => r.Category is not null,
                 ct);
-            return categories.FirstOrDefault(c => Text.Fold(c.Name) == Text.Fold(answer.Category.Trim()))?.Id;
+            return new CategoryGuessDto(categories.FirstOrDefault(c => Text.Fold(c.Name) == Text.Fold(answer.Category.Trim()))?.Id);
         }
         catch (AiException)
         {
             // The guess is a convenience; the user can still pick a category by hand.
-            return null;
+            return new CategoryGuessDto(null);
         }
     }
+
+    private Task<List<CategoryName>> ListCategoriesAsync(CancellationToken ct) =>
+        db.ExpenseCategories.AsNoTracking().Select(c => new CategoryName(c.Id, c.Name)).ToListAsync(ct);
 
     private static string? DetectImage(ReadOnlySpan<byte> bytes) =>
         bytes.StartsWith((ReadOnlySpan<byte>)[0xFF, 0xD8, 0xFF]) ? "image/jpeg"

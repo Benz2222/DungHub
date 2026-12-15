@@ -28,8 +28,14 @@ public sealed class AccountService(
     {
         if (await users.FindByEmailAsync(owner.Email) is not { } user)
         {
-            await CreateAsync(owner.Email, owner.DisplayName, owner.Password, roadmapStart: null, ct);
-            return;
+            user = await CreateAsync(owner.Email, owner.DisplayName, owner.Password, roadmapStart: null, ct);
+        }
+
+        if (!user.EmailConfirmed)
+        {
+            // Whoever runs the app wrote this address down, so there is nothing to confirm.
+            user.EmailConfirmed = true;
+            Check(await users.UpdateAsync(user));
         }
 
         if (!await users.CheckPasswordAsync(user, owner.Password))
@@ -86,7 +92,7 @@ public sealed class AccountService(
         return user;
     }
 
-    private static void Check(IdentityResult result)
+    internal static void Check(IdentityResult result)
     {
         if (result.Succeeded)
         {

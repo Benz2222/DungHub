@@ -21,12 +21,14 @@ Ghi ngày 15/12/2026. Muốn làm tiếp thì nói số mục, ví dụ "làm m�
 | AI (Gemini) | Chấm JD, phỏng vấn thử và chấm câu trả lời, đọc hóa đơn, đoán nhóm chi tiêu |
 | Chung | Điện thoại, nền tối, CI, deploy bằng Docker |
 
+**Chưa đưa lên web** (đã thử trên máy ngày 15/12/2026): giao diện biển, sửa ghi nhanh (A3), xác minh email (B3), quên mật khẩu (B1).
+
 ## A. Đang lỗi hoặc chưa ổn
 
 | Mục | Vấn đề | Hướng làm |
 |---|---|---|
 | A1 | **AI đôi khi vẫn lỗi** nếu cả hai model Gemini cùng quá tải. Lần thử 15/12 sau khi có model dự phòng: cả 4 tính năng đều chạy | Bấm lại sau ít phút. Hay gặp thì đổi model hoặc dùng gói trả phí |
-| A3 | **Ghi nhanh ở Ví vẫn có thể chờ hơn 20 giây** khi gặp tên món lạ và model chính không trả lời kịp | Cho hiện form ngay, AI đoán nhóm sau; hoặc hỏi thẳng model nhẹ |
+| A3 | **Ghi nhanh ở Ví phải chờ AI hơn 20 giây.** Đã sửa và thử trên máy: form hiện ngay, AI điền nhóm sau. Web thật chưa có bản này | Push, bấm Manual Deploy, rồi thử lại với Gemini thật |
 | A4 | **Render không tự cập nhật** khi có code mới, phải bấm Manual Deploy | Nối Render với tài khoản GitHub, bật Auto-Deploy |
 | A5 | Mở link mà không tick "Ghi nhớ" thì đăng xuất luôn **các tab khác** đang mở | Cố ý làm vậy để mở link là hỏi đăng nhập. Thấy phiền thì đổi |
 | A6 | Một lần CI chạy image mất 14 phút, gần chạm giới hạn 15 phút. Chưa rõ nguyên nhân | Theo dõi; lặp lại thì tìm tiếp |
@@ -35,9 +37,9 @@ Ghi ngày 15/12/2026. Muốn làm tiếp thì nói số mục, ví dụ "làm m�
 
 | Mục | Thiếu gì | Cần gì để làm |
 |---|---|---|
-| B1 | **Quên mật khẩu** | Phải gửi được email (B2) |
+| B1 | **Quên mật khẩu.** Code và test xong, đang tắt vì chưa có email. Chưa gửi thư thật | Làm B2 |
 | B2 | **Email nhắc lịch.** Code xong, có test với máy chủ giả, chưa gửi Gmail thật lần nào | Mật khẩu ứng dụng Gmail. Cần kiểm tra Render miễn phí có cho gửi SMTP không |
-| B3 | **Xác minh email khi đăng ký.** Hiện ai cũng đăng ký được bằng email người khác | Nên làm trước khi bật B2 |
+| B3 | **Xác minh email khi đăng ký.** Code và test xong, đang tắt vì chưa có email. Chưa gửi thư thật | Làm B2 |
 | B4 | **Sao lưu tự động.** Mất database Neon là mất dữ liệu của mọi người | Chọn nơi lưu bản sao |
 | B5 | **Thêm, sửa, xóa giai đoạn lộ trình.** Hiện chỉ sửa được từng việc; người mới nào cũng nhận lộ trình .NET của Dũng | Quyết định có cho tự tạo lộ trình không |
 | B6 | Chuyển dữ liệu từ app trên máy lên web | Chỉ cần nếu đã nhập nhiều trên máy |
@@ -59,6 +61,6 @@ Ghi ngày 15/12/2026. Muốn làm tiếp thì nói số mục, ví dụ "làm m�
 
 ## Gợi ý thứ tự
 
-A3, rồi B4, B3, B2, B1. Phần còn lại tùy lúc dùng thấy cần.
+Đưa bản mới lên web, rồi B2 (bật luôn B1 và B3), B4. Phần còn lại tùy lúc dùng thấy cần.
 
 Xem thêm: [plan.md](plan.md), [decisions.md](decisions.md), [deploy.md](deploy.md).

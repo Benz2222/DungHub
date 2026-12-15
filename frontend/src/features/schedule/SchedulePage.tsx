@@ -53,10 +53,16 @@ export function SchedulePage() {
 
 function Day({ day, items, onEdit }: { day: string; items: ScheduleItem[]; onEdit: (item: ScheduleItem) => void }) {
   const isToday = day === today()
+  const [weekday, date] = weekdayDate(day).split(', ')
   return (
     <section className={isToday ? 'day is-today' : 'day'}>
-      <h2>{weekdayDate(day)}{isToday && <span className="muted small"> (hôm nay)</span>}</h2>
-      {items.length === 0 ? <p className="muted" style={{ paddingBlock: 8 }}>Không có lịch</p> : (
+      <h2>
+        <span className="day-name">{isToday ? <>{weekday}<span className="sr-only"> (hôm nay)</span></> : weekday}</span>
+        <span className="sr-only">, </span>
+        <span className="day-date num">{date}</span>
+        {isToday && <span className="day-now" aria-hidden>Hôm nay</span>}
+      </h2>
+      {items.length === 0 ? <p className="muted day-free">Không có lịch</p> : (
         <ul className="list">
           {items.map((item) => {
             const type = scheduleTypes[item.type]

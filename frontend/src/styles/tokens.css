@@ -2,7 +2,24 @@
 :root {
   color-scheme: light;
   --page: #185fa5;
-  --page-line: rgb(255 255 255 / 5%);
+
+  /* The page is one column of water: sky, surface, then darker towards the seabed. */
+  --sky-top: #bfe0fa;
+  --sky-low: #f1f9ff;
+  --on-sky: #042c53;
+  --on-sky-soft: #2b4d70;
+  --sky-line: #4d7ba8;
+  --sun: #fac775;
+  --sun-glow: rgb(250 199 117 / 35%);
+  --wave-far: #7fbcec;
+  --water-top: #1f6bb2;
+  --water-deep: #0f4a86;
+  --bubble: rgb(255 255 255 / 22%);
+  --sand: #0c3f74;
+  --weed: #0f5a78;
+  --coral: #2a6cae;
+  --coral-two: #20609f;
+  --shadow: 0 1px 2px rgb(2 21 41 / 12%), 0 10px 28px rgb(2 21 41 / 18%);
   --on-page: #ffffff;
   --on-page-soft: #dceafa;
   --nav: #042c53;
@@ -31,6 +48,7 @@
   --green-bg: #e1f5ee;
   --green-ink: #085041;
   --green-mark: #1d9e75;
+  --check: #158060;
   --yellow-bg: #faeeda;
   --yellow-ink: #633806;
   --yellow-mark: #ba7517;
@@ -41,15 +59,48 @@
   --blue-ink: #0c447c;
   --blue-mark: #378add;
 
-  --radius-s: 6px;
-  --radius-m: 10px;
-  --radius-l: 14px;
+  /* The sea animals keep their colours in both themes. */
+  --cr-line: #042c53;
+  --cr-white: #ffffff;
+  --cr-blush: #f2a3a0;
+  --cr-blue: #6db1f2;
+  --cr-blue-deep: #378add;
+  --cr-pale: #e6f1fb;
+  --cr-mint: #7fd6b8;
+  --cr-purple: #9a93ea;
+  --cr-purple-pale: #d9d6fb;
+  --cr-orange: #f08a64;
+  --cr-orange-deep: #c2552e;
+  --cr-pink: #f29cb0;
+  --cr-pink-pale: #fbd3dc;
+  --cr-yellow: #fac775;
+  --cr-yellow-deep: #e9a13f;
+  --cr-cream: #fff4dd;
+
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
   --page: #04213f;
-  --page-line: rgb(255 255 255 / 3%);
+  --sky-top: #021529;
+  --sky-low: #0a3a68;
+  --on-sky: #ffffff;
+  --on-sky-soft: #b5d4f4;
+  --sky-line: #6f9cc7;
+  --sun: #cfe6fb;
+  --sun-glow: rgb(141 196 245 / 18%);
+  --wave-far: #0b4377;
+  --water-top: #06294b;
+  --water-deep: #021426;
+  --bubble: rgb(141 196 245 / 18%);
+  --sand: #010c18;
+  --weed: #06394c;
+  --coral: #123f6b;
+  --coral-two: #0d3158;
+  --shadow: 0 10px 28px rgb(0 0 0 / 30%);
   --on-page-soft: #b5d4f4;
   --nav: #021529;
   --card: #0b3a66;
@@ -69,6 +120,7 @@
   --green-bg: #0a4d3e;
   --green-ink: #cdf1e4;
   --green-mark: #3cbf93;
+  --check: #3cbf93;
   --yellow-bg: #573a0d;
   --yellow-ink: #fbe6c1;
   --yellow-mark: #dd9a3a;

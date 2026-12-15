@@ -28,7 +28,11 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 13. Không cần đăng nhập chỉ có: đăng ký, đăng nhập, `/api/auth/csrf`, `/health` và file giao diện.
 14. Sai mật khẩu 5 lần thì khóa 15 phút. Mỗi địa chỉ IP được thử đăng nhập 10 lần mỗi phút, đăng ký 20 lần mỗi 10 phút.
     - Mở link là hỏi đăng nhập lại, trừ khi tick "Ghi nhớ đăng nhập" (giữ 14 ngày). F5 thì vẫn ở trong app.
-    - Chưa xác minh email và chưa có quên mật khẩu, vì web chưa gửi được email.
+    - **Xác minh email không bắt buộc để dùng app.** Chưa xác minh thì chỉ không nhận email nhắc lịch, nên tài khoản cũ không bị khóa. Tài khoản `Owner` coi như đã xác minh.
+    - Xác minh và quên mật khẩu dùng **mã 6 số** gửi qua email, không dùng link, vì link cần biết địa chỉ web và dễ bị giả mạo. Mã sống vài phút. Sai 5 lần thì khóa 15 phút, chung bộ đếm với sai mật khẩu.
+    - Quên mật khẩu luôn trả lời giống nhau, dù email có tài khoản hay không. Riêng màn đăng ký vẫn báo "email đã có tài khoản" như trước.
+    - Mỗi địa chỉ nhận tối đa 5 email mã mỗi 10 phút. Thư gửi sau khi đã trả lời trình duyệt; gửi lỗi thì người dùng bấm lấy mã mới.
+    - Chưa cấu hình email thì hai chức năng này tự tắt và báo rõ.
     - Xóa tài khoản phải nhập lại mật khẩu, và xóa luôn mọi dữ liệu.
 
 ## Lộ trình và Hôm nay
@@ -59,7 +63,7 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 ## Ví
 
 28. Chỉ gõ "35" thì app không đoán là 35 đồng hay 35 nghìn, mà yêu cầu gõ rõ.
-29. Đoán nhóm theo thứ tự: khoản cũ cùng tên, từ khóa, rồi mới hỏi AI.
+29. Đoán nhóm theo thứ tự: khoản cũ cùng tên, từ khóa, rồi mới hỏi AI. Form hiện ngay, AI trả lời sau thì điền vào, không ghi đè nhóm bạn đã chọn. Riêng việc này hỏi model nhẹ trước cho nhanh.
 
 ## Commit GitHub
 
@@ -68,7 +72,9 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 
 ## Giao diện
 
-32. Skill frontend-design chưa cài trong dự án, nên đọc hướng dẫn của nó từ bộ plugin có sẵn trên máy. Giữ đủ phần "Phải giữ". Phần tự chọn: nền xanh có ô như giấy vở, thước 12 tuần ở đầu trang, font Be Vietnam Pro.
+32. Skill frontend-design chưa cài trong dự án, nên đọc hướng dẫn của nó từ bộ plugin có sẵn trên máy. Giữ đủ phần "Phải giữ". Ngày 15/12/2026 làm lại theo chủ đề biển, xem [ui-design.md](ui-design.md).
+    - Dũng muốn có Pokemon. Repo và web công khai nên không dùng hình có bản quyền; thay bằng 5 con vật biển tự vẽ.
+    - Thanh 12 tuần ở trang Hôm nay chuyển xuống dưới, để việc cần làm hiện sớm hơn.
 33. Chữ của mục menu đang chọn đổi sang navy đậm `#021a33` để đủ tương phản.
 
 ## Đã làm trên máy

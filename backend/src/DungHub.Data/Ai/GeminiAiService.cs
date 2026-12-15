@@ -26,14 +26,18 @@ public sealed class GeminiAiService(HttpClient http, IOptions<AiOptions> options
             return await AskAsync(_options.Model, request, timeout: null, ct);
         }
 
+        // Picking a category is easy and the user is waiting, so the light model goes first there.
+        var (first, second) = request.Feature == AiFeature.ExpenseCategory
+            ? (_options.FallbackModel, _options.Model)
+            : (_options.Model, _options.FallbackModel);
         try
         {
-            return await AskAsync(_options.Model, request, FirstTryTimeout, ct);
+            return await AskAsync(first, request, FirstTryTimeout, ct);
         }
         catch (AiException ex) when (ex.Failure is AiFailure.Unavailable or AiFailure.Timeout or AiFailure.ProviderLimit)
         {
-            logger.LogWarning("{Model} failed with {Failure}, asking {Fallback}", _options.Model, ex.Failure, _options.FallbackModel);
-            return await AskAsync(_options.FallbackModel, request, timeout: null, ct);
+            logger.LogWarning("{Model} failed with {Failure}, asking {Fallback}", first, ex.Failure, second);
+            return await AskAsync(second, request, timeout: null, ct);
         }
     }
 

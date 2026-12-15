@@ -25,6 +25,7 @@ The screenshots show made-up data.
 
 ## Features
 
+- **Accounts**: sign up and keep your own data, with email confirmation and password reset by six-digit code when a mail account is configured.
 - **Today**: what to do next, upcoming events, missed reminders, commits this week and LeetCode streak.
 - **Roadmap**: phases, tasks, progress and certificates, ready to use when you sign up.
 - **Jobs**: application board with status history, CV versions, CV-to-JD scoring, a question bank and mock interviews.
@@ -92,7 +93,7 @@ Set these with `dotnet user-secrets set "<key>" "<value>" --project backend/src/
 |---|---|
 | Gemini | `Ai:Provider` = `Gemini`, `Ai:Gemini:ApiKey` |
 | Ollama | `Ai:Provider` = `Ollama`, `Ai:Ollama:Model` |
-| Gmail reminders | `Email:Username`, `Email:Password` (an app password) |
+| Gmail: reminders, email confirmation, password reset | `Email:Username`, `Email:Password` (an app password) |
 | GitHub commits | No setup: each user enters a GitHub name under "Tài khoản". `GitHub:Token` is optional and raises the request limit |
 
 Names, addresses and schools are not masked. Check the provider's data terms before using a real CV.

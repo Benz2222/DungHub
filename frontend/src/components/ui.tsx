@@ -1,16 +1,20 @@
-import { IconAlertTriangle, IconLoader2 } from '@tabler/icons-react'
+import { IconAlertTriangle, IconCircleCheck, IconInfoCircle, IconLoader2 } from '@tabler/icons-react'
 import type { UseQueryResult } from '@tanstack/react-query'
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useLocation } from 'react-router'
 import type { Tone } from '../api/types'
+import { Creature, creatureFor } from './Creatures'
+import { Waves } from './Sea'
 
 export function Chip({ tone, children }: { tone: Tone; children: ReactNode }) {
   return <span className="chip" data-tone={tone}>{children}</span>
 }
 
 export function Note({ tone, children }: { tone: Tone; children: ReactNode }) {
+  const Icon = tone === 'green' ? IconCircleCheck : tone === 'blue' ? IconInfoCircle : IconAlertTriangle
   return (
-    <div className="note" data-tone={tone} role={tone === 'red' ? 'alert' : undefined}>
-      <IconAlertTriangle size={18} aria-hidden />
+    <div className="note" data-tone={tone} role={tone === 'red' ? 'alert' : tone === 'green' ? 'status' : undefined}>
+      <Icon size={18} aria-hidden />
       <div>{children}</div>
     </div>
   )
@@ -26,22 +30,33 @@ export function Bar({ percent, tone, label }: { percent: number; tone: Tone; lab
 }
 
 export function PageHead({ title, note, children }: { title: string; note?: string; children?: ReactNode }) {
+  const { pathname } = useLocation()
   return (
-    <header className="page-head">
-      <div>
-        <h1>{title}</h1>
-        {note && <p>{note}</p>}
+    <header className="hero">
+      <i className="hero-sun" aria-hidden />
+      <Waves layer="back" />
+      <div className="hero-in">
+        <div className="hero-text">
+          <h1>{title}</h1>
+          {note && <p>{note}</p>}
+        </div>
+        {children && <div className="hero-tools row wrap">{children}</div>}
+        <Creature name={creatureFor(pathname)} />
       </div>
-      {children && <div className="row wrap">{children}</div>}
+      <Waves layer="front" />
     </header>
   )
 }
 
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
+  const { pathname } = useLocation()
   return (
     <div className="state">
-      <p className="strong">{title}</p>
-      {children}
+      <Creature name={creatureFor(pathname)} />
+      <div className="state-text">
+        <p className="state-title">{title}</p>
+        {children}
+      </div>
     </div>
   )
 }
@@ -52,16 +67,18 @@ export function QueryView<T>({ query, children }: { query: UseQueryResult<T>; ch
   if (query.isError) {
     return (
       <div className="state" role="alert">
-        <p className="strong">Không tải được dữ liệu</p>
-        <p className="muted">{query.error.message}</p>
-        <button className="btn" onClick={() => void query.refetch()}>Tải lại</button>
+        <div className="state-text">
+          <p className="state-title">Không tải được dữ liệu</p>
+          <p className="muted">{query.error.message}</p>
+          <button className="btn" onClick={() => void query.refetch()}>Tải lại</button>
+        </div>
       </div>
     )
   }
   return <div className="skeleton" role="status" aria-label="Đang tải"><i /><i /><i /></div>
 }
 
-export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+export function Field({ label, hint, children }: { label: string; hint?: string | undefined; children: ReactNode }) {
   return (
     <label className="field">
       <span>{label}</span>
@@ -74,7 +91,7 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 export function SubmitButton({ busy, children }: { busy: boolean; children: ReactNode }) {
   return (
     <button className="btn primary" type="submit" disabled={busy}>
-      {busy && <IconLoader2 size={18} aria-hidden />}
+      {busy && <IconLoader2 className="spin" size={18} aria-hidden />}
       {children}
     </button>
   )

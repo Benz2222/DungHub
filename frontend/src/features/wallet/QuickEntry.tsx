@@ -9,7 +9,7 @@ import { ExpenseDialog } from './ExpenseDialog'
 /** "cơm tấm 35k" or a receipt photo becomes a draft. It is saved only after the user confirms it in the dialog. */
 export function QuickEntry({ categories }: { categories: Category[] }) {
   const provider = useSession().data?.aiProvider
-  const [draft, setDraft] = useState<ExpenseDraft | null>(null)
+  const [draft, setDraft] = useState<(ExpenseDraft & { guess: Promise<string | null> | undefined }) | null>(null)
   const [value, setValue] = useState('')
   const parse = useWrite((entry: string) => api.post<ExpenseDraft>('/api/wallet/drafts/text', { text: entry }))
   const scan = useWrite((image: File) => {
@@ -18,10 +18,19 @@ export function QuickEntry({ categories }: { categories: Category[] }) {
     return api.post<ExpenseDraft>('/api/wallet/drafts/receipt', body)
   })
 
+  /** Shows the draft right away. When the category is unknown, AI looks for it while the user checks the rest. */
+  function open(read: ExpenseDraft) {
+    const ask = read.categoryId === null && provider !== undefined && provider !== 'None'
+    const guess = ask
+      ? api.post<{ categoryId: string | null }>('/api/wallet/drafts/category', { title: read.title }).then((g) => g.categoryId, () => null)
+      : undefined
+    setDraft({ ...read, guess })
+  }
+
   function pickImage(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
     event.target.value = ''
-    if (file) scan.mutate(file, { onSuccess: setDraft })
+    if (file) scan.mutate(file, { onSuccess: open })
   }
 
   return (
@@ -32,7 +41,7 @@ export function QuickEntry({ categories }: { categories: Category[] }) {
         onSubmit={(e) => {
           e.preventDefault()
           const entry = text(new FormData(e.currentTarget), 'entry')
-          if (entry) parse.mutate(entry, { onSuccess: setDraft })
+          if (entry) parse.mutate(entry, { onSuccess: open })
         }}
       >
         <Field label="Mua gì, hết bao nhiêu" hint="Hiểu được 35k, 35.000, 1tr2. Bạn xem lại trước khi lưu.">
@@ -53,6 +62,7 @@ export function QuickEntry({ categories }: { categories: Category[] }) {
         <ExpenseDialog
           title="Xem lại rồi lưu"
           initial={draft}
+          guess={draft.guess}
           categories={categories}
           onSaved={() => setValue('')}
           onClose={() => setDraft(null)}

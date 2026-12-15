@@ -48,6 +48,9 @@ public sealed class WalletController(WalletService wallet, ExpenseDraftService d
     [HttpPost("drafts/text")]
     public Task<ExpenseDraftDto> DraftFromText(QuickEntryRequest request, CancellationToken ct) => drafts.FromTextAsync(request.Text, ct);
 
+    [HttpPost("drafts/category")]
+    public Task<CategoryGuessDto> GuessCategory(GuessCategoryRequest request, CancellationToken ct) => drafts.GuessCategoryAsync(request.Title, ct);
+
     [HttpPost("drafts/receipt")]
     [RequestSizeLimit(ExpenseDraftService.MaxImageBytes + (64 * 1024))]
     public async Task<ExpenseDraftDto> DraftFromReceipt(IFormFile image, CancellationToken ct)

@@ -10,7 +10,8 @@ public sealed class ReminderDispatcher(IAppDbContext db, IEmailSender email, Tim
 {
     public async Task<int> DispatchAsync(AppUserInfo user, CancellationToken ct)
     {
-        if (!email.IsConfigured)
+        // An unconfirmed address may belong to someone else. The reminder still shows up in the app.
+        if (!email.IsConfigured || !user.EmailConfirmed)
         {
             return 0;
         }

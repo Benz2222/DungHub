@@ -256,6 +256,18 @@ public class ServiceTests(AppFixture app)
     }
 
     [Fact]
+    public async Task No_reminder_is_emailed_to_an_unconfirmed_address()
+    {
+        var user = await app.NewUserAsync();
+        await user.Run<ScheduleService, ScheduleItemDto>(s => s.SaveAsync(null, Exam(app.Time.GetUtcNow().AddDays(2), 1), Ct));
+        app.Time.Advance(TimeSpan.FromDays(1));
+
+        Assert.Equal(0, await user.Run<ReminderDispatcher, int>(d => d.DispatchAsync(user.Info with { EmailConfirmed = false }, Ct)));
+        Assert.Empty(app.Email.Sent);
+        Assert.Single(await user.Run<ScheduleService, IReadOnlyList<DueReminderDto>>(s => s.DueRemindersAsync(Ct)));
+    }
+
+    [Fact]
     public async Task Reminders_missed_while_the_app_was_off_show_until_dismissed()
     {
         var user = await app.NewUserAsync();
@@ -330,14 +342,18 @@ public class ServiceTests(AppFixture app)
         Assert.Equal(("Cơm tấm", 35_000L, (Guid?)categories["Ăn uống"]), (draft.Title, draft.Amount, draft.CategoryId));
         Assert.Empty(app.Ai.Requests);
 
-        // Unknown word: AI only picks the category. An invented category is ignored.
+        // Unknown word: the draft does not wait for AI, which is asked separately. An invented category is ignored.
+        async Task<Guid?> Guess(string title) => (await user.Run<ExpenseDraftService, CategoryGuessDto>(s => s.GuessCategoryAsync(title, Ct))).CategoryId;
+        Assert.Null((await Draft("bowling 90k")).CategoryId);
+        Assert.Empty(app.Ai.Requests);
         app.Ai.Answer = _ => """{"category":"Giải trí"}""";
-        Assert.Equal(categories["Giải trí"], (await Draft("bowling 90k")).CategoryId);
+        Assert.Equal(categories["Giải trí"], await Guess("Bowling"));
         app.Ai.Answer = _ => """{"category":"Không tồn tại"}""";
-        Assert.Null((await Draft("bida 50k")).CategoryId);
+        Assert.Null(await Guess("Bida"));
 
         // With AI off the amount still works, and a past choice is reused.
         app.Ai.Provider = AiProvider.None;
+        Assert.Null(await Guess("Bida"));
         Assert.Null((await Draft("bida 50k")).CategoryId);
         Assert.Empty((await user.Run<WalletService, WalletDto>(s => s.GetAsync(null, Ct))).Expenses);
         await user.Run<WalletService, ExpenseDto>(s => s.SaveExpenseAsync(null, new(categories["Khác"], "Bida", 50_000, draft.SpentOn, ExpenseSource.QuickEntry), Ct));

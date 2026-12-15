@@ -78,6 +78,14 @@ public class OutsideServiceTests
     }
 
     [Fact]
+    public async Task The_light_model_is_asked_first_for_a_category()
+    {
+        var handler = new StubHandler(_ => Json("""{"candidates":[{"content":{"parts":[{"text":"{}"}]}}]}"""));
+        await Gemini(handler, fallback: "model-lite").GenerateJsonAsync(Request with { Feature = AiFeature.ExpenseCategory }, Ct);
+        Assert.Contains("model-lite", Assert.Single(handler.Calls).Message.RequestUri!.AbsolutePath, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task A_rejected_key_is_not_tried_again()
     {
         var handler = new StubHandler(_ => Json("{}", HttpStatusCode.Forbidden));

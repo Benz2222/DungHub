@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { Link, NavLink, Navigate, Route, Routes } from 'react-router'
 import { useSession, useSignOut } from './api/hooks'
 import type { SessionUser } from './api/types'
+import { Creature } from './components/Creatures'
+import { Bubbles, Seabed } from './components/Sea'
 import { QueryView } from './components/ui'
 import { AccountDialog } from './features/auth/AccountDialog'
 import { LoginPage } from './features/auth/LoginPage'
@@ -26,7 +28,7 @@ const pages = [
 
 export function App() {
   const session = useSession()
-  if (session.data === undefined) return <main className="main"><QueryView query={session}>{() => null}</QueryView></main>
+  if (session.data === undefined) return <main className="main loading"><QueryView query={session}>{() => null}</QueryView></main>
   return session.data ? <Shell user={session.data} /> : <LoginPage />
 }
 
@@ -36,10 +38,10 @@ function Shell({ user }: { user: SessionUser }) {
   return (
     <div className="shell">
       <div className="nav">
-        <Link className="brand" to="/">DungHub</Link>
+        <Link className="brand" to="/"><Creature name="whale" />DungHub</Link>
         <nav className="nav-links" aria-label="Menu chính">
           {pages.map(({ to, label, Icon }) => (
-            <NavLink key={to} to={to} end={to === '/'}><Icon size={20} aria-hidden />{label}</NavLink>
+            <NavLink key={to} to={to} end={to === '/'}><Icon size={22} aria-hidden />{label}</NavLink>
           ))}
         </nav>
         <div className="nav-tools">
@@ -49,6 +51,7 @@ function Shell({ user }: { user: SessionUser }) {
         </div>
       </div>
       <main className="main">
+        <Bubbles />
         <Routes>
           <Route path="/" element={<TodayPage />} />
           <Route path="/lo-trinh" element={<RoadmapPage />} />
@@ -61,6 +64,7 @@ function Shell({ user }: { user: SessionUser }) {
           <Route path="/vi" element={<WalletPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <Seabed />
       </main>
       {account && <AccountDialog user={user} onClose={() => setAccount(false)} />}
     </div>

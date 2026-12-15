@@ -23,14 +23,14 @@ Nơi khác cũng được, miễn là chạy Docker, có PostgreSQL 17 trở lê
 | `Ai__Provider` | không đặt hoặc `None` là tắt AI; `Gemini` để bật |
 | `Ai__Gemini__ApiKey` | bắt buộc nếu bật Gemini |
 | `Ai__Gemini__Model`, `Ai__Gemini__FallbackModel` | tùy chọn: model chính và model dùng khi model chính quá tải |
-| `Email__Username`, `Email__Password` | Gmail và mật khẩu ứng dụng, nếu muốn nhắc qua email |
+| `Email__Username`, `Email__Password` | Gmail và mật khẩu ứng dụng. Bật nhắc lịch, xác minh email và quên mật khẩu |
 | `GitHub__Token` | tùy chọn, tăng giới hạn số lần hỏi GitHub |
 | `Owner__Email`, `Owner__Password` | tùy chọn: tạo sẵn tài khoản chủ app, chỉ người này mở được `/hangfire` |
 
 ## Cần biết trước khi bật thêm
 
 - **AI:** mọi người đăng ký đều dùng chung một key, mỗi người 20 lần mỗi ngày cho từng tính năng (`Ai__DailyLimit`).
-- **Email:** app chưa xác minh email khi đăng ký, nên người khác có thể đăng ký bằng email không phải của họ và làm app gửi nhắc tới đó.
+- **Email:** lịch chỉ được nhắc tới địa chỉ đã xác minh. Tài khoản tạo trước khi bật email cũng phải xác minh, có sẵn ô nhập mã ở trang Hôm nay (bấm "Gửi lại mã").
 - **App ngủ** sau 15 phút không có người vào, lần mở sau chờ khoảng một phút. Trong lúc ngủ, email nhắc không gửi; lời nhắc vẫn hiện khi mở app.
-- **Quên mật khẩu:** chưa có chức năng tự lấy lại.
+- **Quên mật khẩu:** chỉ dùng được khi đã bật email. Riêng tài khoản `Owner` lấy mật khẩu theo cấu hình mỗi lần khởi động.
 - **Sao lưu:** dữ liệu là thật, nên `pg_dump` định kỳ và giữ file ngoài repo.
