@@ -127,3 +127,10 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 ## Tự deploy sau CI (15/12/2026, Dũng yêu cầu)
 
 55. Mỗi push lên `main` qua đủ 3 job CI thì job `deploy` gọi Deploy Hook của Render (secret `RENDER_DEPLOY_HOOK`) kèm `ref` là commit vừa test, nên web chạy đúng bản đã qua CI. Không dùng Auto-Deploy của Render: service tạo từ link repo công khai nên Render không nhận tín hiệu push, và Auto-Deploy cũng không chờ CI. Chưa có secret thì job bỏ qua, không làm CI đỏ.
+
+## Pokemon lên web (15/12/2026, Dũng quyết định)
+
+56. Dũng bỏ yêu cầu "chỉ trên máy": Pokemon và Poké Ball hiện cả trên GitHub và web thật. Thay cho mục 52 và phần Poké Ball của mục 54.
+    - Ảnh nén sang webp (gấp đôi cỡ lớn nhất trên màn hình, khoảng 100 KB cả 4) và để trong `frontend/src/assets/skins/` cùng `skins.json` và `pokeball.svg`. `import.meta.glob` gom mọi ảnh trong thư mục, nên thêm ảnh mới không cần sửa code.
+    - Bỏ plugin `local-skins` trong `vite.config.ts` và việc nạp sau `import.meta.env.DEV`; máy và web dùng chung một cách nạp.
+    - Rủi ro đã nói với Dũng: ảnh có bản quyền, repo public, có thể bị yêu cầu gỡ (DMCA). Gỡ thì xóa thư mục ảnh, cảnh vẫn chạy với bóng biển nhiều màu.

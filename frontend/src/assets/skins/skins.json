@@ -1,0 +1,7 @@
+[
+  { "file": "squirtle.webp", "name": "Squirtle", "where": "water", "side": "left", "x": 9, "y": 5, "min": 150, "vw": 15, "width": 230 },
+  { "file": "mudkip.webp", "name": "Mudkip", "where": "water", "side": "right", "x": 7, "y": 3, "min": 110, "vw": 10, "width": 160, "surf": true },
+  { "file": "eevee.webp", "name": "Eevee", "where": "sand", "side": "left", "x": 13, "y": 4, "min": 120, "vw": 11, "width": 170, "phone": { "x": 2, "width": 100 } },
+  { "file": "pikachu.webp", "name": "Pikachu", "where": "sand", "side": "right", "x": 4, "y": 3, "min": 180, "vw": 17, "width": 260, "phone": { "x": 1, "width": 150 } },
+  { "file": "pokeball.svg", "name": "Poké Ball", "where": "ball" }
+]

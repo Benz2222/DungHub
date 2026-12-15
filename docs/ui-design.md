@@ -59,7 +59,7 @@ Khai báo một chỗ dưới dạng biến CSS, không viết mã màu rải r�
 
 ## Trang đăng nhập (bản 2, đã chốt 15/12/2026)
 
-Làm theo bản Dũng chốt: `private/00-dang-nhap-pokemon-v2.html` (bản riêng, nằm trong `private/` nên không có trên GitHub; ảnh mẫu ở `private/anh-chup/`). Bản trước, [wireframes/00-dang-nhap-song-dong.html](wireframes/00-dang-nhap-song-dong.html), chỉ còn để tham khảo cách mở và đóng thẻ.
+Làm theo bản Dũng chốt: `private/00-dang-nhap-pokemon-v2.html` (file mẫu nằm trong `private/` nên không có trên GitHub; ảnh mẫu ở `private/anh-chup/`). Bản trước, [wireframes/00-dang-nhap-song-dong.html](wireframes/00-dang-nhap-song-dong.html), chỉ còn để tham khảo cách mở và đóng thẻ.
 
 - **Kiểu tranh anime mềm, không viền đen.** Màu chuyển dần, bóng mờ, bọt sóng như ren.
 - **Mở trang chỉ thấy bãi biển**, chưa có thẻ. Bấm "Đăng nhập" hoặc "Đăng ký" ở thanh trên thì thẻ nảy lên và con trỏ vào ô đầu tiên. Đóng bằng nút ×, phím Esc, bấm ra bãi biển, hoặc bấm lại nút đang sáng; đóng xong focus về nút vừa bấm. Link có `#dang-nhap` mở thẳng thẻ đăng nhập (dùng cho link xác nhận email, đặt lại mật khẩu).
@@ -67,32 +67,32 @@ Làm theo bản Dũng chốt: `private/00-dang-nhap-pokemon-v2.html` (bản riê
 - Chân trời: đảo xa mờ, lớp sương nhẹ, 2 thuyền buồm nhấp nhô.
 - Biển: xanh đậm ở chân trời sang ngọc lam gần bờ, vệt nắng lấp lánh dưới mặt trời, đốm sáng rải rác, 3 đường sóng ngang trôi, ánh sáng lăn tăn dưới nước (caustics).
 - Bờ: 2 lớp sóng có mép bọt trắng như ren (SVG `feTurbulence` + `feDisplacementMap`), trượt lên rồi rút trong 8 giây, cát ướt sẫm lại khi nước lên.
-- Cát: hạt cát (`feTurbulence`), cây dừa đung đưa, ô đỏ trắng, 2 vỏ sò, sao biển, bóng đổ mềm. Bóng lăn qua lại: bản build là **bóng biển nhiều màu**.
+- Cát: hạt cát (`feTurbulence`), cây dừa đung đưa, ô đỏ trắng, 2 vỏ sò, sao biển, bóng đổ mềm. Bóng lăn qua lại là quả Poké Ball (không có ảnh đó thì là bóng biển nhiều màu).
 - Tàu khách trắng có khói chạy ngang chân trời, 1 lượt 180 giây, vị trí theo đồng hồ thật nên tải lại vẫn đúng chỗ.
 - Thanh trên: logo bên trái; nút biển, nhạc và Đăng nhập / Đăng ký bên phải. Mỗi cụm là một **viên trắng mờ** (`backdrop-filter: blur`) để mây và nắng không che chữ.
 - Thẻ trắng ở giữa, đè lên đường bờ. Máy tính: nhãn nằm bên trái ô nhập. Điện thoại: nhãn nằm trên ô, nút rộng hết thẻ, chữ trên nút không xuống dòng.
 - "Tài khoản" là ô email. Giữ đủ chức năng: hiện mật khẩu, ghi nhớ, quên mật khẩu, đăng ký, xác nhận email.
-- Điện thoại (375px): ẩn đảo xa, thuyền buồm, đốm lóa và bóng lăn; ảnh trên biển cũng ẩn. Giữ tàu, cây dừa, ô và 2 ảnh trên cát (nếu có skin).
-- Cảnh biển chỉ để trang trí: `aria-hidden`, phím Tab không vào được. Chỉ ảnh của skin nhận chuột. Bật giảm chuyển động thì mọi thứ đứng yên, tàu đậu giữa biển. Tab bị ẩn thì cảnh dừng.
+- Điện thoại (375px): ẩn đảo xa, thuyền buồm, đốm lóa và bóng lăn; ảnh trên biển cũng ẩn. Giữ tàu, cây dừa, ô, Eevee và Pikachu. Ô dời lên phía trên bên phải, sao biển ra giữa bãi để không đè lên vỏ sò.
+- Cảnh biển chỉ để trang trí: `aria-hidden`, phím Tab không vào được. Chỉ Pokemon nhận chuột. Bật giảm chuyển động thì mọi thứ đứng yên, tàu đậu giữa biển. Tab bị ẩn thì cảnh dừng.
 - Cả cảnh là một lớp phủ toàn màn hình (`inset: 0`), từng thứ đặt riêng bằng `position: absolute`. Tên class đều bắt đầu bằng `bs-` để không đụng class khác.
-- Code chia nhỏ trong `src/components/beach/`: `BeachScene` (ghép cảnh), `Sky`, `Horizon`, `Sea`, `Shore`, `Sand`, `Ship`, `SvgFilters` (bộ lọc và dải màu SVG dùng chung), `TimeOfDay` (chọn buổi), `Critter` (khung cho ảnh skin: nhảy, bay tia), `PokemonSkins` (chỉ dev). Form nằm trong `features/auth/`: `AuthCard`, `SignInForm`, `RegisterForm`, `PasswordInput`.
+- Code chia nhỏ trong `src/components/beach/`: `BeachScene` (ghép cảnh), `Sky`, `Horizon`, `Sea`, `Shore`, `Sand`, `Ship`, `SvgFilters` (bộ lọc và dải màu SVG dùng chung), `TimeOfDay` (chọn buổi), `Critter` (khung cho Pokemon: nhảy, bay tia), `PokemonSkins` (đặt ảnh theo `skins.json`). Form nằm trong `features/auth/`: `AuthCard`, `SignInForm`, `RegisterForm`, `PasswordInput`.
 
-### Skin ảnh riêng (chỉ trên máy)
+### Pokemon trên bãi biển
 
-- **Ảnh Pokemon có bản quyền**, nên không bao giờ lên GitHub, Docker hay bản deploy. Bản trên web là cùng cảnh biển nhưng không có Pokemon, và bóng lăn là bóng biển nhiều màu.
-- Ảnh nằm trong `private/pokemon/`: `squirtle.png`, `mudkip.png`, `eevee.png`, `pikachu.png` (nền trong suốt) và `pokeball.svg`. Vị trí ghi trong `private/pokemon/skins.json`. Ảnh mới chưa có dòng trong file sẽ tự đứng vào chỗ trống (xen kẽ nước và cát). Một dòng mẫu:
-  `{ "file": "pikachu.png", "name": "Pikachu", "where": "sand", "side": "right", "x": 4, "y": 3, "min": 180, "vw": 17, "width": 260, "phone": { "x": 1, "width": 150 } }`
+- Từ 15/12/2026 Dũng chọn cho Pokemon hiện cả trên GitHub và web thật. Đã biết rủi ro: ảnh có bản quyền, repo public, có thể bị yêu cầu gỡ. Cần gỡ thì xóa thư mục `frontend/src/assets/skins/`; cảnh vẫn chạy, bóng lăn trở lại thành bóng biển nhiều màu.
+- Ảnh nằm trong `frontend/src/assets/skins/`: `squirtle.webp`, `mudkip.webp`, `eevee.webp`, `pikachu.webp` (nền trong suốt, nén còn khoảng 100 KB cả 4) và `pokeball.svg`. Vite gom vào bản build với tên có mã hash. Ảnh gốc PNG vẫn ở `private/pokemon/`.
+- Vị trí ghi trong `skins.json` cùng thư mục. Ảnh mới bỏ vào thư mục mà chưa có dòng trong file sẽ tự đứng vào chỗ trống (xen kẽ nước và cát). Một dòng mẫu:
+  `{ "file": "pikachu.webp", "name": "Pikachu", "where": "sand", "side": "right", "x": 4, "y": 3, "min": 180, "vw": 17, "width": 260, "phone": { "x": 1, "width": 150 } }`
   - `where`: `water` (nổi trên biển: nhấp nhô, có gợn sóng), `sand` (trên cát: có bóng, "thở" nhẹ) hoặc `ball` (thay bóng biển, chỉ lấy 1 quả).
   - `side` và `x`: cách mép trái hoặc phải bao nhiêu %. `y`: trên biển là số vh dưới đường chân trời, trên cát là số vh tính từ đáy.
   - Cỡ trên máy tính: `clamp(min px, vw, width px)`. `surf: true`: lướt qua lại. `phone`: chỗ và cỡ trên điện thoại; không có thì ẩn trên điện thoại.
 - Rê chuột thì nhảy, bấm thì bay tia sét, tim xanh, ngôi sao. Đăng nhập sai hoặc thiếu ô thì lắc đầu, đúng thì nhảy mừng. Ban đêm ảnh chỉ tối nhẹ, có ánh trăng xanh viền quanh.
-- Chỉ chạy khi có cả `import.meta.env.DEV` và `private/pokemon/skins.json`. Ảnh đi qua plugin của Vite dev server, không copy vào `frontend/public`, `src` hay `dist`.
 
 ## Ngày và đêm
 
 - Trời theo giờ thật: 5:00 đến 16:59 là ngày, 17:00 đến 18:59 là chiều tà, còn lại là đêm. Thêm `?gio=10`, `?gio=18` hoặc `?gio=21` vào link để xem thử.
   - **Chiều tà:** trời tím, hồng, cam, vàng; mặt trời to sát chân trời; vệt nắng vàng trên biển; mây hồng cam; đảo tím; cát cam ấm; bóng đổ dài ra.
-  - **Đêm:** trời xanh đêm, sao nhấp nháy, trăng tròn có quầng, vệt trăng bạc trên biển, cửa sổ tàu sáng đèn, đom đóm quanh cây dừa và cái ô. Cảnh tối đi, nhưng ảnh skin chỉ tối nhẹ.
+  - **Đêm:** trời xanh đêm, sao nhấp nháy, trăng tròn có quầng, vệt trăng bạc trên biển, cửa sổ tàu sáng đèn, đom đóm quanh cây dừa và cái ô. Cảnh tối đi, nhưng Pokemon chỉ tối nhẹ.
 - Buổi được gắn lên `<body>` thành class `beach-day`, `beach-dusk` hoặc `beach-night`. Màu cảnh biển là nhóm `--beach-*` trong `tokens.css`; chiều tà và đêm chỉ đổi giá trị các biến đó.
 - Nút 3 trạng thái ở thanh trên trang đăng nhập và trong cụm nút của menu: "Biển theo giờ" → "Biển ban ngày" → "Biển ban đêm". Chọn ngày hoặc đêm thì máy nhớ; về "theo giờ" thì đi theo đồng hồ. Chiều tà chỉ có ở chế độ "Biển theo giờ". Đêm dùng giao diện tối cho cả app. Điện thoại chỉ hiện biểu tượng.
 

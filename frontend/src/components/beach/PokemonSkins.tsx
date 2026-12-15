@@ -1,12 +1,18 @@
-import { useEffect, useState, type CSSProperties } from 'react'
+import type { CSSProperties } from 'react'
+import list from '../../assets/skins/skins.json'
 import { Critter } from './Critter'
 import { placeSkins, type Skin } from './skins'
 
-/** Where the dev server serves the private pictures. Only `npm run dev` answers it. */
-const base = '/__skins/'
+/**
+ * Every picture in src/assets/skins, bundled by Vite (hashed file names under /assets). A new picture in
+ * that folder shows up on its own; a line in skins.json puts it in a chosen spot.
+ */
+const urls: Record<string, string> = Object.fromEntries(
+  Object.entries(import.meta.glob<string>('../../assets/skins/*.{webp,png,svg}', { eager: true, query: '?url', import: 'default' }))
+    .map(([path, url]) => [path.split('/').pop() ?? path, url]),
+)
 
-/** What the scene needs to know: are there animals, and does a picture replace the beach ball. */
-export interface SkinsFound { animals: boolean; ball: boolean }
+export const skins: Skin[] = placeSkins({ skins: list, files: Object.keys(urls) })
 
 function place(skin: Skin): CSSProperties {
   const style: Record<string, string> = {
@@ -22,30 +28,13 @@ function place(skin: Skin): CSSProperties {
   return style
 }
 
-const picture = (skin: Skin) => <img src={base + encodeURIComponent(skin.file)} alt="" title={skin.name} draggable={false} />
+const picture = (skin: Skin) => <img src={urls[skin.file]} alt="" title={skin.name} draggable={false} />
 
 /**
- * Dev only (loaded behind import.meta.env.DEV, so a build leaves it out). Puts the pictures from the
- * private folder on the beach: in the sea they bob with ripples, on the sand they breathe on a shadow.
+ * The Pokemon on the beach: in the sea they bob with ripples, on the sand they breathe on a shadow.
  * Hover makes them hop, a click sends out sparks and hearts. A "ball" picture rolls in place of the beach ball.
  */
-export default function PokemonSkins({ onReady }: { onReady: (found: SkinsFound) => void }) {
-  const [skins, setSkins] = useState<Skin[]>([])
-
-  useEffect(() => {
-    const abort = new AbortController()
-    fetch(`${base}list`, { signal: abort.signal })
-      .then(async (response) => (response.ok ? placeSkins(await response.json() as Parameters<typeof placeSkins>[0]) : []))
-      .catch(() => [])
-      .then((found) => {
-        if (abort.signal.aborted) return
-        setSkins(found)
-        onReady({ animals: found.some((skin) => skin.where !== 'ball'), ball: found.some((skin) => skin.where === 'ball') })
-      })
-      .catch(() => undefined)
-    return () => abort.abort()
-  }, [onReady])
-
+export function PokemonSkins() {
   return skins.map((skin) => skin.where === 'ball'
     ? <div key={skin.file} className="bs-ball bs-skin-ball">{picture(skin)}</div>
     : (
