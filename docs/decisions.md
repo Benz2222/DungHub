@@ -95,4 +95,5 @@ Dũng giao làm cả 4 đợt và tự quyết những chỗ cần duyệt. Đâ
 41. Video bị xóa, bị chặn nhúng hoặc YouTube không tải được trong 15 giây thì nút ghi "Không phát được nhạc", bấm lại để thử. App vẫn chạy bình thường.
 42. Player nhạc để cỡ 200×200 (trong suốt, nằm dưới mọi thứ ở góc trái dưới) chứ không phải 1×1, vì YouTube yêu cầu khung nhúng tối thiểu 200×200 và có thể không phát khi nhỏ hơn.
 43. Thẻ đăng nhập không dùng hộp thoại modal: thanh trên vẫn bấm được để đổi form hoặc đóng thẻ, nên thẻ là `role="dialog"` thường, Esc và bấm ra ngoài do app tự xử lý.
+44. Trang web (`index.html` và các đường dẫn của app) trả `Cache-Control: no-cache`, file trong `/assets` trả `max-age` 1 năm. Lý do: trước đây không có header này, trình duyệt giữ `index.html` cũ nên deploy xong Dũng vẫn thấy bản cũ (15/12/2026). File trong `/assets` có mã hash trong tên, bản mới là tên mới, nên giữ lâu không sao.
 

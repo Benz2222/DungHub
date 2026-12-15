@@ -132,7 +132,7 @@ app.Use(async (context, next) =>
 
 // The built React app, when it is in wwwroot. The page itself is public; its data is not.
 app.UseDefaultFiles();
-app.UseStaticFiles();
+app.UseStaticFiles(PageCaching.Options());
 app.UseRouting();
 app.UseRateLimiter();
 app.UseAuthentication();
@@ -146,7 +146,7 @@ if (jobsEnabled)
     app.MapHangfireDashboard("/hangfire", new DashboardOptions { Authorization = [new HangfireSetup.OwnerOnly(OwnerOptions.From(configuration))] });
 }
 
-app.MapFallbackToFile("index.html").AllowAnonymous();
+app.MapFallbackToFile("index.html", PageCaching.Options()).AllowAnonymous();
 
 await StartupTasks.RunAsync(app);
 if (jobsEnabled)
